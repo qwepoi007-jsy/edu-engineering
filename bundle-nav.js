@@ -49,7 +49,7 @@
     '.panel b{display:block;font-size:15px}' +
     '.panel small{display:block;color:#5a6b7d;font-size:12.5px;margin-top:2px}' +
     '.panel .hubrow .no{background:#1b2e44}' +
-    '@media (max-width:1180px){.sites .lbl{display:none}.sites a{padding:7px 6px}}' +
+    '@media (max-width:960px){.sites .lbl{display:none}.sites a{padding:7px 6px}}' +
     '@media (max-width:760px){.sites{display:none}.toggle{display:flex}.home .txt{display:none}.here .nm{max-width:42vw;overflow:hidden;text-overflow:ellipsis}.panel.open{display:block}}';
 
   function noBadge(s) { return '<span class="no" style="background:' + s.color + '">' + s.no + '</span>'; }
