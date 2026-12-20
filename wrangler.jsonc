@@ -1,0 +1,10 @@
+{
+  // 에듀-엔지니어 리딩랩: 정적 파일만 올리는 Cloudflare Worker 설정
+  "name": "edu-engineering",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  }
+}

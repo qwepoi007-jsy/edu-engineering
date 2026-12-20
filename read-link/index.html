@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>READ:LINK | 독서 흐름과 공학 수업 사례</title>
+<style>
+:root{color-scheme:light;--ink:#111;--sub:#575757;--line:#d9d9d9;--soft:#f3f3f3;--red:#e4002b;--yel:#ffd91a}
+*{box-sizing:border-box}html{font-size:17px;scroll-behavior:smooth;scroll-padding-top:68px}html.big{font-size:21px}
+body{margin:0;background:#fff;color:var(--ink);font-family:Pretendard,"Pretendard Variable","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{line-height:1.25;margin:0;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.2vw,4rem);font-weight:800;max-width:13em}h2{font-size:clamp(1.65rem,3.3vw,2.5rem);font-weight:800;max-width:19em}h3{font-size:1.25rem;font-weight:700}
+p{margin:0}.lead{font-size:1.12rem;max-width:42em;margin-top:18px}.cap{font-size:.86rem;color:var(--sub);max-width:54em}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+nav{position:sticky;top:0;z-index:9;background:#111;color:#fff}nav .w{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;white-space:nowrap;padding:0 13px;min-height:52px;display:flex;align-items:center;font-size:.94rem}nav a:hover{text-decoration:underline;text-underline-offset:6px}nav a.on{background:var(--yel);color:#111;font-weight:700}
+#big{margin-left:auto;white-space:nowrap;background:none;border:1px solid #777;color:#fff;min-height:44px;padding:0 14px;font-size:.88rem}#big[aria-pressed=true]{background:#fff;color:#111}
+header{background:var(--yel);padding:64px 0 52px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;border-top:6px solid #111;padding-top:16px}.nums b{display:block;font-size:clamp(1.8rem,4vw,3.1rem);line-height:1.1;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.nums span{font-size:.94rem}
+section{padding:76px 0}section.alt{background:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px;align-items:center}
+.ctl button,.more{min-height:44px;padding:0 17px;border:1px solid #111;background:#fff}.ctl button[aria-pressed=true]{background:#111;color:#fff}
+.ctl select,.ctl input{min-height:46px;border:1px solid #111;background:#fff;padding:0 12px;max-width:100%}.ctl input{flex:1 1 240px}
+#flow{position:relative;margin-top:26px}#flow svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:44px;position:relative}.col h3{border-top:6px solid #111;padding:8px 0 10px;font-size:1.45rem}
+.col h3 small{font-size:.84rem;font-weight:400;color:var(--sub);letter-spacing:0}
+.bk{display:flex;width:100%;height:60px;margin:0 0 8px;padding:6px 10px;border:1px solid var(--line);background:#fff;text-align:left;gap:8px;align-items:center;justify-content:space-between;line-height:1.3;font-size:.88rem;overflow:hidden}
+.nb{white-space:nowrap}.bk b{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}.bk:hover{border-color:#111}.bk.re{background:#111;color:#fff;border-color:#111}.bk.on{background:var(--red)!important;color:#fff;border-color:var(--red)}html.big .bk{height:76px}
+#yr{display:none}
+.key{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:.9rem;margin:16px 0 0}.key i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px}
+.detail{display:grid;grid-template-columns:minmax(230px,1fr) 2fr;gap:36px;margin-top:26px;border-top:6px solid var(--red);padding-top:18px}
+.detail h3{font-size:1.6rem}.detail p{margin-top:8px}
+.bars{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;align-items:end;height:180px}.bars div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:.84rem;font-variant-numeric:tabular-nums}.bars i{display:block;background:var(--red);border-radius:3px 3px 0 0;min-height:1px}.bars .s2 i{background:#b5b5b5}.bars span{border-top:1px solid #111;padding-top:4px;color:var(--sub);white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:36px}.two>div{border-top:6px solid #111;padding-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.row small{display:block;color:var(--sub);font-size:.86rem}.track{grid-column:1/-1;height:10px;background:#dedede}.track i{display:block;height:100%;background:#111}.track i.r{background:var(--red)}
+.row b,.hb{white-space:nowrap}.row b{text-align:right;font-size:1.3rem;font-variant-numeric:tabular-nums}
+.take{margin-top:36px;font-size:1.08rem;max-width:46em;padding:20px 24px;background:var(--yel)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.94rem}th,td{padding:10px 12px 10px 0;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}thead th{border-bottom:2px solid #111;font-size:.86rem;white-space:nowrap}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td button{background:none;border:0;padding:8px 0;text-align:left;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aaa}td small{color:var(--sub);font-size:.84rem;display:block}
+.sp{display:flex;align-items:flex-end;gap:4px;height:38px;width:150px}.sp i{flex:1;background:#111;min-height:1px}.sp i:last-child{background:var(--red)}
+.more{margin-top:18px}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 30px;margin-top:28px}.mini text{font-size:14px}.mini h3{font-size:1.05rem}.mini svg{display:block;width:100%;height:auto;overflow:visible}.mini p{font-size:.9rem;color:var(--sub);font-variant-numeric:tabular-nums}
+details{margin-top:26px}summary{cursor:pointer;min-height:44px;display:list-item;padding:9px 0;font-weight:700}
+.act{display:grid;grid-template-columns:210px 1fr 130px;gap:18px;align-items:center;min-height:62px;border-bottom:1px solid var(--line)}.act>b{font-size:1rem;line-height:1.35}.ax{position:relative;height:40px}.ax::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #ccc}.ax u{position:absolute;top:50%;height:6px;margin-top:-3px;background:#111}.ax u.up{background:var(--red)}.ax i{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:3px solid #111}.ax i.m{width:10px;height:10px;margin:-5px 0 0 -5px;background:#9a9a9a;border:0;box-shadow:0 0 0 2px #fff}.ax i.e{background:#111}.ax i.e.up{background:var(--red);border-color:var(--red)}
+.act .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.axis{display:grid;grid-template-columns:210px 1fr 130px;gap:18px;font-size:.84rem;color:var(--sub)}.axis div{position:relative;height:1.6em;grid-column:2}.axis em{white-space:nowrap;position:absolute;font-style:normal;transform:translateX(-50%)}
+.bookhead{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;border-top:6px solid #111;padding-top:20px;margin-top:8px}.bookhead h3{font-size:1.9rem}.bookhead .q{font-size:1.2rem;font-weight:700;margin:14px 0 6px}
+.grid3{margin-top:26px}.g{display:grid;grid-template-columns:190px repeat(3,1fr);gap:8px 24px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}.g.h{border-bottom:2px solid #111;font-weight:700;align-items:end}.g.h small{font-weight:400;color:var(--sub);font-size:.84rem;display:block}
+.dots{display:flex;flex-wrap:wrap;gap:3px;max-width:237px}.dots i{width:12px;height:12px;border-radius:50%;background:#cfcfcf}.dots i.k{background:#111}.dots.z i.k{background:var(--red)}.g span{font-size:.86rem;color:var(--sub);font-variant-numeric:tabular-nums;display:block;margin-top:4px}
+.hb{display:flex;align-items:center;gap:10px;min-width:130px;font-size:.9rem;font-variant-numeric:tabular-nums}.hb s{display:block;flex:none;height:14px;background:#9a9a9a;border-radius:0 3px 3px 0}.hb s.r{background:var(--red)}
+.ways{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;margin-top:26px}.ways article{border-top:2px solid #111;padding:18px 0 30px}.ways p{margin-top:6px}.ways .ex{color:var(--sub);font-size:.95rem}
+.form{display:grid;grid-template-columns:1fr 1fr;border:1px solid #111;margin-top:26px}.form label{padding:16px 18px;border:1px solid #111;display:block}.form b{display:block}.form span{font-size:.9rem;color:var(--sub)}.form textarea{width:100%;min-height:104px;border:0;border-top:1px solid var(--line);margin-top:10px;padding:10px 0;font:inherit;resize:vertical;background:#fff}
+ul.lim{padding-left:1.1em;max-width:50em;margin:24px 0 0}ul.lim li{margin:9px 0}
+#tip{position:fixed;z-index:20;background:#111;color:#fff;font-size:.86rem;padding:8px 12px;pointer-events:none;max-width:290px;display:none;line-height:1.45;white-space:pre-line}
+footer{background:#111;color:#fff;padding:34px 0;font-size:.9rem}
+@media(max-width:960px){.cols{grid-template-columns:1fr}.col{display:none}.col.show{display:block}.bk,html.big .bk{height:auto;min-height:48px;font-size:1rem}#flow svg{display:none}#yr{display:flex}.detail,.two,.bookhead{grid-template-columns:minmax(0,1fr);gap:26px}.mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.w{padding:0 18px}section{padding:54px 0}header{padding:42px 0 36px}.nums{grid-template-columns:1fr 1fr}.ways,.form{grid-template-columns:minmax(0,1fr)}.act{grid-template-columns:1fr auto;gap:0 12px;padding:10px 0}.act .ax{grid-column:1/-1;margin:0 10px}.act>b{grid-column:1}.act .v{grid-column:2;grid-row:1}.axis{display:block;margin:0 10px}.g{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}.g>b{grid-column:1/-1}.g.h>b{display:none}.dots i{width:9px;height:9px}.bars{gap:4px}.bars div{font-size:.78rem}.hide{display:none}.sp{width:88px}.hb{flex-wrap:wrap;gap:2px 8px;min-width:88px}.mini{gap:28px 20px}.mini text{font-size:20px}.ctl select{width:100%}}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:44px}.three a{color:inherit;text-decoration:none;border-top:6px solid #111;padding-top:14px}.three a:hover b{text-decoration:underline;text-underline-offset:5px}.three b{display:block;font-size:1.35rem;line-height:1.35;letter-spacing:-.02em}.three span{display:block;margin-top:8px}
+.means{margin-top:18px}.means article{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px 40px;padding:24px 0;border-top:2px solid #111}.means .ex,.vs .ex{color:var(--sub);font-size:.95rem;margin-top:8px}.to b{font-size:.9rem;color:var(--sub)}
+.mb{display:flex;align-items:center;gap:9px;margin-top:8px;font-size:.9rem;font-variant-numeric:tabular-nums;white-space:nowrap}.mb s{display:block;flex:none;height:14px;min-width:2px;background:#9a9a9a;border-radius:0 3px 3px 0}.mb s.r{background:var(--red)}
+.vh{border-top:6px solid #111;padding-top:18px;max-width:50em}.vh .q{font-size:1.55rem;font-weight:800;line-height:1.35;margin-bottom:8px}
+.vs{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px;margin-top:20px}.vs article{border-top:2px solid #111;padding:18px 0 32px}.vs .dots{margin:10px 0 12px;max-width:none}.dots i.k.n{background:var(--red)}.ask{margin-top:12px;padding:12px 14px;background:var(--yel)}.ask b{display:block;font-size:.88rem}
+.kws{display:grid;grid-template-columns:repeat(5,1fr);gap:0 24px;margin-top:12px}.kw{border-top:1px solid #111;padding:10px 0 16px}.kw b{display:block;font-size:1.12rem}.kw span{font-size:.86rem;color:var(--sub);font-variant-numeric:tabular-nums}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:30px}.plans article{border-top:6px solid #111;padding-top:16px}.plans ol{padding-left:1.2em;margin:14px 0}.plans li{margin:7px 0}.plans .goal{font-weight:700;margin-top:6px}.plans a{color:#0a4fd0}.plans p+p{margin-top:6px}
+.libl{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px}.libl[hidden]{display:none}.libl a{color:#0a4fd0;min-height:44px;display:flex;align-items:center}.lesson td:first-child{white-space:nowrap;font-weight:700;width:7em;font-variant-numeric:tabular-nums}.lesson td{vertical-align:top}.lesson a,.lead a{color:#0a4fd0}
+.part{font-size:clamp(1.65rem,3.3vw,2.5rem);font-weight:800;line-height:1.2}
+@media(max-width:960px){.three,.plans{grid-template-columns:1fr;gap:26px}.means article{grid-template-columns:1fr}.kws{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.vs{grid-template-columns:1fr}.kws{grid-template-columns:repeat(2,1fr)}}
+@media print{nav,.ctl,.more,#tip{display:none!important}section{padding:24px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.read-link-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:8px 16px;background:#fff;color:#111;border-bottom:1px solid #d9d9d9;font:700 1rem/1.4 Pretendard,"Malgun Gothic",sans-serif}
+.read-link-bar strong{margin-right:4px;color:#111}
+.read-link-bar a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+.read-link-bar a[aria-current=page]{background:#ffd91a;text-decoration:none}
+.read-link-bar a:focus-visible,.read-link-print:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+@media print{.read-link-bar{display:none!important}}
+.rl-ext{scroll-margin-top:12px}
+.rl-ext h2{max-width:26em}
+.rl-ext h3,.rl-ext h4{margin:0;line-height:1.35}
+.rl-ext h4{font-size:1.06rem}
+.rl-ext a{color:#0649b6;text-underline-offset:3px}
+.rl-ext p+p{margin-top:9px}
+.rl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.rl-grid>article,.rl-callout{background:#fff;border:1px solid #d9d9d9;border-top:4px solid #111;padding:clamp(15px,3vw,24px)}
+.rl-grid article p:first-of-type,.rl-callout p{margin-top:8px}
+.rl-button{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 0;padding:8px 13px;border:1px solid #111;background:#111;color:#fff;text-align:left}
+.rl-button:hover{background:#ffd91a;color:#111}
+.rl-details{margin:16px 0 0;padding:12px 16px;border:1px solid #c7c7c7;background:#fff}
+.rl-details>summary{font-weight:750;cursor:pointer;min-height:44px;align-content:center}
+.rl-details>summary+p{margin:10px 0}
+.rl-ext .rl-subhead{margin:34px 0 8px}
+.rl-meta{font-size:.87rem;color:#525252;margin-top:12px}
+.rl-examples{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rl-callout{border-top-color:#e4002b;margin-top:22px}
+.rl-callout ol{padding-left:1.25em;margin-bottom:0}
+.rl-ext .tw{margin:16px 0 12px}
+.rl-table{width:100%;min-width:520px}
+.rl-table caption{text-align:left;font-weight:750;padding:0 0 9px;color:#111}
+.rl-table th[scope=row]{white-space:normal;vertical-align:top;text-align:left}
+.rl-table td{vertical-align:top}
+.rl-table th:first-child{min-width:87px}
+.rl-question-list{padding-left:1.15em;margin-bottom:0}
+.rl-question-list li{padding:12px 0;border-bottom:1px solid #ddd}
+.rl-question-list li:last-child{border-bottom:none}
+.rl-question-list details{margin:6px 0 0;padding:0;border:0}
+.rl-question-list summary{cursor:pointer;color:#424242}
+.rl-question-list details p{font-size:.93em;margin:6px 0}
+.rl-form{display:grid;gap:6px;margin:12px 0 6px}
+.rl-form label{font-weight:700}
+.rl-form select,.rl-form textarea{font:inherit;resize:vertical;width:100%;min-height:75px;padding:8px;border:1px solid #777}
+.rl-form select{min-height:44px}
+.rl-form output{justify-self:end;color:#525252;font-size:.86em}
+.rl-preview{padding:12px 0;display:grid;gap:16px}
+.rl-print-page{width:min(100%,190mm);margin:0 auto;padding:clamp(12px,3vw,24px);font:11.5pt/1.5 Pretendard,"Malgun Gothic","Noto Sans KR",sans-serif;display:flex;flex-direction:column;gap:12px;background:#fff;color:#111;border:1px solid #aaa}
+.rl-print-page h1,.rl-print-page h2,.rl-print-page h3,.rl-print-page h4{margin:0;max-width:none;letter-spacing:0}
+.rl-print-page .top,.rl-sheet-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px;padding-bottom:7px;border-bottom:4px solid #111}
+.rl-print-page .top h1,.rl-sheet-head h3{font-size:19pt;line-height:1.25}
+.rl-print-page .top span,.rl-sheet-head span{white-space:nowrap;font-size:10pt}
+.rl-print-page section,.rl-sheet-task{display:flex;flex:1;flex-direction:column;border:1px solid #111;padding:8px 10px;gap:3px}
+.rl-print-page section.b{border-width:2px}
+.rl-print-page section h2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
+.rl-print-page section h2,.rl-sheet-task h4{font-size:12pt}
+.rl-print-page h2 small,.rl-print-page p{font-size:10.5pt;font-weight:400}
+.rl-print-page .c{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1}
+.rl-print-page .c>div{display:flex;flex-direction:column;gap:3px}
+.rl-print-page .l,.rl-lines{min-height:52px;flex:1;background:repeating-linear-gradient(white 0 8.5mm,#aaa 8.5mm 8.8mm)}
+.rl-sheet-task:last-child .rl-lines{min-height:76px}
+#rl-print-root{display:none}
+@media(max-width:800px){.rl-examples{grid-template-columns:1fr}}
+@media(max-width:600px){.rl-grid{grid-template-columns:1fr}.rl-details{padding:9px 12px}}
+@media screen and (max-width:470px){.rl-print-page .c{grid-template-columns:1fr}}
+@page{size:A4;margin:11mm}
+@media print{
+ .read-link-bar,.rl-button{display:none!important}
+ .rl-ext{padding:14px 0}
+ html.rl-printing body>:not(#rl-print-root){display:none!important}
+ html.rl-printing #rl-print-root{display:block}
+ html.rl-printing .rl-print-page{width:100%;height:274mm;margin:0;padding:1mm 0;gap:4mm;border:0;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ html.rl-printing .rl-print-page+.rl-print-page{break-before:page}
+ html.rl-printing .rl-print-page section,html.rl-printing .rl-sheet-task{padding:3mm 4mm}
+ html.rl-printing .rl-print-page .l,html.rl-printing .rl-lines{min-height:9mm}
+ html.rl-printing .rl-sheet-task:last-child{flex:2}
+}
+
+
+html{scroll-behavior:auto;scroll-padding-top:70px}
+.read-link-bar{position:sticky;top:0;z-index:15;padding:0;display:block;background:#fff;border-bottom:1px solid #d9d9d9}
+.rl-topbar{display:flex;align-items:stretch;gap:8px;overflow-x:auto;scrollbar-width:none}
+.read-link-bar .rl-topbar a{position:relative;min-height:56px;padding:0 15px;text-decoration:none;white-space:nowrap;font-size:.95rem}
+.read-link-bar .rl-topbar a:hover{background:#f3f3f3}
+.read-link-bar .rl-topbar a[aria-current=page]{background:#fff3ab;color:#111}
+.read-link-bar .rl-topbar a[aria-current=page]::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:#111}
+.rl-shortcuts{background:#121212;color:#fff}
+.rl-shortcut-inner{display:flex;align-items:center;gap:10px}
+.rl-shortcut-links{display:flex;gap:2px;align-items:center}
+.rl-shortcut-links a{color:inherit;text-decoration:none;font-size:.89rem;white-space:nowrap;padding:11px;min-height:44px;display:flex;align-items:center}
+.rl-shortcut-links a:hover,.rl-shortcut-links a[aria-current=location]{background:#363636;text-decoration:underline;text-underline-offset:5px}
+.rl-shortcuts #big{min-height:36px;padding:0 9px;margin-left:auto}
+.rl-site [data-rl-page][hidden]{display:none!important}
+.rl-directory-page{padding-top:clamp(42px,7vw,78px);padding-bottom:clamp(45px,7vw,92px)}
+.rl-directory-page h1{max-width:none}
+.rl-directory-group{margin-top:42px}
+.rl-directory-group h2{font-size:clamp(1.25rem,2.4vw,1.65rem);margin-bottom:12px}
+.rl-directory{list-style:none;padding:0;margin:0}
+.rl-directory li{min-width:0}
+.rl-directory a{height:100%;color:#111;text-decoration:none;display:grid;gap:5px;align-content:start}
+.rl-directory a:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.rl-directory strong{font-size:1rem;line-height:1.45}
+.rl-directory span{color:#555;font-size:.88rem;line-height:1.55}
+.rl-card-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,232px),1fr));gap:12px}
+.rl-card-list a{padding:16px 18px;border:1px solid #d9d9d9;border-top:3px solid #111;background:#fafafa}
+.rl-card-list a:hover{background:#fff5be}
+.rl-contents-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
+.rl-contents-list a{padding:10px 8px 10px 0;border-top:1px solid #d9d9d9}
+.rl-contents-list a:hover{background:#fff9dd}
+.rl-crumb{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.9rem;padding-top:15px;padding-bottom:13px}
+.rl-crumb a{color:#1b4f9b;text-underline-offset:3px}
+.rl-crumb span{color:#555}
+.rl-crumb+section{padding-top:34px}
+.rl-crumb+section.alt{border-top:1px solid #e9e9e9}
+@media(max-width:800px){
+  .rl-shortcut-inner{align-items:center;justify-content:space-between}
+  .rl-shortcut-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;gap:0}
+  .rl-shortcut-links a{padding:7px 8px;line-height:1.25}
+}
+@media(max-width:510px){
+  .rl-topbar{padding:0 6px;gap:0;justify-content:space-between}
+  .read-link-bar .rl-topbar a{padding:0 7px;min-height:49px;font-size:min(3.8vw,.91rem)}
+  .rl-shortcut-inner{padding:0 9px;gap:5px}
+  .rl-shortcut-links a{font-size:.76rem;padding:6px 4px;white-space:normal}
+  .rl-shortcuts #big{font-size:.73rem;padding:0 6px}
+  .rl-contents-list{grid-template-columns:1fr}
+}
+@media print{.rl-shortcuts,.rl-crumb{display:none!important}}
+
+.rl-wp-book{display:flex;gap:22px;align-items:flex-start;margin:26px 0 8px;padding:20px;background:#fff;border:1px solid var(--line)}
+.rl-wp-book img{width:144px;height:auto;flex:none;border:1px solid var(--line)}
+.rl-wp-book h3{margin:4px 0 6px}.rl-wp-book p{margin:8px 0 0}
+.rl-wp-figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 20px}
+.rl-wp-figs figure{margin:0}.rl-wp-figs img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;border:1px solid var(--line);background:#f3f3f3}
+.rl-wp-figs figcaption{font-size:.86rem;color:var(--sub);margin-top:6px;line-height:1.45}.rl-wp-figs figcaption strong{display:block;color:var(--ink)}
+@media (max-width:760px){.rl-wp-figs{grid-template-columns:repeat(2,minmax(0,1fr))}.rl-wp-book{flex-direction:column}.rl-wp-book img{width:120px}}
+.rl-wp-booth{margin:8px 0 26px;max-width:520px}.rl-wp-booth img{display:block;width:100%;height:auto;border:1px solid var(--line)}.rl-wp-booth figcaption{font-size:.86rem;color:var(--sub);margin-top:6px;line-height:1.5}.rl-wp-booth figcaption strong{display:block;color:var(--ink)}.rl-wp-simh{margin:8px 0 0;font-size:1.06rem}
+
+.rl-insight{margin:26px 0 30px;padding:20px 22px 22px;background:#fffbe0;border:1px solid #e9d97a;border-top:5px solid var(--yel)}
+.rl-insight h3{margin:0 0 12px;font-size:1.18rem}
+.rl-insight h4{margin:0 0 6px;font-size:.98rem}
+.rl-insight-grid{display:grid;grid-template-columns:3fr 2fr;gap:26px}
+.rl-insight-grid>div>h4+ol,.rl-insight-grid>div>h4+ul{margin-top:0}
+.rl-insight ol,.rl-insight ul{padding-left:1.2em;margin:0 0 14px}
+.rl-insight li{margin:0 0 8px;line-height:1.6;font-size:.95rem}
+@media(max-width:800px){.rl-insight-grid{grid-template-columns:1fr;gap:6px}}
+.rl-shortcuts{position:sticky;top:var(--rl-bar-h,56px);z-index:14}
+.rl-kaist-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.rl-button-line{background:#fff!important;color:#111!important;border:2px solid #111!important}
+.rl-kaist-page .kf{border:1px solid #111;padding:3mm 4mm;display:flex;flex-direction:column;gap:2mm}
+.rl-kaist-page .kf h2{font-size:12pt;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.rl-kaist-page .kf h2 small{font-weight:400;font-size:9.5pt}
+.rl-kaist-page .kt{white-space:pre-wrap;font-size:10.5pt;line-height:1.6;flex:1}
+.rl-kaist-page .kl{flex:1;min-height:20mm;background-image:linear-gradient(to bottom,transparent 8.2mm,#aaa 8.2mm);background-size:100% 8.5mm;background-repeat:repeat-y}
+.rl-kaist-page table{width:100%;border-collapse:collapse;font-size:10pt}.rl-kaist-page th,.rl-kaist-page td{border:1px solid #111;padding:2mm;vertical-align:top;text-align:left}
+html.rl-printing .rl-kaist-page{height:auto;min-height:270mm;padding:1mm 1.5mm}
+.rl-totop{position:fixed;right:18px;bottom:18px;z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid #111;background:var(--yel,#ffd91a);color:#111;font:700 .78rem/1.1 Pretendard,"Malgun Gothic",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}.rl-totop.on{opacity:1;visibility:visible;transform:none}.rl-totop span{font-size:1.1rem;line-height:1}@media print{.rl-totop{display:none!important}}@media(max-width:510px){.rl-totop{right:12px;bottom:12px;width:46px;height:46px}}
+</style></head><body id="top">
+<script src="/bundle-nav.js" data-site="readlink" defer></script>
+<div class="read-link-bar" role="navigation" aria-label="사이트 메뉴"><div class="w rl-topbar">
+<a href="#reading" data-rl-tab-link="reading" aria-current="page">READ:LINK</a>
+<a href="#lib" data-rl-tab-link="lib">수업·탐구 자료실</a>
+<a href="#contents" data-rl-tab-link="contents">자료 설명</a>
+<a href="exam">공학개론 문제</a>
+<a href="/people-library/">사람책 도서관</a>
+</div></div>
+<main class="rl-site">
+<div id="reading" data-rl-page="reading" data-rl-tab="reading" data-rl-title="READ:LINK">
+<div class="rl-shortcuts"><div class="w rl-shortcut-inner"><div class="rl-shortcut-links" role="navigation" aria-label="READ:LINK 본편 바로가기"><a href="#s1">책의 흐름</a><a href="#sv">책별 생각</a><a href="#sp">독서 후 계획</a><a href="#sl">수업 연결</a><a href="#su">수업에서 쓰기</a><a href="#s7">활동과 기록</a></div><button id="big" type="button" aria-pressed="false">글자 크게</button></div></div>
+<header><div class="w"><h1>영재학교 학생들은 어떤 책을 읽고, 무엇으로 이어 갔을까</h1>
+<p class="lead">2022년부터 2026년 1학기까지의 독서활동 <span id="tot"></span>건에서 찾은 세 가지입니다.</p>
+<div class="three"><a href="#s1"><b>많이 읽는 책은 해마다 바뀐다</b><span>상위 10권 가운데 다음 해에도 남은 책은 한 권에서 네 권입니다.</span></a><a href="#sv"><b>같은 책에서도 다른 질문을 찾는다</b><span>「이기적 유전자」 한 권에서 여섯 갈래의 생각이 나왔습니다.</span></a><a href="#sp"><b>다짐은 늘었고 행동 계획은 드물다</b><span>2026년 계획 글 115편 가운데 직접 해 보겠다는 글은 3편입니다.</span></a></div></div></header>
+
+<section id="s1"><div class="w"><h2>많이 읽힌 열 권은 해마다 거의 새로 바뀐다</h2>
+<p class="lead">매년 1학기에 많이 읽힌 책 10권입니다. 책을 누르면 그 책이 지나온 길과 학기별 기록이 나타납니다.</p>
+<div class="key"><span><i style="background:#111"></i>두 해 이상 10위 안</span><span><i style="background:#fff;border:1px solid #999"></i>한 해만 10위 안</span><span><i style="background:var(--red)"></i>선택한 책</span></div>
+<div class="ctl" id="yr" role="group" aria-label="연도"></div>
+<div id="flow"></div>
+<div id="detail" aria-live="polite"></div>
+<p class="cap" style="margin-top:18px">선이 끊기거나 책이 보이지 않으면 10위 밖이라는 뜻입니다. 기록이 0건이라는 뜻은 아닙니다. 숫자는 독서활동 건수이고, 건수가 같으면 가나다순으로 놓았습니다. 2학기에는 3학년 기록이 거의 없어 1학기끼리 비교했습니다. 2026년은 전체 건수가 2025년 1학기의 절반 정도입니다.</p></div></section>
+<section id="sv"><div class="w"><h2>같은 책을 읽어도 붙잡는 질문은 저마다 다르다</h2>
+<p class="lead">다섯 권의 독후 글 172편을 한 편씩 읽고 무엇에 주목했는지 묶었습니다. 책을 고르고, 나와 가까운 생각과 먼 생각을 하나씩 찾아보세요.</p>
+<div class="ctl" id="vsel" role="group" aria-label="책"></div><div id="view" aria-live="polite"></div></div></section>
+<section id="sp" class="alt"><div class="w"><h2>계획은 늘었지만, 직접 해 보겠다는 계획은 드물다</h2>
+<p class="lead">계획을 적은 글의 비율은 2025년 1학기 15%(2,461편 중 362편)에서 2026년 1학기 25%(1,309편 중 325편)로 높아졌습니다. 어떤 계획인지 알아보려고 학기마다 120편씩 뽑아 읽었습니다. 늘어난 것은 주로 ‘외우지 않고 의미를 생각하며 공부하겠다’는 다짐이었습니다.</p>
+<div class="key"><span><i style="background:#9a9a9a"></i>2025년 1학기</span><span><i style="background:var(--red)"></i>2026년 1학기</span></div>
+<div id="plan" class="means"></div>
+<p class="take"><b>이렇게 읽을 수 있습니다.</b> 책을 읽고 공부 태도를 돌아보는 학생은 많지만, 무엇을 언제 할지까지 정한 글은 적습니다. 수업에서 다짐을 작은 행동으로 바꾸는 시간을 주면 독서가 탐구로 이어질 가능성이 커집니다.</p></div></section>
+<section id="sl"><div class="w"><h2>수업에서 배운 개념을 책에서 다시 만난다</h2>
+<p class="lead">수업과 이어진 글은 두 학기 모두 24%였습니다. 비율은 그대로지만 이어지는 방식은 다섯 가지로 나뉩니다. 학기마다 120편씩 읽은 결과입니다.</p>
+<div class="key"><span><i style="background:#9a9a9a"></i>2025년 1학기</span><span><i style="background:var(--red)"></i>2026년 1학기</span></div>
+<div id="link" class="means"></div>
+<p class="take"><b>이렇게 읽을 수 있습니다.</b> 가장 흔한 연결은 배운 개념의 쓰임과 배경을 책에서 다시 만나는 것입니다. 과제나 실험과 이은 글은 11편에서 18편으로 늘었지만, 표본이 작아 흐름으로 단정하기는 이릅니다.</p></div></section>
+<section id="su" class="alt"><div class="w"><h2>수업에서는 이렇게 쓸 수 있다</h2>
+<p class="lead">처음이라면 「침묵의 봄」으로 하는 100분 수업을 권합니다. 학생은 자기 생각을 먼저 적고, 그다음에 선배들의 생각을 봅니다.</p>
+<div class="tw" style="margin-top:26px"><table class="lesson"><thead><tr><th>시간</th><th>학생이 하는 일</th><th>교사의 질문</th></tr></thead><tbody>
+<tr><td>0~10분</td><td>편리하지만 걱정되는 물질을 하나 떠올리고, 들고 갈 질문을 적습니다.</td><td>편리한 물질은 무엇을 남길까요?</td></tr>
+<tr><td>10~30분</td><td>발췌문을 읽고 근거가 되는 문장 하나와 내 생각을 나누어 적습니다.</td><td>책에 쓰인 내용과 내 추측을 구분했나요?</td></tr>
+<tr><td>30~50분</td><td><a href="#sv" data-book="침묵의 봄">선배들의 다섯 가지 생각</a>을 보고, 나와 먼 생각을 고른 친구와 이야기합니다.</td><td>나와 다른 생각에도 책 속 근거가 있나요?</td></tr>
+<tr><td>50~75분</td><td>모둠에서 질문 하나를 고르고 무엇을 비교해 확인할지 정합니다.</td><td>어떤 자료가 나오면 우리 생각이 틀렸다고 할 수 있을까요?</td></tr>
+<tr><td>75~90분</td><td>다른 모둠과 질문을 바꾸어 읽고, 막히는 곳을 하나씩 묻습니다.</td><td>이 방법으로 정말 답을 알 수 있나요?</td></tr>
+<tr><td>90~100분</td><td><a href="#form">네 칸 기록</a>을 완성하고, 2주 안에 할 일 하나를 정합니다.</td><td>처음 질문에서 무엇이 달라졌나요?</td></tr></tbody></table></div>
+<p class="lead"><a href="#spring-worksheet">「침묵의 봄」 100분 활동지 열기</a></p>
+<p class="cap" style="margin-top:14px">준비물은 교사가 고른 한두 쪽 발췌문과 활동지입니다. 두 교시를 이어 쓰고 중간에 쉰다면 50분에서 나누세요. 2026년 글은 7편뿐이라 연도별 변화보다 생각의 다양함을 보는 자료로 씁니다.</p>
+<details><summary>시간이나 목표가 다를 때 쓰는 수업 세 가지</summary><div class="plans">
+<article><h3>15분, 같은 책 다른 생각</h3><p class="goal">다른 관점을 근거로 반박하거나 받아들이기</p><ol><li><a href="#sv">책별 생각</a>에서 책 한 권을 띄웁니다.</li><li>학생은 나와 가장 가까운 생각과 가장 먼 생각을 고릅니다.</li><li>먼 생각을 고른 친구와 짝이 되어 책 속 근거를 하나씩 말합니다.</li><li>생각이 바뀌었거나 그대로인 까닭을 한 문장으로 적습니다.</li></ol><p><b>남는 것</b> 관점 한 문장과 근거 쪽수</p><p><b>맞는 수업</b> 국어, 독서 시간, 생명과학의 진화 단원</p></article>
+<article><h3>50분, 다짐을 행동으로 바꾸기</h3><p class="goal">막연한 계획을 확인할 수 있는 계획으로 고치기</p><ol><li><a href="#sp">계획</a>에서 여섯 가지 계획을 함께 봅니다.</li><li>자신의 지난 독후 기록에서 계획 문장을 찾아 어느 쪽인지 정합니다.</li><li>무엇을, 언제, 어떻게 확인할지를 넣어 문장을 고칩니다.</li><li>짝이 ‘2주 안에 할 수 있는가’를 묻고 다시 고칩니다.</li></ol><p><b>남는 것</b> 2주 안에 할 일 한 가지</p><p><b>맞는 수업</b> 자율 연구, 공학개론, 진로 활동</p></article>
+<article><h3>3차시, 수업의 질문을 탐구로</h3><p class="goal">수업에서 막힌 곳을 책과 탐구로 풀어 보기</p><ol><li>1차시에는 <a href="#sl">수업 연결</a>의 질문으로 설명하지 못하는 개념을 찾습니다.</li><li><a href="#s3">책 찾기</a>에서 분야를 골라 책 한 권의 필요한 장만 읽습니다.</li><li>2차시에는 확인할 질문을 정하고 작게 실험하거나 자료를 찾습니다.</li><li>3차시에는 <a href="#form">네 칸 기록</a>으로 정리하고 새 질문을 발표합니다.</li></ol><p><b>남는 것</b> 네 칸 기록 한 장과 다음 탐구 질문</p><p><b>맞는 수업</b> 과학 실험 수업, 수학 탐구, 정보 프로젝트</p></article>
+</div></details>
+<details style="margin-top:0"><summary>숫자에서 의미를 찾는 네 단계 (통계 수업용)</summary>
+<p style="margin-top:8px;max-width:44em">이 사이트가 쓴 방법입니다. 학급의 독서 기록으로 직접 해 볼 수도 있습니다.</p>
+<div class="tw" style="margin-top:14px"><table><thead><tr><th>단계</th><th>하는 일</th><th>이 사이트의 예</th></tr></thead><tbody>
+<tr><td><b>세기</b></td><td>달라진 숫자를 찾습니다.</td><td>계획을 적은 글이 15%에서 25%로 늘었다.</td></tr>
+<tr><td><b>읽기</b></td><td>그 글들을 실제로 읽습니다.</td><td>학기마다 120편의 계획 문장을 읽었다.</td></tr>
+<tr><td><b>묶기</b></td><td>비슷한 내용끼리 이름을 붙이고 다시 셉니다.</td><td>공부 방식을 바꾸겠다는 글은 29편에서 46편, 직접 해 보겠다는 글은 7편에서 3편이었다.</td></tr>
+<tr><td><b>되묻기</b></td><td>왜 그런지, 무엇을 바꿀지 질문합니다.</td><td>다짐을 행동으로 바꾸려면 수업에서 무엇을 도와야 할까?</td></tr></tbody></table></div></details></div></section>
+<section id="s7"><div class="w"><h2>책을 덮은 다음에 할 수 있는 일</h2>
+<p class="lead">학생들의 기록에서 찾은 활동을 여덟 가지로 정리했습니다. 예시는 실제 학생 글이 아니라 이해를 돕기 위해 새로 쓴 문장입니다.</p>
+<div class="ways" id="ways"></div>
+<h3 id="form" style="margin-top:40px;font-size:1.5rem">네 칸으로 남기는 독서 기록</h3><p style="margin-top:8px;max-width:44em">줄거리 대신 내 질문이 어떻게 움직였는지 적어 보세요. 여기에 쓴 글은 저장되거나 전송되지 않습니다. 남기려면 ‘내용 복사’를 누르세요.</p>
+<div class="form"><label><b>내가 들고 간 질문</b><span>수업, 실험, 생활에서 생긴 궁금증</span><textarea></textarea></label><label><b>책이 준 답과 내 생각</b><span>책의 설명과 내 판단을 나누어 쓰기</span><textarea></textarea></label><label><b>아직 풀리지 않은 것</b><span>읽고 나서 새로 생긴 질문도 좋습니다</span><textarea></textarea></label><label><b>다음에 해 볼 것</b><span>이미 한 것과 앞으로 할 것을 구분하기</span><textarea placeholder="이미 한 것:&#10;앞으로 할 것:"></textarea></label></div>
+<button class="more" id="copy">내용 복사</button> <span id="cmsg" aria-live="polite"></span></div></section>
+</div>
+<div data-rl-page="lib" data-rl-tab="lib" data-rl-title="수업·탐구 자료실" hidden><div class="w rl-directory-page" id="lib">
+<h1>수업·탐구 자료실</h1><p class="lead">수업에 쓸 자료, 교과 운영안, 독서 데이터를 골라 열어 보세요.</p><div class="rl-directory-group"><h2>수업·평가 사례</h2><ul class="rl-directory rl-card-list"><li><a href="#classroom"><strong>수업 활동지</strong><span>『침묵의 봄』 100분 활동지와 수업 안내, 『테슬라 쇼크』 활동지로 이동.</span></a></li><li><a href="#tesla"><strong>『테슬라 쇼크』 활동지·우수 응답</strong><span>독서 연계 평가 다섯 문항, 우수 응답 세 건, 후속 질문.</span></a></li><li><a href="#wirephoto"><strong>『전쟁보도』에서 과학전람회까지</strong><span>언론사 책의 한 장면에서 시작한 와이어포토 탐구, 읽기 확장과 장치 개발, 수업 활용안.</span></a></li><li><a href="#kaist"><strong>KAIST 자기소개서 작성 연습</strong><span>첨부 문항과 분량, 자기 질문·독서이력 작성란.</span></a></li><li><a href="#interview"><strong>독서·협업 면접 질문</strong><span>독서활동과 협업·인성 질문 11가지, 꼬리질문, 짝 면접.</span></a></li></ul></div><div class="rl-directory-group"><h2>교과·방과후 운영</h2><ul class="rl-directory rl-card-list"><li><a href="#future"><strong>발전 가능성과 제언</strong><span>방과후와 정규 교과에서 독서·설계·평가를 잇는 운영안.</span></a></li><li><a href="#book-makers"><strong>북&amp;메이커스</strong><span>『상상하는 공학 진화하는 인간』을 활용한 방과후 10주 계획.</span></a></li><li><a href="#engineering-intro"><strong>공학개론</strong><span>그랜드 퀘스트, 논문·도서 읽기, 교재 개발 평가와 제언.</span></a></li><li><a href="#everyday-engineering"><strong>생활 속의 공학</strong><span>『삶은 공학』 연계 15주 계획, 역공학·제품 개선 제언.</span></a></li></ul></div><div class="rl-directory-group"><h2>독서 데이터 더 보기</h2><ul class="rl-directory rl-card-list"><li><a href="#s3"><strong>책 찾기</strong><span>제목·저자·분야를 검색하고 책별 독서 추세를 살펴봅니다.</span></a></li><li><a href="#s4"><strong>주제와 교과</strong><span>책 제목의 주제와 독서 기록을 남긴 교과의 변화.</span></a></li><li><a href="#s2"><strong>수업과 책</strong><span>특정 과목에서 많이 읽힌 책과 읽힌 시기의 관계.</span></a></li><li><a href="#s5"><strong>독후 활동 수치</strong><span>여덟 가지 독후 활동의 학기별 비율과 숫자 표.</span></a></li><li><a href="#s6"><strong>18권 비교</strong><span>책별 키워드와 독후 활동 비율을 비교.</span></a></li></ul></div></div></div>
+<div data-rl-page="contents" data-rl-tab="contents" data-rl-title="자료 설명" hidden><div class="w rl-directory-page" id="contents">
+<h1>자료 설명</h1><p class="lead">전체 목차에서 항목을 고르면 관련 화면과 해당 위치가 열립니다.</p><div class="rl-directory-group"><h2>READ:LINK 본편</h2><ul class="rl-directory rl-contents-list"><li><a href="#reading"><strong>독서 흐름 첫 화면</strong><span>2022~2026학년도 독서활동에서 발견한 세 가지 흐름.</span></a></li><li><a href="#s1"><strong>책의 흐름</strong><span>연도별 상위 열 권과 책별 학기 기록.</span></a></li><li><a href="#sv"><strong>책별 생각</strong><span>같은 책을 읽고 나온 서로 다른 질문과 관점.</span></a></li><li><a href="#sp"><strong>독서 후 계획</strong><span>독서 후 다짐을 확인 가능한 행동으로 바꾸는 방법.</span></a></li><li><a href="#sl"><strong>수업 연결</strong><span>책의 내용이 교과 개념과 수업 경험으로 이어진 사례.</span></a></li><li><a href="#su"><strong>수업에서 쓰기</strong><span>『침묵의 봄』 100분 수업 순서와 짧은 수업 활용안.</span></a></li><li><a href="#s7"><strong>활동과 기록</strong><span>독서 뒤 할 수 있는 활동 여덟 가지.</span></a></li><li><a href="#form"><strong>네 칸 독서 기록</strong><span>내 질문, 책의 답과 내 생각, 남은 의문, 다음 행동을 기록.</span></a></li></ul></div><div class="rl-directory-group"><h2>수업·평가 사례</h2><ul class="rl-directory rl-contents-list"><li><a href="#classroom"><strong>수업 활동지</strong><span>『침묵의 봄』 100분 활동지와 수업 안내, 『테슬라 쇼크』 활동지로 이동.</span></a></li><li><a href="#tesla"><strong>『테슬라 쇼크』 활동지·우수 응답</strong><span>독서 연계 평가 다섯 문항, 우수 응답 세 건, 후속 질문.</span></a></li><li><a href="#wirephoto"><strong>『전쟁보도』에서 과학전람회까지</strong><span>언론사 책의 한 장면에서 시작한 와이어포토 탐구, 읽기 확장과 장치 개발, 수업 활용안.</span></a></li><li><a href="#kaist"><strong>KAIST 자기소개서 작성 연습</strong><span>첨부 문항과 분량, 자기 질문·독서이력 작성란.</span></a></li><li><a href="#interview"><strong>독서·협업 면접 질문</strong><span>독서활동과 협업·인성 질문 11가지, 꼬리질문, 짝 면접.</span></a></li></ul></div><div class="rl-directory-group"><h2>교과·방과후 운영</h2><ul class="rl-directory rl-contents-list"><li><a href="#future"><strong>발전 가능성과 제언</strong><span>방과후와 정규 교과에서 독서·설계·평가를 잇는 운영안.</span></a></li><li><a href="#book-makers"><strong>북&amp;메이커스</strong><span>『상상하는 공학 진화하는 인간』을 활용한 방과후 10주 계획.</span></a></li><li><a href="#engineering-intro"><strong>공학개론</strong><span>그랜드 퀘스트, 논문·도서 읽기, 교재 개발 평가와 제언.</span></a></li><li><a href="#everyday-engineering"><strong>생활 속의 공학</strong><span>『삶은 공학』 연계 15주 계획, 역공학·제품 개선 제언.</span></a></li></ul></div><div class="rl-directory-group"><h2>독서 데이터</h2><ul class="rl-directory rl-contents-list"><li><a href="#s3"><strong>책 찾기</strong><span>제목·저자·분야를 검색하고 책별 독서 추세를 살펴봅니다.</span></a></li><li><a href="#s4"><strong>주제와 교과</strong><span>책 제목의 주제와 독서 기록을 남긴 교과의 변화.</span></a></li><li><a href="#s2"><strong>수업과 책</strong><span>특정 과목에서 많이 읽힌 책과 읽힌 시기의 관계.</span></a></li><li><a href="#s5"><strong>독후 활동 수치</strong><span>여덟 가지 독후 활동의 학기별 비율과 숫자 표.</span></a></li><li><a href="#s6"><strong>18권 비교</strong><span>책별 키워드와 독후 활동 비율을 비교.</span></a></li></ul></div><div class="rl-directory-group"><h2>자료의 범위와 해석</h2><ul class="rl-directory rl-contents-list"><li><a href="#s8"><strong>자료 출처와 읽을 때 알아 둘 점</strong><span>학년도별 자료 범위, 집계 기준, 표본과 해석의 한계.</span></a></li></ul></div></div></div>
+<div data-rl-page="s8" data-rl-tab="contents" data-rl-title="자료 출처와 읽을 때 알아 둘 점" hidden><div class="w rl-crumb"><a href="#contents">‹ 자료 설명 목차</a></div><section id="s8"><div class="w"><h2>이 자료를 읽을 때 알아 둘 점</h2><ul class="lim">
+<li>2022~2024년은 책 제목과 교과만 있는 목록입니다. 글 본문이 있는 2025~2026년만 독후 활동을 분석했습니다.</li>
+<li>2026년은 1학기 자료만 있습니다. 학생 한 명이 남긴 기록도 2025년 1학기 평균 10.3건에서 2026년 1학기 5.6건으로 줄었습니다. 줄어든 이유는 확인하지 못했습니다.</li>
+<li>같은 책을 다르게 적은 경우는 화면에서 하나로 묶었습니다. 아직 묶지 못한 표기가 있을 수 있어 책의 종수와 ‘한 번만 기록된 책’의 비율은 실제보다 높을 수 있습니다.</li>
+<li>과목을 ‘공통’으로 적은 기록은 특정 과목으로 세지 않았습니다. 저자와 제목 표기는 서지 정보와 하나하나 대조하지 않았습니다.</li>
+<li>주제는 책 제목에 든 낱말로 나누었습니다. 한 책이 두 주제에 들어가거나 빠질 수 있습니다.</li>
+<li>독후 활동은 글 속 표현을 규칙으로 찾았습니다. AI가 활동별로 문장 30개씩 읽어 확인했을 때, ‘물음표가 있는 글’을 뺀 활동은 대략 75~95%가 맞았습니다. 놓친 글이 얼마나 되는지는 재지 않았습니다.</li>
+<li>‘물음표가 있는 글’에서 확인한 문장 가운데 학생 자신의 질문은 열에 여섯 정도였고, 나머지는 책 속 질문이나 강조하려고 쓴 물음이었습니다.</li>
+<li>글에 나온 실험이나 만들기는 책을 읽기 전에 한 경험일 수도 있습니다. 비율이 높다고 더 좋은 독서라는 뜻은 아닙니다.</li>
+<li>계획과 수업 연결의 종류는 학기마다 120편을 무작위로 뽑아 AI가 읽고 나눈 결과입니다. 계획이나 수업 연결이 아닌 문장은 빼고 셌습니다. 표본이라 몇 편 차이는 우연일 수 있습니다.</li><li>책별 생각은 다섯 권의 글 172편을 AI가 읽고 글마다 대표 관점 하나를 붙인 것입니다. 긴 글은 뒷부분 420자를 읽었고, 여러 생각이 담긴 글도 하나로만 셌습니다.</li><li>자주 나온 낱말은 다른 책의 글보다 유난히 많이 나온 말에서 골랐습니다. 비슷한 말이 빠질 수 있습니다.</li><li>해석, 변화 설명, 예시 문장, 활동 제안은 모두 AI 초안입니다. 교사의 확인이 필요합니다.</li></ul>
+<p style="margin-top:18px"><a href="/hub/">에듀-엔지니어 리딩랩 전체 안내(허브)로 가기 →</a></p></div></section>
+</div><div data-rl-page="classroom" data-rl-tab="lib" data-rl-title="수업 활동지" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>수업 활동지</span></div><section id="classroom" class="alt rl-ext"><div class="w">
+<h2>읽고 질문하는 수업</h2>
+<p class="lead">책에서 근거를 찾고, 다른 관점을 비교한 뒤, 확인할 질문과 다음 행동을 정합니다.</p>
+<div class="rl-grid">
+<article><h3>『침묵의 봄』 100분 활동지</h3><p>내 질문과 책 속 근거부터 모둠의 검증 계획, 2주 안에 해 볼 일까지 기록합니다.</p><p><a href="#su">100분 수업 순서 보기</a> · <a href="worksheet">인쇄용 페이지로 열기</a></p><button type="button" class="rl-button" data-print="spring-pages">활동지만 인쇄하기 · A4 양면</button></article>
+<article><h3>『테슬라 쇼크』 독서 연계 수업·평가</h3><p>본문에서 찾은 기업과 전자제어장치의 개념을 바탕으로 기업의 제조 방식과 전기차 개발의 우선순위를 설명합니다.</p><p><a href="#tesla">활동지와 우수 응답 사례 보기</a></p><button type="button" class="rl-button" data-print="tesla-pages">활동지만 인쇄하기 · A4 1쪽</button></article>
+</div>
+<details id="spring-worksheet" class="rl-details"><summary>『침묵의 봄』 활동지 미리보기</summary><div class="rl-preview" id="spring-pages"><div class="rl-print-page"><div class="top"><h1>침묵의 봄<br>편리한 물질은 무엇을 남길까?</h1><span>학번 __________ 이름 __________</span></div>
+<p>굵은 네 칸이 독서 기록입니다. 나머지는 생각을 넓히는 활동입니다.</p>
+<section class="b" style="flex:.7"><h2>1. 내가 들고 간 질문 <small>0~10분</small></h2><p>편리하지만 걱정되는 물질을 하나 떠올려 보세요. 무엇이 궁금한가요?</p><div class="l"></div></section>
+<section class="b" style="flex:1.5"><h2>2. 책이 준 답과 내 생각 <small>10~30분</small></h2><p>책에 쓰인 내용과 내 판단을 나누어 적습니다.</p><div class="c"><div><b>책의 근거 (쪽수: ____ )</b><div class="l"></div></div><div><b>내 생각</b><div class="l"></div></div></div></section>
+<section><h2>나와 먼 생각 만나기 <small>30~50분</small></h2><p>선배들의 생각 가운데 나와 가장 먼 것을 고르고, 그 생각을 뒷받침할 근거를 찾습니다.</p><div class="l"></div></section></div>
+<div class="rl-print-page"><section style="flex:1.5"><h2>우리 모둠이 확인할 질문 <small>50~75분</small></h2><p>대상과 범위가 드러나게 한 문장으로 씁니다.</p><div class="l" style="flex:.6"></div><div class="c"><div><b>무엇과 무엇을 비교할까?</b><div class="l"></div></div><div><b>어떤 결과가 나오면 우리 생각이 틀린 걸까?</b><div class="l"></div></div></div></section>
+<section style="flex:.7"><h2>다른 모둠이 물은 것 <small>75~90분</small></h2><p>막히는 곳과 고칠 점을 적습니다.</p><div class="l"></div></section>
+<section class="b" style="flex:.8"><h2>3. 아직 풀리지 않은 것 <small>90~100분</small></h2><p>처음 질문에서 달라진 점이나 새로 생긴 질문을 적습니다.</p><div class="l"></div></section>
+<section class="b"><h2>4. 다음에 해 볼 것</h2><p>이미 한 일과 앞으로 할 일을 구분합니다.</p><div class="c"><div><b>이미 한 것</b><div class="l"></div></div><div><b>2주 안에 할 것 (언제: ______ )</b><div class="l"></div></div></div></section></div>
+</div></details>
+</div></section>
+
+</div><div data-rl-page="tesla" data-rl-tab="lib" data-rl-title="『테슬라 쇼크』 활동지·우수 응답" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>『테슬라 쇼크』 활동지·우수 응답</span></div><section id="tesla" class="rl-ext"><div class="w">
+<h2>『테슬라 쇼크』 활동지와 우수 응답 사례</h2>
+<p class="lead">최원석, 더퀘스트, 117~123쪽 발췌를 읽고 답합니다. 1~4번에서 찾은 근거를 5번의 의사결정에 활용해 보세요.</p>
+<details id="tesla-worksheet" class="rl-details"><summary>학생용 활동지 미리보기</summary>
+<div class="rl-preview" id="tesla-pages"><article class="rl-print-page rl-tesla-sheet">
+<div class="rl-sheet-head"><h3>테슬라 쇼크<br>함께 생각해보기</h3><span>학번 __________ 이름 __________</span></div>
+<p>『테슬라 쇼크』 117~123쪽을 읽고 답해 보세요.</p>
+<div class="rl-sheet-task"><h4>1. 본문에 나온 기업들을 나열하시오.</h4><div class="rl-lines"></div></div>
+<div class="rl-sheet-task"><h4>2. ECU에 대하여 서술하시오.</h4><div class="rl-lines"></div></div>
+<div class="rl-sheet-task"><h4>3. 테슬라와 기존 자동차 업체의 차이점을 서술하시오.</h4><div class="rl-lines"></div></div>
+<div class="rl-sheet-task"><h4>4. 제조 분야의 수직계열화에 대하여 서술하시오.</h4><div class="rl-lines"></div></div>
+<div class="rl-sheet-task"><h4>5. 새로운 전기차 업체를 설립하는 미래의 CEO라면 무엇이 필요하다고 생각하는가?</h4><p>본문 내용을 바탕으로 필요한 것과 그 이유를 쓰시오.</p><div class="rl-lines"></div></div>
+</article></div></details>
+<button type="button" class="rl-button" data-print="tesla-pages">테슬라 쇼크 활동지 인쇄</button>
+
+<h3 class="rl-subhead">학생 결과물에서 골라 본 우수 응답</h3>
+<p>손글씨 답안에서 사고 과정이 잘 드러난 문항을 골라 요약했습니다. 각 사례 아래의 후속 질문은 수업용으로 덧붙였습니다.</p>
+<div class="rl-grid rl-examples">
+<article><h4>A · 제어 구조와 업데이트 연결</h4><p class="rl-meta">결과물 PDF 1쪽 · 5번</p><p>고성능 ECU를 중심으로 제어장치 구성을 단순화하고, 중앙에서 차량 기능을 관리하면 무선 업데이트로 기능과 성능을 개선하기 쉬울 것이라고 판단했습니다.</p><p><strong>볼 점</strong> 부품 구성의 차이를 소프트웨어 운영 방식과 연결했습니다.</p><p><strong>이어 묻기</strong> 중앙 제어부가 고장 나거나 업데이트에 실패하면 어떤 기능을 별도로 보호해야 할까요?</p></article>
+<article><h4>B · 소프트웨어 역량을 우선순위로</h4><p class="rl-meta">결과물 PDF 9쪽 · 5번</p><p>자동차가 출시 후에도 기능을 업데이트하는 플랫폼이 될 수 있다는 관점에서, 소프트웨어와 자율주행 역량을 우선 확보하겠다고 답했습니다.</p><p><strong>볼 점</strong> 읽은 내용을 바탕으로 경영 판단의 이유를 제시했습니다.</p><p><strong>이어 묻기</strong> 첫 제품에서 어떤 기능까지 직접 개발하고 어떤 기능은 협력사에 맡기겠습니까? 판단 기준을 제시해 보세요.</p></article>
+<article><h4>C · 통합 제어와 시스템 복잡도</h4><p class="rl-meta">결과물 PDF 13쪽 · 3번</p><p>통합 전자제어 플랫폼을 바탕으로 ECU 구성을 단순화하면 무선 업데이트가 쉬워지고 소프트웨어 오류도 줄어들 수 있다고 설명했습니다.</p><p><strong>볼 점</strong> 제어장치 구성과 소프트웨어의 유지·관리를 함께 생각했습니다.</p><p><strong>이어 묻기</strong> 오류가 줄었다는 판단에 어떤 시험 조건과 비교 자료가 필요할까요?</p></article>
+</div>
+<p class="rl-meta">자료 · 2026학년도 독서연계수업평가 『테슬라 쇼크』 활동지 HWP와 결과물 PDF. 사례는 문항별로 선별했으며 차량별 ECU 수나 성능을 공통 사양으로 제시하지 않았습니다.</p>
+</div></section>
+
+</div><div data-rl-page="wirephoto" data-rl-tab="lib" data-rl-title="『전쟁보도』에서 시작한 와이어포토 탐구" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>『전쟁보도』에서 시작한 와이어포토 탐구</span></div><section id="wirephoto" class="rl-ext"><div class="w">
+<h2>『전쟁보도』에서 시작한 와이어포토 탐구</h2>
+<p class="lead">언론사(史) 책의 한 장면에서 생긴 질문이 정보통신 원리 탐구와 장치 개발로 이어진 사례입니다. 이 탐구는 제72회 전국과학전람회 산업 및 에너지 부문 장려상을 받았습니다(2026, 학생 A).</p>
+
+<div class="rl-wp-book">
+<img src="wirephoto/book-cover.jpg" alt="『전쟁보도: 전시의 저널리즘』 표지" width="144" height="203" loading="lazy">
+<div>
+<p class="rl-meta" style="margin-top:0">출발한 책</p>
+<h3>『전쟁보도: 전시의 저널리즘』</h3>
+<p>스튜어트 앨런·바비 젤리저 엮음, 한국언론재단, 2007 (원서 <i>Reporting War</i>, 2004)</p>
+<p>1945년 2월 이오지마에서 찍은 성조기 게양 사진은 이틀도 안 되어 약 8,000km 떨어진 미국 신문 1면에 실렸습니다. 학생 A는 이 대목에서 멈췄습니다. <strong>삽화도 아닌 사진이 어떻게 그렇게 빨리 바다를 건넜을까?</strong></p>
+</div>
+</div>
+
+<h3 class="rl-subhead">질문이 자란 네 걸음</h3>
+<p>책의 사실에 놀란 데서 끝나지 않고, 질문의 범위를 한 단계씩 넓혔습니다.</p>
+<div class="tw"><table>
+<thead><tr><th>걸음</th><th>학생 A의 질문</th><th>찾은 것·한 일</th></tr></thead>
+<tbody>
+<tr><td>1. 사실에 놀라기</td><td>사진이 48시간 만에 8,000km를 건넜다?</td><td>책과 당시 신문 1면을 확인하고, 빠른 보도를 가능하게 한 기술이 <strong>와이어포토(WirePhoto)</strong>임을 찾음</td></tr>
+<tr><td>2. 원리 묻기</td><td>사진이 어떻게 전화선을 탈 수 있나?</td><td>사진 → 빛 → 전기 → 소리 → 전화선 → 빛 → 감광지로 이어지는 변환 순서를 정리</td></tr>
+<tr><td>3. 넓혀 보기</td><td>정보를 에너지로 바꾸는 다른 기술은?</td><td>아날로그 TV, 팩스, 자기 테이프, CT, MRI, 심우주 통신까지 7가지를 한 표로 비교 (아래)</td></tr>
+<tr><td>4. 만들어 보기</td><td>오늘의 센서와 마이크로컨트롤러로 그 과정을 눈과 귀로 볼 수 있을까?</td><td>원리 모형 → 1차 시제품 → 2차 시제품으로 시각화 장치 개발</td></tr>
+</tbody></table></div>
+
+<h3 class="rl-subhead">책 밖으로 넓힌 읽기</h3>
+<p>장치를 만들기 전에 역사·사회 자료와 기술 자료를 함께 읽었습니다. 인문 쪽 자료에서는 기술이 <em>왜</em> 퍼지고 사라지는지를, 기술 쪽 자료에서는 <em>어떻게</em> 싸게 재현할지를 얻었습니다.</p>
+<div class="tw"><table>
+<thead><tr><th>자료</th><th>성격</th><th>탐구에 준 것</th></tr></thead>
+<tbody>
+<tr><td>『전쟁보도: 전시의 저널리즘』</td><td>언론·역사</td><td>탐구의 출발점. 전쟁이 보도의 속도를 요구했다는 맥락</td></tr>
+<tr><td><i>FAXED: The Rise and Fall of the Fax Machine</i> (Coopersmith, 2015)</td><td>기술사</td><td>기술의 성공은 성능만이 아니라 표준화·사용자 요구·경제성에 달려 있다는 관점</td></tr>
+<tr><td>Wire Photography (Transatlantic Cultures, 2024)</td><td>언론사</td><td>사진 전송이 뉴스 생산 방식과 국가 간 정보 격차를 바꾼 과정</td></tr>
+<tr><td>History of the Fax Machine (HowStuffWorks)</td><td>기술사</td><td>발명 뒤 긴 정체기, 전화망과 만나 대중화, 디지털에 밀려 사라지는 기술의 일생</td></tr>
+<tr><td>학교용 광학 CT 스캐너 사례 (Orfanakis, 2017) 외</td><td>공학·교육</td><td>값싼 아두이노로도 물리 현상을 정밀하게 시각화할 수 있다는 근거</td></tr>
+<tr><td>『기술·가정 2』 교과서 (미래엔)</td><td>교과서</td><td>유선 광통신은 나오지만 음성·영상 정보의 변환 과정 설명은 짧다 → 장치의 교육적 쓸모를 확인</td></tr>
+</tbody></table></div>
+
+<h3 class="rl-subhead">읽기로 만든 비교표: 정보는 어떤 에너지를 거칠까</h3>
+<div class="tw"><table>
+<thead><tr><th>기술</th><th>정보(에너지)가 지나가는 길</th></tr></thead>
+<tbody>
+<tr><td>WirePhoto</td><td>사진 → 빛 → 전기 → 음성 → 전기 → 빛 → 사진</td></tr>
+<tr><td>아날로그 TV</td><td>빛 → 전기 → 전파 → 전기 → 전자(브라운관) → 빛</td></tr>
+<tr><td>팩스</td><td>문서 → 전기 → 음성 → 전기 → <strong>열</strong> → 문서</td></tr>
+<tr><td>자기 테이프</td><td>음성 → 전기 → 자기(기록) → 전기 → 음성</td></tr>
+<tr><td>CT</td><td>X선 → 전기 → 디지털 처리 → 빛(화면)</td></tr>
+<tr><td>MRI</td><td>자기(스핀) → 전기 → 디지털 처리(푸리에 변환) → 빛(화면)</td></tr>
+<tr><td>심우주 통신</td><td>전파 → 전기 → 전파(수십억 km) → 전기 → 디지털 복구 → 빛(화면)</td></tr>
+</tbody></table></div>
+<p class="cap">학생 A가 찾은 공통점: 어떤 기술이든 정보는 한 번은 <strong>전기</strong> 상태를 거친다. 팩스는 열을 쓰고, 현대 기술은 디지털 복구 단계가 붙는다는 점이 다르다.</p>
+
+<h3 class="rl-subhead">옛 용어와 오늘의 부품 잇기</h3>
+<p>책과 자료에 나오는 낯선 옛 장치 이름을 지금 손에 쥘 수 있는 부품으로 바꿔 읽게 한 것이 지도의 핵심이었습니다.</p>
+<div class="tw"><table>
+<thead><tr><th>와이어포토(1940년대)</th><th>학생 A의 장치(2026)</th></tr></thead>
+<tbody>
+<tr><td>사진을 감은 드럼의 회전</td><td>스텝모터 + 3D 프린터식 리니어 구동</td></tr>
+<tr><td>광 감응식 진공관</td><td>레이저 + 빛 감지 센서(CdS), ADC</td></tr>
+<tr><td>스피커 → 전화기 송화부</td><td>PWM 스피커, <code>tone()</code> 함수(밝을수록 높은 음)</td></tr>
+<tr><td>전구 + 감광액 종이 드럼</td><td>LED 밝기, LCD 픽셀 그리기</td></tr>
+<tr><td>전화선의 잡음</td><td>신호 대 잡음비(SNR) 실험: 소음을 넣어 그림이 망가지는 모습 관찰</td></tr>
+</tbody></table></div>
+
+<h3 class="rl-subhead">읽은 것을 만들다</h3>
+<p class="cap" style="margin-top:0">정보 변환 흐름: 사진 → 레이저 반사광 → 센서 전압 → 디지털 명암값 → LCD 이미지</p>
+<div class="rl-wp-figs">
+<figure><img src="wirephoto/step1-model.jpg" alt="나일론 끈이 두 원통 사이를 오가는 원리 모형" loading="lazy"><figcaption><strong>1 원리 모형</strong> 끈이 한 원통에서 풀려 다른 원통에 감기며 그림이 옮겨 가는 원리를 보여 줌</figcaption></figure>
+<figure><img src="wirephoto/step2-proto1.jpg" alt="빛 감지 센서 값을 LCD에 표시한 1차 시제품" loading="lazy"><figcaption><strong>2 1차 시제품</strong> 센서를 손으로 가리면 LCD 명암이 바뀌는지 확인</figcaption></figure>
+<figure><img src="wirephoto/step3-proto2.jpg" alt="스텝모터, 레이저, 센서, LCD를 결합한 2차 시제품" loading="lazy"><figcaption><strong>3 2차 시제품</strong> 라즈베리파이 피코(그림·12비트 센싱)와 아두이노 우노(모터)로 역할을 나눔</figcaption></figure>
+<figure><img src="wirephoto/step4-korea-map.jpg" alt="한반도 지도를 스캔해 LCD에 다시 그린 결과" loading="lazy"><figcaption><strong>4 지도 복원</strong> 한반도 지도를 읽어 냈지만 모터 보정 전이라 그림이 찌그러짐</figcaption></figure>
+</div>
+<figure class="rl-wp-booth"><img src="wirephoto/booth.jpg" alt="제72회 전국과학전람회 1447번 작품 전시 부스: 포스터와 두 장치" loading="lazy"><figcaption><strong>제72회 전국과학전람회 전시 부스</strong> 왼쪽이 원리 모형, 오른쪽이 정보 에너지 변환 시각화 장치입니다. 원본 사진의 보관 기간이 끝나 AI로 복원한 이미지이며, 포스터와 이름표의 세부 글자는 실제와 다릅니다.</figcaption></figure>
+<h4 class="rl-wp-simh">직접 해 보기: WirePhoto 시뮬레이터 (지도교사 제작)</h4>
+<div class="rl-grid">
+<article><h4>체험용 시뮬레이터</h4><p>그림을 한 줄씩 스캔해 빛의 세기를 소리 높낮이로 바꾸고, 받은 쪽에서 다시 그림으로 쌓아 올리는 과정을 봅니다.</p><p><a href="https://script.google.com/macros/s/AKfycbyB-SP0Ouhppu7cZnMMU7Bg0xP7RKtgbmt30dDybri6NlJgIE-3NOvb1R84unSeOCw/exec" target="_blank" rel="noopener">체험용 열기 ↗</a></p></article>
+<article><h4>분석용 시뮬레이터</h4><p>해상도와 잡음 크기를 바꾸며 신호 대 잡음비(SNR)가 낮아질 때 그림이 어떻게 망가지는지 확인합니다.</p><p><a href="https://script.google.com/macros/s/AKfycbxvr-GByToJZhzA3bGTI_bHtaIjR-aJR14CfSNznhQ-LQ2gI4EelBOGcw6Dl77feEk/exec" target="_blank" rel="noopener">분석용 열기 ↗</a></p></article>
+</div>
+<p>만드는 동안 모터 탈조, 발열, 통신 충돌 같은 실패가 이어졌습니다. 학생 A는 실패마다 원인과 해결을 연구노트에 남겼고, 가장 오래 막힌 문제(LCD와 시리얼 통신이 함께 안 되는 현상)는 초기화 순서를 바꿔서 풀었습니다. 장치는 아직 완성 단계가 아니며, 소리·그래프 출력과 SNR 정량 실험은 다음 과제로 남았습니다.</p>
+
+<div class="rl-callout">
+<h4>독서인문교육으로 본 의미</h4>
+<ol>
+<li><strong>인문 책에서 공학 질문을 건졌다.</strong> 전쟁 보도의 역사를 읽다가 “어떻게 가능했지?”라는 한 문장을 놓치지 않았습니다.</li>
+<li><strong>한 권에서 멈추지 않았다.</strong> 기술사·언론사·교과서를 이어 읽으며 질문을 “와이어포토”에서 “정보와 에너지”로 넓혔습니다.</li>
+<li><strong>읽은 것을 설계의 언어로 옮겼다.</strong> 옛 장치 이름을 오늘의 부품으로 바꿔 읽는 과정이 곧 설계도가 되었습니다.</li>
+</ol>
+</div>
+
+<h3 class="rl-subhead">수업에서 쓰기 (50분 제안)</h3>
+<div class="tw"><table>
+<thead><tr><th>시간</th><th>활동</th></tr></thead>
+<tbody>
+<tr><td>10분</td><td>이오지마 사진이 신문 1면에 실리기까지의 이야기를 듣고, 떠오른 질문을 하나씩 적는다.</td></tr>
+<tr><td>15분</td><td>와이어포토 변환 단계 카드(사진·빛·전기·소리·전화선·빛·감광지)를 순서대로 놓고, 체험용 시뮬레이터로 확인한다.</td></tr>
+<tr><td>15분</td><td>위 비교표의 칸 몇 개를 비워 두고 모둠별로 채운다. “모든 기술이 공통으로 거치는 에너지는?”</td></tr>
+<tr><td>10분</td><td>“이 원리를 오늘의 부품으로 보여 준다면?” 한 문장 설계와 필요한 부품 세 가지를 쓴다.</td></tr>
+</tbody></table></div>
+<div class="rl-grid rl-examples">
+<article><h4>이어 묻기 1</h4><p>팩스는 발명된 뒤 왜 수십 년이 지나서야 널리 쓰였을까? 성능 말고 무엇이 필요했을까?</p></article>
+<article><h4>이어 묻기 2</h4><p>사진이 빨리 도착하게 되면서 전쟁 보도에서 얻은 것과 잃은 것은 무엇일까?</p></article>
+<article><h4>이어 묻기 3</h4><p>전화선에 잡음이 섞이면 사진은 어떤 모양으로 망가질까? 내 휴대폰은 그 잡음을 어떻게 이겨 낼까?</p></article>
+</div>
+
+<p class="rl-meta">자료 · 제72회 전국과학전람회 작품설명서·학생작품지도논문(2026. 8. 5., 개인정보 삭제본), 국립중앙과학관 전국과학전람회 통합검색(2026). 표지 이미지 출처 교보문고(저작권은 출판사에 있음). 학생은 익명으로 표기했습니다.</p>
+</div></section>
+
+</div><div data-rl-page="kaist" data-rl-tab="lib" data-rl-title="KAIST 자기소개서 작성 연습" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>KAIST 자기소개서 작성 연습</span></div><section id="kaist" class="alt rl-ext"><div class="w">
+<h2>KAIST 자기소개서로 연습하는 질문의 힘</h2>
+<p class="lead">첨부된 자기소개서 양식을 바탕으로, 독서에서 생긴 질문을 자신의 경험·선택·배움과 연결해 쓰는 연습입니다.</p>
+<div class="tw"><table class="rl-table"><caption>첨부 자기소개서 양식 요약</caption><thead><tr><th scope="col">문항</th><th scope="col">작성할 내용</th><th scope="col">분량</th></tr></thead><tbody>
+<tr><th scope="row">1. 자기 질문</th><td>과학·기술·공학·수학에서 품은 자신만의 질문과 그 질문을 하게 된 이유</td><td>질문 150자, 이유 800자</td></tr>
+<tr><th scope="row">2. 진로 탐색</th><td>진로와 관련해 의미 있었던 학습 경험과 교내 활동</td><td>1,500자</td></tr>
+<tr><th scope="row">3. 경험 선택</th><td>타인과 공동체를 위해 노력한 경험과 배운 점 또는 학업 외 어려움과 극복 노력 중 하나</td><td>800자</td></tr>
+<tr><th scope="row">4. 진학 후 계획</th><td>희망 진로와 그에 따른 KAIST 진학 후 계획</td><td>800자</td></tr>
+<tr><th scope="row">독서이력</th><td>의미 있는 책의 제목·저자·출판사와 소감. 읽은 계기, 생각의 변화, 후속 행동을 적어 면접 답변의 근거로 활용</td><td>첨부 안내문은 3권 이내</td></tr>
+</tbody></table></div>
+<p class="rl-meta">분량은 공백 포함 첨부 양식 기준입니다. 독서이력 안내는 3권 이내로 적혀 있고 표에는 5칸이 있습니다. 수업에서는 3권 이내로 연습합니다. 제출용은 해당 모집연도·전형의 공고를 따릅니다.</p>
+<div class="rl-callout"><h3>질문이 만들어지는 과정</h3><p><strong>수업용 가상 사례.</strong> 『테슬라 쇼크』에서 제어장치를 통합하는 이유를 읽었다. 로봇 프로젝트 중 한 장치의 연결이 끊겨 다른 기능까지 멈춘 경험이 떠올랐다. 그래서 “여러 기능을 한곳에서 제어할 때 하나가 고장 나도 나머지는 작동하도록 하려면 어떻게 구성해야 할까?”라는 질문을 세웠다. 중앙 제어 방식과 독립 제어 방식을 비교하고, 한 센서의 연결을 끊었을 때 남는 기능을 기록하는 방법을 생각했다.</p></div>
+<details class="rl-details"><summary>자기소개서와 독서이력 작성 연습</summary>
+<div class="rl-form"><label for="rl-question">과학기술 분야에서 품은 나만의 질문</label><textarea id="rl-question" maxlength="150" rows="3" aria-describedby="rl-question-count"></textarea><output id="rl-question-count">0 / 150자</output>
+<label for="rl-reason">질문을 하게 된 이유</label><textarea id="rl-reason" maxlength="800" rows="7" aria-describedby="rl-reason-count"></textarea><output id="rl-reason-count">0 / 800자</output>
+<label for="rl-career">진로와 관련해 의미 있었던 학습 경험과 교내 활동</label><textarea id="rl-career" maxlength="1500" rows="7" aria-describedby="rl-career-count"></textarea><output id="rl-career-count">0 / 1500자</output>
+<label for="rl-experience-type">경험 문항 선택</label><select id="rl-experience-type"><option>공동체를 위해 노력한 경험과 배운 점</option><option>학업 외 어려움과 극복 노력</option></select>
+<label for="rl-experience">선택한 경험에서 본인이 한 행동과 배운 점</label><textarea id="rl-experience" maxlength="800" rows="5" aria-describedby="rl-experience-count"></textarea><output id="rl-experience-count">0 / 800자</output>
+<label for="rl-plan">희망 진로와 진학 후 학습 계획</label><textarea id="rl-plan" maxlength="800" rows="5" aria-describedby="rl-plan-count"></textarea><output id="rl-plan-count">0 / 800자</output>
+<label for="rl-books">독서이력 · 최대 3권</label><textarea id="rl-books" rows="5" placeholder="책 제목 / 저자 / 출판사 / 읽은 계기와 생각의 변화"></textarea>
+<p class="rl-meta">작성 내용은 이 화면에서만 확인할 수 있습니다.</p></div>
+</details>
+<div class="rl-kaist-actions"><button type="button" class="rl-button" id="kaist-print">자기소개서 양식 인쇄 · A4 4쪽</button><button type="button" class="rl-button rl-button-line" id="kaist-download">한글·워드 파일로 내려받기 (.doc)</button></div>
+<p class="rl-meta">위 연습 칸에 쓴 내용이 있으면 양식에 채워서 인쇄하거나 내려받고, 비어 있으면 빈 양식이 나옵니다. 내려받은 .doc 파일은 한글과 MS 워드에서 열고 고칠 수 있습니다.</p>
+<div id="kaist-pages" hidden></div>
+<p class="rl-meta">자료 · 첨부 「카이스트 자기소개서(질문의 힘), 독서 목록」 HWP. 가상 사례는 수업 연습용입니다.</p>
+</div></section>
+
+</div><div data-rl-page="interview" data-rl-tab="lib" data-rl-title="독서·협업 면접 질문" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>독서·협업 면접 질문</span></div><section id="interview" class="rl-ext"><div class="w">
+<h2>독서·협업 면접 질문 사례</h2>
+<p class="lead">주질문에 답한 뒤 꼬리질문으로 당시 상황, 판단 근거, 본인이 한 행동을 확인합니다.</p>
+<div class="rl-grid" id="rl-interview"><article><h3>독서활동</h3><ol class="rl-question-list"><li><strong>의미 있었던 책</strong><p>가장 큰 영향을 준 책 한 권은 무엇이며, 어떤 계기로 읽었나요?</p><details><summary>꼬리질문과 확인할 점</summary><p>책을 읽고 실제 학습이나 탐구에서 달라진 행동이 있었나요?</p><p><strong>확인할 점</strong> 독서 경험의 구체성과 행동의 연결</p></details></li><li><strong>생각의 변화</strong><p>기존에 갖고 있던 생각을 바꾼 책이 있나요?</p><details><summary>꼬리질문과 확인할 점</summary><p>어떤 대목이 생각을 바꿨고, 이후 무엇을 더 찾아보았나요?</p><p><strong>확인할 점</strong> 근거가 된 대목과 후속 탐구</p></details></li><li><strong>진로와 탐구</strong><p>읽은 책이 관심 분야나 프로젝트에 어떤 영향을 주었나요?</p><details><summary>꼬리질문과 확인할 점</summary><p>그 경험에서 이어서 연구하고 싶은 질문을 하나 골라 보세요.</p><p><strong>확인할 점</strong> 독서와 탐구의 연결</p></details></li><li><strong>두 책의 관점 비교</strong><p>같은 문제를 두 책은 어떻게 다르게 보나요?</p><details><summary>꼬리질문과 확인할 점</summary><p>두 관점을 함께 적용하면 어떤 판단을 내릴 수 있을까요?</p><p><strong>확인할 점</strong> 공통점과 차이를 근거로 비교하는 힘</p></details></li><li><strong>저자 주장 검토</strong><p>동의하기 어렵거나 더 확인하고 싶은 주장이 있었나요?</p><details><summary>꼬리질문과 확인할 점</summary><p>어떤 자료가 나오면 자신의 판단을 바꿀 수 있나요?</p><p><strong>확인할 점</strong> 검증 가능성과 판단의 한계</p></details></li></ol></article><article><h3>협업과 인성</h3><ol class="rl-question-list"><li><strong>갈등 해결</strong><p>팀에서 의견이 갈렸을 때 어떻게 결정했나요?</p><details><summary>꼬리질문과 확인할 점</summary><p>합의가 되지 않았다면 어떤 기준으로 결정을 내렸을까요?</p><p><strong>확인할 점</strong> 상대의 입장과 의사결정 기준</p></details></li><li><strong>역할 수행이 어려운 팀원</strong><p>팀원이 맡은 역할을 수행하기 어려울 때 어떻게 대응하겠습니까?</p><details><summary>꼬리질문과 확인할 점</summary><p>경험 부족과 의사소통 문제를 어떻게 확인하고 지원할까요?</p><p><strong>확인할 점</strong> 배려와 책임의 균형</p></details></li><li><strong>역할 분담과 리더십</strong><p>팀의 역할을 어떤 기준으로 나누나요?</p><details><summary>꼬리질문과 확인할 점</summary><p>성과와 구성원 모두의 성장 기회가 충돌하면 어떻게 조정하겠습니까?</p><p><strong>확인할 점</strong> 역할 배분의 공정성</p></details></li><li><strong>실패와 책임</strong><p>자신의 실수로 팀에 문제가 생겼을 때 어떻게 해결했나요?</p><details><summary>꼬리질문과 확인할 점</summary><p>팀에 어떻게 알렸고, 같은 실수를 줄이기 위해 무엇을 바꿨나요?</p><p><strong>확인할 점</strong> 공유·수습·재발 방지</p></details></li><li><strong>성과와 공정성</strong><p>좋은 결과를 위해 일부 팀원에게 부담이 몰릴 때 어떻게 판단하나요?</p><details><summary>꼬리질문과 확인할 점</summary><p>기여가 달랐다면 결과에 대한 공로를 어떻게 인정하겠습니까?</p><p><strong>확인할 점</strong> 성과와 공정성의 균형</p></details></li><li><strong>공동체 기여</strong><p>자신의 지식이나 능력으로 공동체에 기여한 경험이 있나요?</p><details><summary>꼬리질문과 확인할 점</summary><p>상대에게 실제로 도움이 됐는지 어떻게 확인했나요?</p><p><strong>확인할 점</strong> 타인의 관점에서 살핀 효과</p></details></li></ol></article></div>
+<div class="rl-callout"><h3>짝 면접 운영 예시</h3><p>독서와 협업에서 하나씩 고릅니다. 답변자가 1분 동안 말하고, 질문자는 꼬리질문 하나를 던집니다. 답변자가 확인 가능한 근거 한 가지와 다시 시도할 행동 한 가지를 적은 뒤 역할을 바꿉니다.</p></div>
+<p class="rl-meta">자료 · 첨부 「독서활동 및 협업인성질문」 PDF 1~3쪽. 질문은 교실에서 쓰기 쉽게 다듬었습니다.</p>
+</div></section>
+
+</div><div data-rl-page="future" data-rl-tab="lib" data-rl-title="발전 가능성과 제언" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>발전 가능성과 제언</span></div><section id="future" class="alt rl-ext"><div class="w">
+<h2>향후 발전 가능성과 제언</h2>
+<p class="lead">방과후에는 읽은 원리를 제작으로 옮기고, 공학개론에서는 문제와 근거를 교재로 정리하며, 생활 속의 공학에서는 기존 제품을 분석해 개선합니다.</p>
+
+<details id="book-makers" class="rl-details" open><summary>방과후 북&amp;메이커스 · 『상상하는 공학 진화하는 인간』</summary>
+<p>전학년 대상, 주당 2시간, 10주, 기술실에서 토론과 실습을 병행하는 운영안입니다. 왼쪽의 주제는 첨부 계획서, 오른쪽의 읽기·제작 과제는 도서를 활용하기 위한 제안입니다.</p>
+<div class="tw"><table class="rl-table"><caption>북&amp;메이커스 10주 운영 계획과 연계 과제</caption><thead><tr><th scope="col">주차·일자</th><th scope="col">기존 계획 주제</th><th scope="col">제안하는 읽기·제작 과제</th></tr></thead><tbody><tr><th scope="row">1주 · 9/17(목)</th><td>공학의 시작, 로봇의 원리</td><td>로봇이 사람 대신 수행할 일을 고르고 입력·제어·출력을 간단한 모형으로 표현합니다.</td></tr><tr><th scope="row">2주 · 10/1(목)</th><td>첨단 이동 기술, 자율주행과 라이다</td><td>센서 한 가지가 놓치는 상황을 찾아 장애물 감지 실험을 비교합니다.</td></tr><tr><th scope="row">3주 · 10/15(목)</th><td>인간 능력의 확장, 웨어러블 로봇</td><td>인체 움직임이 보조 장치에 전달되는 방법을 링크 모형으로 설명합니다.</td></tr><tr><th scope="row">4주 · 10/22(목)</th><td>기후 위기와 에너지 혁신</td><td>같은 일을 하는 두 장치의 에너지 사용을 비교할 기준을 정합니다.</td></tr><tr><th scope="row">5주 · 10/29(목)</th><td>미래의 생산 기술, 3D프린팅과 맞춤형 제작</td><td>사용자 요구를 하나 정하고 간단한 맞춤 부품을 모델링합니다.</td></tr><tr><th scope="row">6주 · 11/5(목)</th><td>눈에 보이지 않는 기술, 첨단 센서</td><td>같은 센서를 서로 다른 거리나 각도에서 시험하고 오차를 기록합니다.</td></tr><tr><th scope="row">7주 · 11/12(목)</th><td>생명을 구하는 공학, 의료 공학</td><td>한 의료 보조기기의 사용자 요구와 안전 조건을 정리합니다.</td></tr><tr><th scope="row">8주 · 11/19(목)</th><td>자연에서 배우는 기술, 생체 모사 로봇</td><td>생물의 구조 한 가지를 골라 모형에 적용하고 실제 효과를 확인합니다.</td></tr><tr><th scope="row">9주 · 11/26(목)</th><td>인간과 기계의 연결, 그리고 나만의 메이커 북</td><td>사람과 기계 사이에서 어떤 정보가 오가는지 설명하고 제작 과정을 한 장으로 편집합니다.</td></tr><tr><th scope="row">10주 · 12/3(목)</th><td>나만의 공학 출판회 &amp; 메이킹 전시</td><td>모형·시험 결과·수정한 부분을 전시하고 질의응답을 메이커 북에 남깁니다.</td></tr></tbody></table></div>
+<p class="rl-meta">자료 · 2026학년도 방과후학교 강의계획서 「북&amp;메이커스」 2학기 시트.</p></details>
+
+<details id="engineering-intro" class="rl-details" open><summary>공학개론 · 그랜드 퀘스트와 교재 개발</summary>
+<p>팀이 해결할 문제를 정하고, 논문으로 기술 원리를 설명하고, 독서 토론에서 관점을 비교해 공학적 질문 네 개를 남깁니다.</p>
+<div class="tw"><table class="rl-table"><caption>교재 개발 수행평가 성취 수준 요약</caption><thead><tr><th scope="col">평가요소</th><th scope="col">10점</th><th scope="col">8점</th><th scope="col">6점</th><th scope="col">4점</th></tr></thead><tbody>
+<tr><th scope="row">문제 인식 및 구체화</th><td>문제와 그랜드 퀘스트가 명확하고 팀의 고민이 아이디어·스케치에 드러남</td><td>문제와 아이디어·스케치가 적절함</td><td>문제가 다소 모호하고 협의 과정의 표현이 평면적임</td><td>문제가 불명확하거나 단순 조사에 머묾</td></tr>
+<tr><th scope="row">논문 읽어드립니다</th><td>기술과 수과학 개념을 깊이 연결하고 QR로 10~12장 분량 최신 동향을 확장</td><td>적절히 개념을 연결하고 동향을 담았으나 확장 깊이가 다소 부족함</td><td>개념 연결이 피상적이거나 QR 자료 내용·분량이 제한적임</td><td>원리 나열에 그치고 수과학 연계와 QR 활용이 미흡함</td></tr>
+<tr><th scope="row">책 읽어드립니다</th><td>다른 관점의 토의가 충실하고 네 질문이 날카로우며 공학적 가치가 큼</td><td>다른 관점과 공학적 가치가 있는 네 질문을 제시함</td><td>관점은 다양하나 전개가 약하거나 질문 일부가 평이함</td><td>요약 중심이며 질문이 네 개 미만이거나 깊이가 부족함</td></tr>
+</tbody></table></div>
+<p>총 30점, 기본점수 12점. 제출 기준일 미준수 2점, 출처 미표기 또는 자료 부정확 2점 감점이며 기본점수 미만으로 내려가지 않습니다.</p>
+<p><strong>발전 제언.</strong> 질문 네 개를 두고 ‘책 속 근거 → 토의에서 나온 다른 관점 → 확인할 자료나 실험’을 기록합니다. 교재의 QR에는 출처와 확인일을 함께 표시하고 동료 검토 때 실제 접속과 근거의 일치 여부를 확인합니다.</p>
+<p class="rl-meta">자료 · 2026학년도 1학기 공학개론 「교재 개발」 수행평가 세부 기준 이미지.</p></details>
+
+<details id="everyday-engineering" class="rl-details" open><summary>생활 속의 공학 · 『삶은 공학』과 제품 개선</summary>
+<p>2학년 52명, 4개 분반, 2학점(주당 2시간). 교재는 『삶은 공학』(빌 해맥, 윌북)과 <i lang="en">The Way Things Work</i>(David Macaulay, Dorling Kindersley)입니다. 역공학 프로젝트 30%, 아이디어 보고서 30%, 주제 발표 30%, 학습 참여도 10%로 평가합니다.</p>
+<div class="tw"><table class="rl-table"><caption>생활 속의 공학 15주 운영 계획</caption><thead><tr><th scope="col">주</th><th scope="col">교수학습 내용</th><th scope="col">『삶은 공학』 연계 주제</th></tr></thead><tbody><tr><th scope="row">1주</th><td>교과 운영과 공학의 개념</td><td>—</td></tr><tr><th scope="row">2주</th><td>공학 설계 프로세스, 문제 발견, 역공학 제품 선정</td><td>—</td></tr><tr><th scope="row">3주</th><td>공학 설계 프로세스 1, 실습 도구 사용법</td><td>발표 1 · 건축물 속의 공학</td></tr><tr><th scope="row">4주</th><td>공학 설계 프로세스 2</td><td>발표 2 · 끝없는 탐색과 개선의 사례</td></tr><tr><th scope="row">5주</th><td>생활 속 기기의 공학 요소 분석, 데스크 리서치</td><td>발표 3 · 불확실성과 해답 찾기</td></tr><tr><th scope="row">6주</th><td>역공학으로 원리·구성 요소·지식재산권 분석</td><td>발표 4 · 한정된 자원과 최적화 사례</td></tr><tr><th scope="row">7주</th><td>생활 속 제품 개선 아이디어 도출, 지식재산권 분석</td><td>—</td></tr><tr><th scope="row">8주</th><td>제품 개선 아이디어 계획서 발표</td><td>발표 5 · 실패로부터 배우는 방법</td></tr><tr><th scope="row">9주</th><td>제품 개선 아이디어 프로젝트</td><td>발표 6 · 과학적 접근과 공학적 접근</td></tr><tr><th scope="row">10주</th><td>제품 개선 아이디어 수정·작성</td><td>발표 7 · 경험칙과 미래 예측</td></tr><tr><th scope="row">11주</th><td>생활 속 기기 재활용 프로젝트 계획</td><td>발표 8 · 변화의 단계와 업사이클링의 가치</td></tr><tr><th scope="row">12주</th><td>생활 속 기기 재활용 프로젝트</td><td>발표 9 · 공학에 대한 오해와 책임</td></tr><tr><th scope="row">13주</th><td>프로젝트 최종 발표 준비 및 정리</td><td>자연을 통해 배우는 혁신</td></tr><tr><th scope="row">14주</th><td>아이디어 페어</td><td>—</td></tr><tr><th scope="row">15주</th><td>수업 마무리, 피드백, 활동 후기</td><td>—</td></tr></tbody></table></div>
+<p><strong>발전 제언.</strong> 7주차 개선 아이디어에 독서 발표에서 얻은 설계 기준을 한 가지 적용합니다. 8주차 계획 발표 때 기존 제품과 개선안의 비교 조건을 정하고, 9~10주차에는 시험 결과와 수정 전후의 차이를 아이디어 보고서에 남깁니다.</p>
+<p class="rl-meta">자료 · 2026학년도 1학기 「생활 속의 공학」 교재와 주차별 계획 이미지. 연계 주제명은 첨부 교수학습계획의 표현을 따랐습니다.</p></details>
+
+<div class="rl-callout"><h3>다음 운영에서 공통으로 남길 기록</h3>
+<ol><li>무엇을 읽고 어떤 근거에서 질문이 생겼는지 한 문장과 쪽수로 적습니다.</li><li>다른 관점이나 예상과 다른 결과를 만났을 때 질문 또는 설계를 어떻게 바꾸었는지 남깁니다.</li><li>시험 조건·비교 결과와 팀에서 맡은 일을 기록하고, 2주 안에 할 수 있는 다음 행동을 정합니다.</li></ol></div>
+</div></section>
+
+</div><div data-rl-page="s3" data-rl-tab="lib" data-rl-title="책 찾기" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>책 찾기</span></div><section id="s3"><div class="w"><h2>꾸준한 책, 떠오른 책, 최근 비중이 줄어든 책</h2>
+<p class="lead">5년 동안 10번 이상 읽힌 책 <span id="bn"></span>권을 흐름에 따라 나누었습니다. 막대는 2022년부터 2026년까지 1학기 활동 1,000건당 기록이고, 빨간 막대가 2026년입니다. 막대 높이는 책마다 가장 높은 해에 맞추었으므로, 한 책의 흐름만 보고 다른 책과 높이를 견주지 마세요. 많이 읽힌 정도는 5년 합계로 비교하세요.</p><div class="rl-insight" aria-label="자료 해석"><h3>이 자료를 이렇게 읽어요</h3><div class="rl-insight-grid"><div><h4>눈여겨볼 점</h4><ol><li><strong>꾸준한 책 11권은 수학·물리·생명과학 교양서입니다.</strong> 『미적분의 쓸모』(131건), 『이기적 유전자』(126건), 『부분과 전체』(110건)처럼 다섯 해 모두 50위 안에 든 책은 해마다 학생이 바뀌어도 계속 읽혔습니다. 선배에서 후배로 이어지는 학교의 ‘기본 서가’로 볼 수 있습니다.</li>
+<li><strong>떠오른 책은 개념을 생활과 잇는 책이 많습니다.</strong> 『같기도 하고 아니 같기도 하고』, 『미적분의 힘』, 『수학의 쓸모』, 『세상물정의 물리학』처럼 교과 개념이 실제 세상에서 어떻게 쓰이는지 보여 주는 책이 2025·26년에 두 배 넘게 늘었습니다.</li>
+<li><strong>비중이 줄어든 책에는 인문·사회 고전이 눈에 띕니다.</strong> 『멋진 신세계』, 『사피엔스』가 여기에 들어갑니다. ‘주제와 교과’에서도 인문·사회·언어 기록이 11%에서 8%로 줄었습니다.</li>
+<li><strong>한 해에 몰린 23권에는 공학 책이 여럿 있습니다.</strong> 『축적의 시간』, 『공학의 미래』, 『공학이란 무엇인가』는 특정 해에 집중적으로 읽혔습니다. 수업 도서 목록의 영향일 가능성이 큽니다(‘수업과 책’ 참고).</li></ol></div><div><h4>읽을 때 조심할 점</h4><ul><li>막대 높이는 책마다 가장 많이 읽힌 해를 기준으로 맞췄습니다. 책끼리 비교할 때는 ‘5년 합계’ 숫자를 보세요.</li><li>2026년은 1학기 기록만 들어 있습니다.</li></ul><h4>수업에서 물어보기</h4><ul><li>꾸준한 책 한 권과 떠오른 책 한 권을 골라 보세요. 두 책은 독자에게 어떤 질문을 남기나요?</li><li>내 학년이 다음 해 후배에게 남길 ‘꾸준한 책’ 한 권을 고른다면?</li></ul></div></div></div>
+<div class="ctl" id="pat" role="group" aria-label="흐름"></div>
+<div class="ctl" style="margin-top:0"><input id="q" type="search" placeholder="책 제목이나 저자로 찾기" aria-label="책 찾기"><select id="ar" aria-label="분야"></select></div>
+<p class="cap" id="patx"></p><div class="tw"><table><thead><tr><th>책</th><th class="hide">주로 읽힌 분야</th><th>1학기 흐름</th><th class="n">5년 합계</th></tr></thead><tbody id="list"></tbody></table></div><button class="more" id="more">더 보기</button></div></section></div>
+<div data-rl-page="s4" data-rl-tab="lib" data-rl-title="주제와 교과" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>주제와 교과</span></div><section id="s4" class="alt"><div class="w"><h2 id="th"></h2>
+<p class="lead" id="tl"></p><div class="rl-insight" aria-label="자료 해석"><h3>이 자료를 이렇게 읽어요</h3><div class="rl-insight-grid"><div><h4>눈여겨볼 점</h4><ol><li><strong>인공지능 책이 가장 크게 늘었습니다.</strong> 제목에 인공지능(딥러닝·머신러닝 포함)이 든 책은 1학기 활동 1,000건당 17건(2022)에서 45건(2026)이 되어, 12개 주제 가운데 가장 많이 늘었습니다. 알고리즘·코딩(21→32건), 미적분(17→31건), 신소재·배터리·반도체(13→21건)도 함께 올랐습니다.</li>
+<li><strong>학기를 타는 주제가 있습니다.</strong> 선형대수 책은 1학기에 1,000건당 11~23건 읽히지만 2학기에는 0.5~5건으로 떨어집니다. 확률·통계도 비슷합니다. 교육과정에서 그 과목을 배우는 시기를 따라 움직이는 책입니다.</li>
+<li><strong>독서가 교과 안으로 들어오고 있습니다.</strong> ‘기록한 교과’로 바꿔 보면 수학(17→21%), 물리(12→15%), 화학·생명과학(8→11%)의 비율이 올랐습니다. 반면 인문·사회·언어(11→8%)와 공학·디자인(6→4%)은 줄었습니다. 공학 인문독서가 채워 줄 빈자리입니다.</li></ol></div><div><h4>읽을 때 조심할 점</h4><ul><li>‘책 제목’에 든 낱말로 나눈 것이라 책 내용과 다를 수 있습니다.</li><li>과목을 정하지 않은 ‘공통’ 기록이 29%에서 22%로 줄면서 다른 교과의 비율이 함께 올라간 몫도 있습니다.</li><li>양자·우주 책은 2025년에 정점을 찍고 2026년에 줄었습니다. 한 해의 변화만으로 흐름이 꺾였다고 보기는 이릅니다.</li></ul><h4>수업에서 물어보기</h4><ul><li>인공지능 책이 늘어난 까닭을 세 가지로 추측해 보고, 어떤 자료로 확인할 수 있을지 말해 보세요.</li><li>공학·디자인 교과의 독서 기록을 늘리려면 어떤 책을 어느 수업에서 소개하면 좋을까요?</li></ul></div></div></div>
+<div class="ctl" id="tsel" role="group" aria-label="보기"><button data-v="topics">책 제목의 주제</button><button data-v="areas">기록한 교과</button></div>
+<div class="mini" id="mini"></div>
+<details><summary>숫자 표로 보기 (2학기 포함)</summary><div class="tw"><table id="ttab"></table></div></details></div></section></div>
+<div data-rl-page="s2" data-rl-tab="lib" data-rl-title="수업과 책" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>수업과 책</span></div><section id="s2" class="alt"><div class="w"><h2 id="h2s2">한 수업에서 주로 읽힌 책일수록 한 해에 몰린다</h2>
+<p class="lead">공학개론이나 선형대수학처럼 한 과목에서 주로 읽힌 책은 어느 해에 크게 늘었다가 사라지곤 합니다. 1학기 기록이 15건 이상인 책을 비교했습니다. 한 과목이 절반 이상을 차지한 <span id="c1"></span>, 나머지 <span id="c2"></span>이 한 해에 몰렸습니다.</p><div class="rl-insight" aria-label="자료 해석"><h3>이 자료를 이렇게 읽어요</h3><div class="rl-insight-grid"><div><h4>눈여겨볼 점</h4><ol><li><strong>한 과목에 몰린 책은 한 해에 반짝 읽힙니다.</strong> 기록의 절반 이상이 한 과목에서 나온 22권 가운데 13권(59%)이 한 해에 몰렸습니다. 여러 과목에 퍼진 63권에서는 10권(16%)뿐입니다.</li>
+<li><strong>수업 추천의 힘이 큽니다.</strong> 『8일간의 선형대수학』은 기록의 97%가 선형대수학, 『축적의 시간』·『공학의 미래』는 92%가 공학개론에서 나왔습니다. 한 수업의 도서 목록이 그해 독서를 크게 움직였다는 뜻입니다.</li>
+<li><strong>오래 읽히는 책은 여러 교과가 함께 씁니다.</strong> 『침묵의 봄』은 가장 많이 쓴 과목도 23%, 『부분과 전체』는 28%에 그칩니다. 여러 수업에서 다른 질문으로 만나는 책이 5년 내내 읽혔습니다.</li></ol></div><div><h4>읽을 때 조심할 점</h4><ul><li>수업 도서 목록과 직접 맞춰 본 결과는 아닙니다. 원인을 확정하려면 해당 과목의 추천 목록을 확인해야 합니다.</li><li>1학기 기록이 15건 이상인 책만 비교했습니다.</li></ul><h4>수업에서 물어보기</h4><ul><li>공학개론에서만 읽힌 책을 물리·정보·사회 수업에서도 쓰려면 어떤 질문을 붙이면 좋을까요?</li><li>교과 협의회에서 두 과목 이상이 함께 추천할 ‘공동 도서’를 한 권 정해 본다면?</li></ul></div></div></div><p class="cap" style="margin-top:12px"><b>두 비율을 구하는 법.</b> 과목 비율은 5년 동안의 기록 30건 가운데 18건이 공학개론이면 60%입니다. ‘한 해에 몰린 책’은 1학기 기록 20건 가운데 10건 이상이 같은 해에 있는 책입니다.</p>
+<div class="two"><div><h3>한 해에 몰린 책</h3><p class="cap">가장 많이 읽힌 과목 하나가 차지하는 비율</p><div id="conc"></div></div><div><h3>5년 내내 읽힌 책</h3><p class="cap">가장 많이 읽힌 과목 하나가 차지하는 비율</p><div id="wide"></div></div></div>
+<p class="take">수업에서 소개한 책이나 과제 목록이 영향을 주었을 가능성이 있습니다. 이 자료만으로 원인을 확정할 수는 없어, 해당 과목의 도서 목록과 맞춰 보아야 합니다.</p></div></section></div>
+<div data-rl-page="s5" data-rl-tab="lib" data-rl-title="독후 활동 수치" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>독후 활동 수치</span></div><section id="s5"><div class="w"><h2>독후 활동 여덟 가지를 숫자로 보기</h2>
+<p class="lead">2025~2026년 독후 기록 <span id="en"></span>편에서 책을 읽은 뒤의 활동이나 생각이 드러난 문장을 찾았습니다. 2025년 1학기와 2026년 1학기를 비교하면 실험·탐구 경험을 쓴 글도 3%에서 <span class="nb">7%로</span> 늘었습니다. 물음표가 있는 글은 14%에서 <span class="nb">11%로</span> 조금 줄었습니다.</p><div class="rl-insight" aria-label="자료 해석"><h3>이 자료를 이렇게 읽어요</h3><div class="rl-insight-grid"><div><h4>눈여겨볼 점</h4><ol><li><strong>‘앞으로 하겠다’는 계획이 가장 많이 늘었습니다.</strong> 계획이 드러난 글은 15%(2025년 1학기)에서 25%(2026년 1학기)가 되었습니다. 수업과 연결한 글은 두 학기 모두 24%로, 네 편 가운데 한 편꼴입니다.</li>
+<li><strong>직접 해 본 활동은 아직 적습니다.</strong> 실험·탐구는 3%에서 7%로 두 배가 되었지만, 만들기·코딩(4%)과 자료 더 찾기(4%)는 여전히 스무 편에 한 편이 안 됩니다. 다짐이 실제 행동으로 이어지도록 돕는 장치가 필요합니다(‘독서 후 계획’ 참고).</li>
+<li><strong>질문과 생각의 변화는 오히려 줄었습니다.</strong> 물음표가 있는 글은 14%에서 11%로, 생각이 바뀌었다고 쓴 글은 3%에서 2%로 줄었습니다. 다른 책·영상과 잇는 글(4→3%)도 줄었습니다. ‘읽고 묻기’는 수업에서 일부러 시켜야 자라는 활동입니다.</li></ol></div><div><h4>읽을 때 조심할 점</h4><ul><li>글 속 표현을 규칙으로 찾은 수라서 실제 활동보다 적게 또는 많게 잡혔을 수 있습니다.</li><li>2025년 2학기는 글 수가 적고(1,322편) 학기 성격이 달라, 1학기끼리 비교하는 것이 안전합니다.</li><li>‘보고 싶은 집단’을 바꾸면 학년·교과별로 다른 모습이 보입니다.</li></ul><h4>수업에서 물어보기</h4><ul><li>내 독후감에서 ‘계획’ 문장을 찾아, 2주 안에 확인할 수 있는 행동으로 바꿔 써 보세요.</li><li>책을 읽고 생긴 질문 하나를 실험이나 자료 조사로 이어 가려면 무엇이 필요할까요?</li></ul></div></div></div>
+<div class="ctl"><label for="seg">보고 싶은 집단</label><select id="seg"></select></div>
+<div class="key"><span><i style="border:3px solid #111;border-radius:50%"></i>2025년 1학기</span><span><i style="background:#9a9a9a;border-radius:50%"></i>2025년 2학기</span><span><i style="background:#111;border-radius:50%"></i>2026년 1학기</span><span><i style="background:var(--red);border-radius:50%"></i>2026년 1학기 (3%p 넘게 증가)</span></div>
+<div id="acts" style="margin-top:20px"></div><p class="cap" style="margin-top:14px">글 속 표현을 규칙으로 찾은 수입니다. 물음표가 있는 글 가운데 학생 자신의 질문은 열에 여섯 정도였습니다. 실험 경험은 책을 읽기 전의 일일 수 있습니다.</p><p class="cap" id="segn" style="margin-top:14px"></p>
+
+<details><summary>숫자 표로 보기</summary><div class="tw"><table id="atab"></table></div></details></div></section></div>
+<div data-rl-page="s6" data-rl-tab="lib" data-rl-title="18권 비교" hidden><div class="w rl-crumb" role="navigation" aria-label="자료실 경로"><a href="#lib">‹ 수업·탐구 자료실</a><span aria-hidden="true">/</span><span>18권 비교</span></div><section id="s6" class="alt"><div class="w"><h2>18권의 키워드와 활동 찾아보기</h2>
+<p class="lead">세 학기 모두 4편 이상 기록된 18권입니다. 글에 자주 나온 낱말과 학기별 활동을 볼 수 있습니다.</p><div class="rl-insight" aria-label="자료 해석"><h3>이 자료를 이렇게 읽어요</h3><div class="rl-insight-grid"><div><h4>눈여겨볼 점</h4><ol><li><strong>수학·물리 교양서에서 계획 글이 늘었습니다.</strong> ‘앞으로의 계획’으로 보면 『미적분의 쓸모』 7편 중 2편 → 11편 중 6편, 『모든 순간의 물리학』 12편 중 0편 → 13편 중 4편, 『미적분으로 바라본 하루』 14편 중 0편 → 7편 중 3편입니다.</li>
+<li><strong>같은 책도 읽히는 방식이 바뀝니다.</strong> 『침묵의 봄』은 2025년 1학기에 계획 글이 31편 중 7편이었지만 2026년에는 7편 중 0편이고, 대신 실험·탐구와 자료 찾기가 한 편씩 나왔습니다. 『화학으로 이루어진 세상』은 실험·탐구가 16편 중 0편에서 7편 중 4편으로 늘었습니다.</li>
+<li><strong>낱말에서 수업 질문을 뽑을 수 있습니다.</strong> 『침묵의 봄』 글에는 생태계·살충제·책임·균형이 자주 나옵니다. 학생이 이미 붙잡은 낱말로 발문을 만들면 토론이 쉽게 열립니다.</li></ol></div><div><h4>읽을 때 조심할 점</h4><ul><li>책 한 권의 학기별 글은 4~31편으로 적습니다. 한두 편 차이는 우연일 수 있으니 ‘어떤 활동이 가능한 책인가’를 보는 자료로 쓰세요.</li><li>요약 문장은 AI가 쓴 초안입니다.</li></ul><h4>수업에서 물어보기</h4><ul><li>내가 읽은 책을 골라, 자주 나온 낱말 두 개를 이어 질문 하나를 만들어 보세요.</li><li>실험·탐구 글이 한 편도 없는 책이라면, 그 책으로 할 수 있는 작은 실험은 무엇일까요?</li></ul></div></div></div>
+<div class="ctl"><label for="bsel">책 고르기</label><select id="bsel"></select><button id="prev">이전 책</button><button id="next">다음 책</button></div>
+<div id="book"></div>
+<h3 style="margin-top:60px;font-size:1.5rem">활동 하나로 18권 견주기</h3>
+<div class="ctl"><label for="ksel">활동 고르기</label><select id="ksel"></select></div>
+<div class="tw"><table><thead><tr><th>책</th><th>2025년 1학기</th><th>2026년 1학기</th></tr></thead><tbody id="cmp"></tbody></table></div>
+<p class="cap" style="margin-top:14px">막대 길이는 비율입니다. 책 한 권의 학기별 글은 4~31편으로 적습니다. 한두 편 차이를 큰 변화로 읽지 말고, 어떤 활동이 가능한지 살피는 자료로 써 주세요.</p></div></section></div>
+</main>
+<footer><div class="w">READ:LINK 독서 흐름 자료. 학생 이름과 학생 글 원문은 넣지 않았습니다.</div></footer>
+<div id="tip"></div>
+<script>
+const D={"mean":{"kw":{"미적분의 쓸모":{"n":[16,11],"w":[["계산",10,10],["인공지능",9,7],["현실",9,5],["속도",5,7],["예측",4,5],["공식",4,5],["변화율",4,4],["경사하강법",6,0],["최적화",3,2],["그래픽",1,2]]},"이기적 유전자":{"n":[27,14],"w":[["생존",22,8],["이타",20,6],["전략",16,9],["관점",16,8],["복제",14,7],["집단",6,5],["협력",6,3],["부모",4,4],["본능",5,2],["자연선택",1,4]]},"부분과 전체":{"n":[31,6],"w":[["양자역학",20,2],["철학",19,3],["대화",16,3],["토론",13,5],["실험",14,4],["아인슈타인",13,2],["보어",11,3],["경험",9,5],["불확정성",9,3],["정치",6,2]]},"모든 순간의 물리학":{"n":[24,13],"w":[["상대성이론",15,10],["시간",16,8],["양자역학",11,11],["공간",12,8],["중력",12,5],["관계",7,3],["공식",6,4],["블랙홀",4,4],["열",4,3],["상호작용",4,2]]},"침묵의 봄":{"n":[35,7],"w":[["생태계",24,6],["살충제",20,5],["농약",18,2],["DDT",15,2],["화학물질",11,2],["편리",9,3],["책임",10,2],["균형",9,1],["곤충",9,0],["플라스틱",5,2]]},"떨림과 울림":{"n":[23,8],"w":[["연결",13,7],["우주",12,7],["존재",13,3],["진동",8,6],["파동",8,3],["언어",7,2],["원자",5,3],["에너지",3,5],["소리",4,3],["인문학",3,1]]},"미적분으로 바라본 하루":{"n":[19,7],"w":[["커피",13,5],["속도",11,6],["일상",13,3],["도구",10,4],["변화율",5,4],["스마트폰",4,2],["교통",4,1],["도함수",3,1],["극한",2,2],["자동차",0,4]]},"화학으로 이루어진 세상":{"n":[28,7],"w":[["플라스틱",9,5],["환경",10,3],["수업",11,1],["세제",6,4],["성분",8,1],["합성",8,1],["화장품",5,3],["의약품",4,4],["음식",4,3],["염기",4,0]]},"수학이 필요한 순간":{"n":[23,10],"w":[["과정",8,8],["논리",9,6],["정답",7,7],["확률",13,0],["질문",9,3],["언어",10,2],["판단",10,0],["윤리",7,0],["페르마",5,1],["트롤리",3,0]]},"파인만의 여섯가지 물리 이야기":{"n":[20,8],"w":[["에너지",13,3],["원자",11,4],["보존",10,2],["직관",8,2],["원리",6,4],["중력",7,1],["수식",6,2],["비유",6,1],["암기",4,2],["양자역학",4,2]]},"같기도 하고 아니 같기도 하고":{"n":[25,6],"w":[["구조",10,6],["분자",10,5],["이성질체",9,3],["경계",8,2],["합성",6,3],["책임",7,1],["정체성",3,3],["거울상",3,2],["모호",4,1],["환원주의",5,0]]},"사라진 스푼":{"n":[17,5],"w":[["주기율표",11,4],["역사",8,4],["전쟁",6,4],["갈륨",5,3],["하버",4,1],["양면성",4,0],["암기",3,1],["독가스",2,1],["노벨상",2,1],["우연",3,0]]},"미적분의 힘":{"n":[16,5],"w":[["공식",9,4],["언어",6,2],["무한",6,1],["뉴턴",5,2],["아르키메데스",6,0],["변화율",5,1],["확산",4,2],["라이프니츠",5,1],["GPS",4,1],["극한",3,1]]},"수학의 쓸모":{"n":[11,7],"w":[["확률",11,6],["통계",9,6],["데이터",6,5],["불확실",7,4],["예측",7,4],["판단",5,6],["추천",7,2],["넷플릭스",6,2],["베이즈",4,2],["인공지능",2,4]]},"세상물정의 물리학":{"n":[14,8],"w":[["교통",4,4],["통계물리",4,3],["데이터",2,5],["확산",2,5],["연결망",2,3],["유행",3,2],["복잡계",1,3],["패턴",1,3],["규칙",1,3],["메르스",0,3]]},"탄소 문명":{"n":[15,4],"w":[["에너지",10,1],["설탕",7,1],["석유",7,1],["환경",6,2],["카페인",6,0],["니코틴",5,1],["연료",5,1],["역사",6,0],["녹말",4,0],["의약품",3,1]]},"소년이 온다":{"n":[13,6],"w":[["고통",9,4],["기억",9,3],["감정",8,3],["동호",7,1],["폭력",5,2],["교과서",5,2],["목소리",4,2],["희생",3,3],["시점",4,1],["죽음",3,1]]},"수학이 생명의 언어라면":{"n":[15,5],"w":[["예측",10,5],["모델",10,3],["패턴",12,0],["미분방정식",6,4],["수면",9,0],["세포",5,4],["생체",8,1],["감염",5,3],["리듬",7,1],["코로나",3,0]]}},"plan":{"n":[115,115],"r":[{"t":"공부하는 방식을 바꾸겠다","d":"공식이나 결과만 외우지 않고 의미와 과정을 생각하겠다는 다짐입니다.","e":"앞으로는 식이 나온 까닭까지 생각하며 공부하겠다.","x":"이번 주에 배운 공식 하나를 골라, 식 없이 친구에게 1분 동안 설명한다.","n":[29,46]},{"t":"자료와 기술을 따져 보겠다","d":"통계의 출처를 확인하거나 기술이 사회와 환경에 줄 영향을 함께 보겠다는 다짐입니다.","e":"그래프를 보면 누가 만든 자료인지부터 확인하겠다.","x":"이번 주 뉴스 그래프 하나의 원자료를 찾아 축과 조사 대상을 확인한다.","n":[15,20]},{"t":"생활과 마음가짐을 바꾸겠다","d":"관계, 도전, 환경 실천처럼 책에서 얻은 태도를 생활에 옮기겠다는 다짐입니다.","e":"쉽게 단정하지 않고 상대의 사정을 먼저 묻겠다.","x":"하루에 한 번, 의견이 다른 사람의 이유를 묻고 들은 답을 적는다.","n":[21,17]},{"t":"이런 사람이 되고 싶다","d":"공학자, 연구자 같은 진로나 닮고 싶은 모습을 적은 글입니다.","e":"사람에게 도움이 되는 로봇을 만드는 공학자가 되고 싶다.","x":"관심 분야 연구실 한 곳의 최근 연구 주제를 찾아 질문 두 개를 만든다.","n":[12,15]},{"t":"더 배우고 읽겠다","d":"책에서 만난 주제를 더 공부하거나 다음 책을 읽겠다는 계획입니다.","e":"이 주제를 더 깊이 공부해 보고 싶다.","x":"이해하지 못한 한 쪽을 정하고, 그 내용을 설명하는 다른 자료를 하나 읽는다.","n":[31,14]},{"t":"직접 해 보겠다","d":"실험, 설계, 분석, 관찰처럼 할 일이 정해진 계획입니다.","e":"작은 구조물을 설계해 어디에서 먼저 무너지는지 보겠다.","x":"이미 할 일이 있으니 날짜와 측정할 값을 덧붙인다.","n":[7,3]}]},"link":{"n":[109,109],"r":[{"t":"배운 개념을 책에서 다시 만났다","d":"수업에서 배운 개념이 책 속의 역사, 생활, 기술과 이어지며 쓸모와 배경을 알게 된 경우입니다.","e":"수업에서 외운 반응식이 비료와 전쟁의 역사에 나와 다르게 보였다.","x":"이 개념은 책에서 누구의 어떤 문제를 풀었나요?","n":[44,47]},{"t":"수업을 듣고 더 알고 싶어졌다","d":"수업의 주제에 흥미가 생겨 책을 찾은 경우입니다.","e":"유전 단원을 배우고 진화가 궁금해져 책을 골랐다.","x":"오늘 수업에서 더 알고 싶은 한 가지는 무엇인가요?","n":[29,22]},{"t":"수업만으로는 풀리지 않았다","d":"왜 배우는지, 왜 그런지 이해되지 않았거나 수업에서 다루지 않은 부분을 책에서 찾은 경우입니다.","e":"공식은 쓸 수 있었지만 왜 성립하는지는 설명하지 못했다.","x":"문제는 풀 수 있지만 설명은 못 하는 것이 있나요?","n":[22,21]},{"t":"과제나 실험과 이어졌다","d":"발표, 수행평가, 실험, 프로젝트를 하다가 책을 찾거나 그 경험을 책에 비추어 본 경우입니다.","e":"발표에서 설명하지 못한 부분을 책에서 찾아 보충했다.","x":"지금 하는 과제에서 막힌 곳을 책의 어느 장이 도와줄까요?","n":[11,18]},{"t":"수업에서 읽거나 추천받았다","d":"수업 도서였거나 선생님이 권한 책입니다. 이 방식으로 분명히 적은 글은 적었습니다.","e":"수업에서 함께 읽기로 한 책이었다.","x":"추천받은 책에서 나만의 질문을 하나 찾는다면 무엇인가요?","n":[3,1]}]},"views":[{"t":"이기적 유전자","q":"남을 돕는 마음도 유전자의 전략일까?","c":"2025년에는 이타적 행동까지 유전자의 전략으로 설명된다는 점에 놀란 글이 가장 많았습니다. 2026년에는 게임이론이나 문화(밈)로 넓혀 읽거나, 하나의 현상을 여러 수준에서 보는 과학의 방법에 주목한 글이 많습니다.","n":[27,14],"v":[{"t":"돕는 행동도 전략이라니","d":"희생이나 협력이 유전자의 생존 전략으로 설명된다는 점을 새롭게 받아들였습니다.","e":"이타성은 착한 마음에서 나온다고 여겼는데, 유전자의 눈으로 보면 이득이 되는 선택이었다.","ask":"꿀벌의 희생을 개체와 유전자의 눈으로 각각 설명해 볼까요?","n":[9,1]},{"t":"보는 기준을 바꾸면 설명이 달라진다","d":"진화를 개체가 아닌 유전자에서 다시 보며, 수업에서 배운 자연선택을 새로 이해했습니다.","e":"같은 현상도 개체에서 볼 때와 유전자에서 볼 때 답이 달랐다.","ask":"우리가 배운 다른 개념도 기준을 바꾸어 볼 수 있을까요?","n":[5,4]},{"t":"가족과 친구, 나를 다시 보았다","d":"가족의 사랑, 친구와의 협력과 갈등을 책의 설명으로 풀어 보았습니다.","e":"동생에게 간식을 양보한 일도 책의 눈으로 보면 다르게 읽힌다.","ask":"책의 설명으로 풀리는 내 경험과 풀리지 않는 경험은 무엇인가요?","n":[6,2]},{"t":"게임이론과 문화로 넓혀 읽었다","d":"죄수의 딜레마, 진화적으로 안정한 전략, 밈을 사회와 문화에 연결했습니다.","e":"유행이 퍼지는 모습도 복제와 선택으로 설명할 수 있을지 궁금했다.","ask":"밈의 유행과 유전자의 진화는 어디까지 같고 어디서 다를까요?","n":[2,5]},{"t":"정말 모두 유전자 때문일까","d":"이익으로 설명하기 어려운 행동이나 문화의 변화를 들어 책의 설명에 의문을 던졌습니다.","e":"이름을 밝히지 않는 기부까지 이 이론으로 설명할 수 있을까.","ask":"저자의 주장에 맞지 않는 사례를 하나 들어 볼까요?","n":[2,2]},{"t":"나는 기계일 뿐인가","d":"자유의지와 사랑까지 유전자로 설명되는 데서 허무함이나 두려움을 느꼈습니다.","e":"내가 고른 줄 알았던 행동이 정해진 것이라면 조금 무섭다.","ask":"원인을 설명할 수 있으면 그 감정의 가치도 사라질까요?","n":[3,0]}]},{"t":"침묵의 봄","q":"편리한 물질은 무엇을 남길까?","c":"2025년에는 사라진 벌과 새를 떠올린 글, 일상의 실천을 다짐한 글이 눈에 띄었습니다. 2026년 글은 7편뿐이지만, 실천 다짐보다 과학자의 책임과 사회의 감시를 이야기한 글이 많았습니다.","n":[35,7],"v":[{"t":"과학은 결과까지 책임져야 한다","d":"기술을 만드는 사람이 쓰고 난 뒤의 영향까지 생각해야 한다고 보았습니다.","e":"오염을 없애는 기술보다 처음에 무엇을 얼마나 쓸지 정하는 일이 먼저였다.","ask":"새 물질을 만들 때 누가, 언제까지 영향을 확인해야 할까요?","n":[7,3]},{"t":"내 주변에서도 사라지고 있다","d":"예전보다 줄어든 벌, 새, 곤충을 떠올리며 책의 경고를 자기 경험과 이었습니다.","e":"집 앞 화단이 예전보다 조용해진 것 같다.","ask":"정말 줄었는지 확인하려면 어떤 자료가 필요할까요?","n":[9,1]},{"t":"사람의 태도와 사회를 물었다","d":"자연을 지배하려는 태도, 정부의 결정, 다음 세대의 알 권리를 문제로 보았습니다.","e":"결정하는 사람과 피해를 입는 사람이 다르다는 점이 마음에 걸렸다.","ask":"살충제를 쓸지 누가 결정해야 할까요?","n":[5,3]},{"t":"다른 물질과 연구에도 비추어 보았다","d":"미세플라스틱, 유전자 변형 식품, 자신의 탐구에 견주거나 화학물질을 모두 나쁘게 볼 수 있는지 따졌습니다.","e":"화학물질이 나쁜 것인지, 쓰는 방식이 나쁜 것인지 나누어 생각했다.","ask":"화학물질의 이로움과 해로움을 함께 따지려면 무엇을 비교해야 할까요?","n":[8,0]},{"t":"생활에서 실천하겠다","d":"일회용품 줄이기나 친환경 소비 같은 다짐을 적었습니다.","e":"무심코 쓰던 제품의 성분을 살펴보려 한다.","ask":"내 실천의 효과는 어떻게 확인할 수 있을까요?","n":[6,0]}]},{"t":"부분과 전체","q":"과학 이론은 어떻게 만들어질까?","c":"2025년에는 과학이 세계를 해석하는 철학이기도 하다는 글이 가장 많았습니다. 2026년의 6편은 모두 토론의 힘이나 자신의 탐구 경험을 이야기했습니다.","n":[31,6],"v":[{"t":"과학은 세계를 해석하는 일이다","d":"과학을 사실의 모음이 아니라 사람이 세계를 이해하는 방식으로 보았습니다.","e":"이론은 정답이라기보다 세계를 읽는 하나의 틀처럼 느껴졌다.","ask":"과학이 해석이라면 아무 해석이나 괜찮을까요?","n":[11,0]},{"t":"내 실험을 돌아보았다","d":"예상과 다른 결과, 측정의 한계, 실험 설계 때의 논쟁을 책과 이었습니다.","e":"값이 예상과 달랐을 때 틀렸다고 지우지 않고 조건을 다시 보게 되었다.","ask":"내 탐구에서 예상과 다른 결과가 알려 준 것은 무엇인가요?","n":[7,3]},{"t":"대화와 토론이 과학을 만든다","d":"천재 혼자가 아니라 서로 반박하는 동료들 사이에서 이론이 자랐다고 보았습니다.","e":"반대 의견을 들은 뒤에야 내 주장의 약한 곳이 보였다.","ask":"토론하고 나서 내 생각이 바뀐 적이 있나요?","n":[3,3]},{"t":"책 속 논쟁 자체가 궁금했다","d":"아인슈타인과의 논쟁, 과학과 종교, 두 이론의 통합에 관심을 보였습니다.","e":"관찰할 수 있는 것만 이론에 넣어야 하는지 더 알고 싶었다.","ask":"아인슈타인과 하이젠베르크 중 누구의 생각에 더 설득되나요?","n":[6,0]},{"t":"과학자는 시대에 책임이 있다","d":"전쟁과 정치 속에서 과학자가 한 고민을 자신의 책임으로 이어 생각했습니다.","e":"연구자의 책임이 어디까지인지 생각하게 되었다.","ask":"내 연구가 나쁘게 쓰일 수 있다면 어떻게 해야 할까요?","n":[4,0]}]},{"t":"수학이 필요한 순간","q":"수학은 답을 찾는 일일까, 질문을 만드는 일일까?","c":"2025년에는 수학이 세상을 이해하는 언어라는 글과 확률로 윤리를 따지는 대목에 주목한 글이 많았습니다. 2026년의 10편은 답보다 과정이 중요하다는 글, 자기 분야에 적용해 본 글로 나뉩니다.","n":[23,10],"v":[{"t":"답보다 질문과 과정이 중요하다","d":"답을 맞히는 것보다 문제를 이해하고 질문하는 과정에 주목했습니다.","e":"풀이를 외우기 전에 문제가 무엇을 묻는지 먼저 적어 보았다.","ask":"풀지 못했지만 배운 것이 있는 문제는 무엇인가요?","n":[5,5]},{"t":"수학은 세상을 이해하는 언어다","d":"시험 과목으로 보던 수학을 생각하고 판단하는 도구로 보게 되었습니다.","e":"왜 배우는지 몰랐던 확률이 선택의 기준으로 보였다.","ask":"최근 내 선택 하나를 수학으로 설명할 수 있을까요?","n":[9,0]},{"t":"내 분야에 써 보았다","d":"설계, 프로그래밍, 자료 분석, 학교생활의 문제에 책의 생각을 적용했습니다.","e":"급식 줄을 줄이는 방법도 조건을 정하면 수학 문제가 된다.","ask":"책의 방법으로 풀 수 있는 우리 학교 문제는 무엇일까요?","n":[3,5]},{"t":"옳고 그름도 계산할 수 있을까","d":"자율주행차의 선택, 확률과 공리주의를 다룬 대목에 주목했습니다.","e":"계산이 편견을 줄일 수도 있지만 배려까지 지울까 걱정되었다.","ask":"자율주행차의 선택을 확률로 정해도 될까요?","n":[6,0]}]},{"t":"소년이 온다","q":"역사 속 사건을 어떻게 기억해야 할까?","c":"교과서의 사건을 사람의 이야기로 다시 만났다는 글이 두 해 모두 있습니다. 2025년에는 기억할 책임을 말한 글이 많았고, 2026년에는 양심과 인간성을 파고든 글이 새로 나왔습니다.","n":[13,6],"v":[{"t":"사건 뒤에 사람이 있었다","d":"날짜와 결과로 외운 사건에서 남은 사람들의 고통을 보게 되었습니다.","e":"몇 줄로 배운 사건에 이름과 얼굴이 생긴 것 같았다.","ask":"교과서 한 문장 뒤에는 누구의 이야기가 빠져 있을까요?","n":[4,4]},{"t":"기억하고 말할 책임이 있다","d":"읽는 사람도 무엇을 기억하고 말할지 정해야 한다고 느꼈습니다.","e":"잊지 않는 것도 내가 할 수 있는 일이라고 생각했다.","ask":"기억하는 일은 현재를 어떻게 바꿀 수 있을까요?","n":[5,0]},{"t":"이야기하는 방식이 달랐다","d":"여러 인물의 시점과 ‘너’라고 부르는 서술이 사건을 어떻게 다르게 보여 주는지 살폈습니다.","e":"같은 일을 여러 사람의 자리에서 보니 요약할 수 없게 되었다.","ask":"시점을 바꾸어 한 장면을 다시 써 본다면 누구의 눈을 고를까요?","n":[3,0]},{"t":"양심과 인간성을 파고들었다","d":"사람이 어떻게 선하면서도 잔혹할 수 있는지를 주제로 삼았습니다.","e":"두려운 순간에 사람을 움직이는 양심이 무엇인지 궁금했다.","ask":"작품에서 양심은 어떤 행동으로 드러나나요?","n":[0,2]},{"t":"줄거리를 중심으로 적었다","d":"인물과 사건의 순서를 정리한 글입니다.","e":"","ask":"이 줄거리에서 가장 오래 남은 장면과 그 까닭은 무엇인가요?","n":[1,0]}]}]},"con":[[22,13],[63,10]],"conc":["8일간의 선형대수학","축적의 시간","총 균 쇠","공학의 미래","물리상수는 어떻게 생겨났을까","공학이란 무엇인가"],"wide":["이기적 유전자","모든 순간의 물리학","미적분의 쓸모","침묵의 봄","부분과 전체","미적분으로 바라본 하루"],"sem":["2022-1","2022-2","2023-1","2023-2","2024-1","2024-2","2025-1","2025-2","2026-1"],"N":[2641,2208,2940,1748,2118,1412,2483,1328,1317],"books":[{"t":"미적분의 쓸모","a":"한화택","n":[12,18,15,20,23,17,7,8,11],"ar":"수학","c":["미적분과해석기하",37],"p":"꾸준"},{"t":"이기적 유전자","a":"리처드 도킨스","n":[19,7,17,16,12,14,23,4,14],"ar":"생명과학","c":["생명과학및실험1",54],"p":"꾸준"},{"t":"부분과 전체","a":"베르너 하이젠베르크","n":[15,16,7,5,13,17,19,12,6],"ar":"물리","c":["물리학및실험2",28],"p":"꾸준"},{"t":"모든 순간의 물리학","a":"카를로 로벨리","n":[6,8,27,8,12,9,12,12,13],"ar":"물리","c":["물리학및실험3",36],"p":"꾸준"},{"t":"침묵의 봄","a":"레이첼 카슨","n":[8,18,10,6,11,8,31,4,7],"ar":"생명과학","c":["생명과학및실험1",23],"p":"꾸준"},{"t":"떨림과 울림","a":"김상욱","n":[9,21,12,15,3,8,12,11,8],"ar":"물리","c":["물리학및실험2",45],"p":""},{"t":"미적분으로 바라본 하루","a":"오스카 E. 페르난데스","n":[7,17,18,9,13,9,14,5,7],"ar":"수학","c":["미적분과해석기하",42],"p":"꾸준"},{"t":"엔트로피","a":"제레미 리프킨","n":[13,15,4,15,9,13,16,6,3],"ar":"물리","c":["화학및실험2",15],"p":""},{"t":"화학으로 이루어진 세상","a":"K. 메데페셀헤르만","n":[13,13,7,10,11,6,16,10,7],"ar":"화학","c":["화학및실험2",31],"p":"꾸준"},{"t":"물고기는 존재하지 않는다","a":"룰루 밀러","n":[9,11,12,20,6,7,5,3,12],"ar":"생명과학","c":["생명과학및실험2",31],"p":""},{"t":"수학이 필요한 순간","a":"김민형","n":[9,9,11,3,12,7,17,6,10],"ar":"수학","c":["수학1",23],"p":"꾸준"},{"t":"시간은 흐르지 않는다","a":"카를로 로벨리","n":[3,5,14,9,11,12,21,7,2],"ar":"물리","c":["물리학및실험3",33],"p":""},{"t":"파인만의 여섯가지 물리 이야기","a":"리처드 파인만","n":[8,3,12,10,14,7,16,4,8],"ar":"물리","c":["물리학및실험3",34],"p":"꾸준"},{"t":"8일간의 선형대수학","a":"박부성","n":[22,1,11,0,36,0,0,0,1],"ar":"수학","c":["선형대수학",97],"p":"집중"},{"t":"같기도 하고 아니 같기도 하고","a":"로얼드 호프만","n":[8,1,3,1,21,6,20,5,6],"ar":"화학","c":["화학및실험1",35],"p":"증가"},{"t":"미술관에 간 화학자","a":"전창림","n":[2,11,13,12,8,4,7,7,2],"ar":"화학","c":["화학및실험2",41],"p":""},{"t":"총 균 쇠","a":"재레드 다이아몬드","n":[9,10,8,8,23,1,2,3,1],"ar":"인문·사회·언어","c":["세계문화지리",78],"p":"집중"},{"t":"페르마의 마지막 정리","a":"사이먼 싱","n":[3,21,13,4,7,0,10,4,3],"ar":"수학","c":["정수론",34],"p":""},{"t":"멋진 신세계","a":"올더스 헉슬리","n":[14,14,13,5,0,4,5,3,2],"ar":"인문·사회·언어","c":["국어2",12],"p":"감소"},{"t":"축적의 시간","a":"서울대학교 공과대학","n":[32,2,18,3,0,0,3,0,2],"ar":"공학·디자인","c":["공학개론",92],"p":"집중"},{"t":"사라진 스푼","a":"샘 킨","n":[6,6,6,9,7,2,9,7,5],"ar":"화학","c":["화학및실험3",28],"p":"꾸준"},{"t":"미적분의 힘","a":"스티븐 스트로가츠","n":[2,5,2,8,5,12,7,9,5],"ar":"수학","c":["미적분학1",44],"p":"증가"},{"t":"데미안","a":"헤르만 헤세","n":[6,4,17,4,2,5,6,2,7],"ar":"인문·사회·언어","c":["국어1",17],"p":""},{"t":"다정한 것이 살아남는다","a":"브라이언 헤어, 버네사 우즈","n":[8,19,0,11,2,6,3,2,0],"ar":"생명과학","c":["생명과학및실험2",59],"p":""},{"t":"이해하는 미적분 수업","a":"데이비드 애치슨","n":[4,4,2,11,3,13,6,4,3],"ar":"수학","c":["미적분학1",54],"p":"증가"},{"t":"1984","a":"조지 오웰","n":[9,4,10,1,8,0,10,0,7],"ar":"인문·사회·언어","c":["국어1",12],"p":"꾸준"},{"t":"미래를 바꾼 아홉 가지 알고리즘","a":"존 맥코믹","n":[2,3,7,14,3,3,7,4,4],"ar":"정보·AI","c":["프로그래밍1",45],"p":""},{"t":"수학의 쓸모","a":"닉 폴슨","n":[5,6,3,2,8,4,7,4,7],"ar":"수학","c":["확률과통계",17],"p":"증가"},{"t":"신은 주사위 놀이를 하지 않는다","a":"데이비드 핸드","n":[5,2,10,0,17,4,2,0,6],"ar":"수학","c":["확률과통계",67],"p":""},{"t":"동물농장","a":"조지 오웰","n":[8,10,5,6,2,2,8,4,0],"ar":"인문·사회·언어","c":["국어2",16],"p":""},{"t":"세상물정의 물리학","a":"김범준","n":[2,0,6,4,10,1,8,6,8],"ar":"물리","c":["물리학및실험3",40],"p":"증가"},{"t":"세계를 바꾼 17가지 방정식","a":"이언 스튜어트","n":[13,0,6,2,1,0,10,3,7],"ar":"수학","c":["미적분과해석기하",26],"p":""},{"t":"신도 주사위 놀이를 한다","a":"이언 스튜어트","n":[3,2,4,0,10,6,15,1,1],"ar":"수학","c":["확률과통계",40],"p":""},{"t":"정의란 무엇인가","a":"마이클 샌델","n":[5,3,8,6,12,2,5,0,1],"ar":"인문·사회·언어","c":["시민사회와정치경제",64],"p":""},{"t":"왜 세계의 절반은 굶주리는가?","a":"장 지글러","n":[12,10,3,9,0,1,4,1,1],"ar":"인문·사회·언어","c":["세계문화지리",15],"p":"집중"},{"t":"이상한 수학책","a":"벤 올린","n":[11,7,4,2,5,3,6,3,0],"ar":"수학","c":["수학2",32],"p":"감소"},{"t":"발칙한 수학책","a":"최정담","n":[14,4,8,0,3,6,1,1,3],"ar":"수학","c":["수학세미나1",28],"p":"감소"},{"t":"코스모스","a":"칼 세이건","n":[4,3,2,1,14,4,7,1,4],"ar":"지구과학","c":["지구과학및실험1",42],"p":"증가"},{"t":"탄소 문명","a":"사토 겐타로","n":[0,0,0,2,12,7,7,8,4],"ar":"화학","c":["화학및실험2",22],"p":"집중"},{"t":"공학의 미래","a":"김정호","n":[21,0,13,1,1,0,1,1,1],"ar":"공학·디자인","c":["공학개론",92],"p":"집중"},{"t":"처음 읽는 2차전지 이야기","a":"시라이시 다쿠","n":[9,4,3,2,7,1,9,1,3],"ar":"화학","c":["일반화학2",44],"p":""},{"t":"코드 브레이커","a":"월터 아이작슨","n":[2,7,1,21,0,5,2,0,1],"ar":"생명과학","c":["생명과학및실험2",85],"p":""},{"t":"나노 화학","a":"장홍제","n":[0,0,1,6,3,12,9,2,5],"ar":"화학","c":["일반화학2",24],"p":"집중"},{"t":"물리가 쉬워지는 미적분","a":"나가노 히로유키","n":[2,8,3,8,5,7,2,2,1],"ar":"수학","c":["미적분학1",34],"p":""},{"t":"생명이란 무엇인가","a":"에르빈 슈뢰딩거","n":[1,4,4,0,1,12,3,13,0],"ar":"물리","c":["일반물리학1",24],"p":""},{"t":"세계사를 바꾼 12가지 신소재","a":"사토 겐타로","n":[7,4,7,1,5,4,5,4,1],"ar":"화학","c":["화학및실험3",26],"p":""},{"t":"공학이란 무엇인가","a":"성풍현","n":[15,8,1,1,1,0,8,2,1],"ar":"공학·디자인","c":["공학개론",41],"p":"집중"},{"t":"분자 조각가들","a":"백승만","n":[0,0,13,7,2,1,4,7,3],"ar":"화학","c":["화학및실험3",41],"p":"집중"},{"t":"이중나선","a":"제임스 왓슨","n":[4,5,4,1,1,8,4,8,2],"ar":"생명과학","c":["생명과학및실험2",38],"p":""},{"t":"학문의 즐거움","a":"히로나카 헤이스케","n":[10,4,5,0,8,3,2,2,3],"ar":"수학","c":["선형대수학",16],"p":""},{"t":"사피엔스","a":"유발 하라리","n":[9,7,3,2,2,6,5,2,0],"ar":"인문·사회·언어","c":["과학문명사",8],"p":"감소"},{"t":"소년이 온다","a":"한강","n":[1,1,0,2,0,13,9,4,6],"ar":"인문·사회·언어","c":["국어1",19],"p":"집중"},{"t":"수학은 어떻게 문명을 만들었는가","a":"마이클 브룩스","n":[0,2,9,1,6,3,10,2,3],"ar":"수학","c":["수학적의사소통과문제해결1",31],"p":"증가"},{"t":"화학에서 인생을 배우다","a":"황영애","n":[4,0,2,9,5,2,4,7,3],"ar":"화학","c":["화학및실험2",42],"p":""},{"t":"과학혁명의 구조","a":"토머스 S. 쿤","n":[6,4,2,3,10,3,3,2,2],"ar":"인문·사회·언어","c":["과학문명사",31],"p":""},{"t":"김상욱의 양자 공부","a":"김상욱","n":[5,4,11,2,1,1,7,3,1],"ar":"물리","c":["물리학및실험1",29],"p":""},{"t":"물리상수는 어떻게 생겨났을까","a":"사이죠 토시미","n":[14,3,2,0,16,0,0,0,0],"ar":"물리","c":["물리학및실험3",86],"p":"집중"},{"t":"10대를 위한 정의란 무엇인가","a":"마이클 샌델","n":[18,10,0,1,3,1,0,0,0],"ar":"인문·사회·언어","c":["시민사회와정치경제",79],"p":"집중"},{"t":"물리의 정석: 고전 역학 편","a":"레너드 서스킨드 외","n":[3,7,2,1,2,3,14,0,1],"ar":"물리","c":["물리기반융합세미나1",27],"p":"집중"},{"t":"세상을 바꾼 위대한 오답","a":"김용관","n":[9,4,4,0,6,0,7,1,2],"ar":"수학","c":["수학2",24],"p":""},{"t":"우리 집에 화학자가 산다","a":"김민경","n":[2,1,4,1,3,4,8,8,2],"ar":"화학","c":["화학및실험1",30],"p":"증가"},{"t":"딥러닝을 위한 선형대수학","a":"길버트 스트랭","n":[9,0,8,0,5,0,9,1,0],"ar":"수학","c":["선형대수학",97],"p":""},{"t":"변신","a":"프란츠 카프카","n":[5,5,8,4,3,0,4,0,2],"ar":"인문·사회·언어","c":["국어1",10],"p":""},{"t":"어느 수학자의 변명","a":"G.H. 하디","n":[0,2,3,2,11,3,5,0,5],"ar":"수학","c":["미적분과해석기하",26],"p":"증가"},{"t":"공기의 연금술","a":"토머스 헤이거","n":[1,2,4,0,7,2,7,2,4],"ar":"화학","c":["일반화학2",31],"p":"증가"},{"t":"쉽게 배우는 알고리즘","a":"문병로","n":[0,11,1,12,0,3,0,2,0],"ar":"정보·AI","c":["알고리즘",97],"p":""},{"t":"우리가 빛의 속도로 갈 수 없다면","a":"김초엽","n":[16,1,1,2,3,0,1,4,1],"ar":"인문·사회·언어","c":["프기연2생명과학과인문학",14],"p":"집중"},{"t":"컴퓨터과학이 여는 세계","a":"이광근","n":[3,2,3,4,2,0,2,12,1],"ar":"정보·AI","c":["프로그래밍1",52],"p":""},{"t":"세상을 바꾼 화학","a":"원정현","n":[3,2,3,1,6,1,5,3,4],"ar":"화학","c":["화학및실험1",46],"p":"증가"},{"t":"어떻게 물리학을 사랑하지 않을 수 있을까?","a":"짐 알칼릴리","n":[8,4,0,3,4,1,3,0,4],"ar":"물리","c":["물리학및실험3",33],"p":""},{"t":"통계의 미학","a":"최제호","n":[3,2,10,0,7,1,3,0,1],"ar":"수학","c":["확률과통계",74],"p":"감소"},{"t":"객체지향의 사실과 오해","a":"조영호","n":[1,0,7,0,14,0,3,0,1],"ar":"정보·AI","c":["객체지향프로그래밍",96],"p":"집중"},{"t":"길 위의 수학자","a":"릴리언 R. 리버","n":[2,2,8,0,5,2,5,2,0],"ar":"수학","c":["수학2",23],"p":""},{"t":"정재승의 과학 콘서트","a":"정재승","n":[2,1,8,2,2,3,2,1,5],"ar":"물리","c":["물리학및실험1",23],"p":""},{"t":"화학이란 무엇인가","a":"피터 앳킨스","n":[0,0,1,0,3,4,15,0,3],"ar":"화학","c":["화학및실험1",77],"p":"집중"},{"t":"보이는 세상은 실재가 아니다","a":"카를로 로벨리","n":[5,1,0,3,3,7,3,3,0],"ar":"물리","c":["일반물리학1",32],"p":""},{"t":"위험한 과학책","a":"랜들 먼로","n":[4,2,8,3,4,1,2,0,1],"ar":"물리","c":["물리학및실험1",36],"p":"감소"},{"t":"잃어버린 게놈을 찾아서","a":"스반테 페보","n":[1,3,3,12,0,2,2,2,0],"ar":"생명과학","c":["생명과학및실험2",60],"p":""},{"t":"더 이상한 수학책","a":"벤 올린","n":[4,6,1,5,2,3,2,1,0],"ar":"수학","c":["미적분학1",46],"p":""},{"t":"물리학 시트콤","a":"크리스토프 드뢰서","n":[11,0,7,1,3,0,0,2,0],"ar":"물리","c":["물리학및실험1",50],"p":"집중"},{"t":"천문학자는 별을 보지 않는다","a":"심채경","n":[0,3,4,0,2,1,5,9,0],"ar":"지구과학","c":["지구과학및실험2",46],"p":""},{"t":"세상은 온통 화학이야","a":"마이 티 응우옌 킴","n":[1,4,1,6,1,4,6,0,0],"ar":"화학","c":["화학및실험2",39],"p":""},{"t":"수학, 인문으로 수를 읽다","a":"이광연","n":[1,5,5,0,4,3,2,1,2],"ar":"수학","c":["수학1",17],"p":""},{"t":"이토록 굉장한 세계","a":"에드 용","n":[0,0,3,2,15,1,2,0,0],"ar":"생명과학","c":["생명과학및실험3",78],"p":"집중"},{"t":"재밌어서 밤새읽는 화학 이야기","a":"사마키 다케오","n":[1,1,4,4,2,4,2,4,1],"ar":"화학","c":["화학및실험2",48],"p":""},{"t":"공정하다는 착각","a":"마이클 샌델","n":[3,6,4,3,2,2,2,0,0],"ar":"인문·사회·언어","c":["시민사회와정치경제",14],"p":""},{"t":"수학의 이유","a":"이언 스튜어트","n":[1,6,6,3,3,0,0,3,0],"ar":"수학","c":["미적분학1",27],"p":""},{"t":"수학이 생명의 언어라면","a":"김재경","n":[0,0,0,0,0,2,11,4,5],"ar":"수학","c":["수학적의사소통과문제해결1",23],"p":"집중"},{"t":"아내를 모자로 착각한 남자","a":"올리버 색스","n":[6,7,4,1,1,2,0,1,0],"ar":"생명과학","c":["뇌와행동",32],"p":""},{"t":"알고리즘이 지배한다는 착각","a":"데이비드 섬프터","n":[3,2,0,4,5,3,2,3,0],"ar":"정보·AI","c":["프로그래밍1",32],"p":""},{"t":"이토록 아름다운 수학이라면","a":"최영기","n":[3,2,2,1,4,1,3,4,2],"ar":"수학","c":["미적분학1",18],"p":""},{"t":"인더스트리 5.0","a":"이인식","n":[0,0,0,0,22,0,0,0,0],"ar":"공학·디자인","c":["공학개론",100],"p":"집중"},{"t":"하늘과 바람과 별과 인간","a":"김상욱","n":[0,0,5,5,1,2,3,5,1],"ar":"물리","c":["물리학및실험2",27],"p":""},{"t":"기계는 어떻게 생각하고 학습하는가","a":"뉴 사이언티스트 외","n":[2,3,4,2,2,6,1,0,1],"ar":"정보·AI","c":["인공지능",38],"p":""},{"t":"다정한 물리학","a":"해리 클리프","n":[0,8,3,1,1,1,1,5,1],"ar":"물리","c":["물리학및실험2",38],"p":""},{"t":"미움받을 용기","a":"기시미 이치로, 고가 후미타케","n":[5,6,2,1,1,2,2,2,0],"ar":"인문·사회·언어","c":["논리적글쓰기",5],"p":""},{"t":"미적분학 갤러리","a":"윌리엄 던햄","n":[6,5,3,1,1,0,2,2,1],"ar":"수학","c":["미적분학1",38],"p":"감소"},{"t":"새빨간 거짓말, 통계","a":"대럴 허프","n":[4,2,7,0,1,2,4,0,1],"ar":"수학","c":["확률과통계",43],"p":""},{"t":"생명의 수학","a":"이언 스튜어트","n":[4,3,7,1,1,0,3,0,2],"ar":"수학","c":["창의적문제해결과의사소통1",24],"p":""},{"t":"화학 인문과 첨단을 품다","a":"전창림","n":[6,2,6,3,2,1,1,0,0],"ar":"화학","c":["화학및실험3",29],"p":"감소"},{"t":"거의 모든 물질의 화학","a":"김병민","n":[2,1,7,1,1,3,2,2,1],"ar":"화학","c":["화학및실험3",45],"p":""},{"t":"소수와 리만 가설","a":"배리 메이저","n":[1,5,1,1,0,7,2,3,0],"ar":"수학","c":["정수론",50],"p":""},{"t":"역사가 묻고 화학이 답하다","a":"장홍제","n":[2,2,2,2,5,1,2,0,4],"ar":"화학","c":["화학및실험1",40],"p":""},{"t":"자유론","a":"존 스튜어트 밀","n":[0,1,2,11,1,4,0,0,1],"ar":"인문·사회·언어","c":["논리적글쓰기",50],"p":""},{"t":"팩트풀니스","a":"한스 로슬링","n":[1,3,5,0,1,0,1,5,4],"ar":"인문·사회·언어","c":["시민사회와정치경제",15],"p":""},{"t":"목소리를 드릴게요","a":"정세랑","n":[17,2,0,0,0,0,0,0,0],"ar":"인문·사회·언어","c":["문학1",79],"p":"집중"},{"t":"물리학자는 영화에서 과학을 본다","a":"정재승","n":[3,2,2,4,2,0,4,0,2],"ar":"물리","c":["물리학및실험1",53],"p":""},{"t":"빛의 물리학","a":"EBS 다큐프라임 빛의 물리학 제작팀","n":[5,1,1,5,3,0,2,1,1],"ar":"물리","c":["물리학및실험2",26],"p":""},{"t":"수학의 확실성","a":"모리스 클라인","n":[1,1,5,1,3,1,1,2,4],"ar":"수학","c":["미적분과해석기하",21],"p":""},{"t":"신의 방정식 오일러 공식","a":"데이비드 스팁","n":[2,0,2,8,4,1,1,1,0],"ar":"수학","c":["미적분학1",42],"p":""},{"t":"실험에 미친 화학자들의 무한도전","a":"필립 볼","n":[3,2,2,1,8,0,1,1,1],"ar":"화학","c":["화학및실험3",53],"p":"집중"},{"t":"열두 발자국","a":"정재승","n":[8,0,5,1,0,0,2,2,1],"ar":"생명과학","c":["생명과학및실험1",16],"p":"집중"},{"t":"죽은 시인의 사회","a":"N.H. 클라인바움","n":[2,1,9,3,1,0,1,1,1],"ar":"인문·사회·언어","c":["국어2",16],"p":""},{"t":"지구 끝의 온실","a":"김초엽","n":[7,0,2,6,1,0,2,1,0],"ar":"생명과학","c":["생명과학및실험2",26],"p":"감소"},{"t":"평균의 종말","a":"토드 로즈","n":[4,0,1,9,3,0,0,0,2],"ar":"인문·사회·언어","c":["논리적글쓰기",26],"p":""},{"t":"프로젝트 헤일메리","a":"앤디 위어","n":[2,2,0,0,2,2,3,1,7],"ar":"물리","c":["물리학및실험3",16],"p":"증가"},{"t":"객관성의 칼날","a":"찰스 길리스피","n":[2,3,2,1,1,3,2,2,2],"ar":"물리","c":["물리학및실험3",17],"p":""},{"t":"공학의 눈으로 미래를 설계하라","a":"연세대학교 공과대학","n":[4,1,3,0,4,0,5,1,0],"ar":"공학·디자인","c":["공학개론",56],"p":""},{"t":"도둑맞은 집중력","a":"요한 하리","n":[0,0,1,3,0,7,0,1,6],"ar":"인문·사회·언어","c":["영어독해와작문",22],"p":""},{"t":"물리의 정석: 양자 역학 편","a":"레너드 서스킨드","n":[4,1,1,3,0,3,1,2,3],"ar":"물리","c":["물리학및실험3",22],"p":""},{"t":"미술관에 간 수학자","a":"이광연","n":[2,2,4,3,0,2,2,2,1],"ar":"수학","c":["수학4",33],"p":""},{"t":"미적분, 놀라운 일상의 공식","a":"구라모토 다카후미","n":[0,0,0,0,0,6,4,7,1],"ar":"수학","c":["미적분학1",61],"p":""},{"t":"아름답고 우아한 물리학 방정식","a":"브뤼노 망술리에","n":[1,3,1,1,4,1,3,2,2],"ar":"물리","c":["물리학및실험3",33],"p":""},{"t":"이방인","a":"알베르 카뮈","n":[0,1,1,2,5,2,4,2,1],"ar":"인문·사회·언어","c":["국어2",6],"p":""},{"t":"통계학, 빅데이터를 잡다","a":"조재근","n":[1,1,2,1,5,1,3,1,3],"ar":"수학","c":["확률과통계",56],"p":""},{"t":"패러데이와 맥스웰","a":"낸시 포브스 외","n":[1,2,0,1,0,1,11,0,2],"ar":"물리","c":["일반물리학2",61],"p":"증가"},{"t":"페스트","a":"알베르 카뮈","n":[2,4,5,3,2,1,1,0,0],"ar":"인문·사회·언어","c":["생명과학및실험1",11],"p":""},{"t":"프로그래머를 위한 선형대수","a":"히라오카 카즈유키 , 호리 겐","n":[4,0,4,1,4,1,1,0,3],"ar":"수학","c":["선형대수학",72],"p":""},{"t":"화학의 미스터리","a":"김성근 외","n":[3,3,1,3,1,0,6,1,0],"ar":"화학","c":["화학및실험3",28],"p":""},{"t":"기억 전달자","a":"로이스 로리","n":[3,2,7,0,3,0,1,0,1],"ar":"인문·사회·언어","c":["국어1",12],"p":"감소"},{"t":"위험한 숫자들","a":"사너 블라우","n":[3,1,0,2,2,1,5,2,1],"ar":"수학","c":["확률과통계",47],"p":""},{"t":"이토록 뜻밖의 뇌과학","a":"리사 팰트먼 배럿","n":[2,0,3,1,1,1,4,4,1],"ar":"생명과학","c":["생명과학및실험1",41],"p":""},{"t":"통계의 거짓말","a":"게르트 보스바흐, 옌스 위르겐 코르프","n":[1,0,1,0,3,1,6,3,2],"ar":"수학","c":["확률과통계",71],"p":""},{"t":"틀리지 않는 법","a":"조던 엘렌버그","n":[1,7,1,0,1,1,2,1,3],"ar":"수학","c":["미적분학1",29],"p":""},{"t":"나 없이는 존재하지 않는 세상","a":"카를로 로벨리","n":[0,0,0,5,3,0,6,0,2],"ar":"물리","c":["물리학및실험3",38],"p":""},{"t":"선량한 차별주의자","a":"김지혜","n":[2,3,3,3,0,0,4,1,0],"ar":"인문·사회·언어","c":["논리적글쓰기",6],"p":""},{"t":"역사를 바꾼 17가지 화학 이야기.1","a":"페니 카메론 르 쿠터, 제이 버레슨","n":[2,0,4,0,1,6,1,1,1],"ar":"화학","c":["화학및실험3",44],"p":""},{"t":"인간 실격","a":"다자이 오사무","n":[2,1,3,4,3,0,2,1,0],"ar":"인문·사회·언어","c":["국어1",6],"p":""},{"t":"거의 모든 것의 역사","a":"빌 브라이슨","n":[3,1,4,1,2,3,0,0,1],"ar":"지구과학","c":["지구과학및실험1",13],"p":""},{"t":"과학은 논쟁이다","a":"이강영 외 지음","n":[13,1,0,1,0,0,0,0,0],"ar":"인문·사회·언어","c":["과학문명사",67],"p":"감소"},{"t":"무한을 넘어서","a":"유지니아 쳉","n":[1,1,5,3,0,0,2,3,0],"ar":"수학","c":["미적분과해석기하",47],"p":""},{"t":"바이오파이썬으로 만나는 생물정보학","a":"한주현","n":[2,0,1,0,7,0,5,0,0],"ar":"생명과학","c":["생명정보학",87],"p":""},{"t":"박사가 사랑한 수식","a":"오가와 요코","n":[1,1,1,2,0,3,4,1,2],"ar":"수학","c":["수학4",20],"p":""},{"t":"세계사를 바꾼 10가지 약","a":"사토 겐타로","n":[3,1,4,1,0,0,3,0,3],"ar":"생명과학","c":["생명과학및실험1",33],"p":""},{"t":"세상을 읽는 새로운 언어, 빅데이터","a":"조성준","n":[5,3,2,1,2,1,0,0,1],"ar":"정보·AI","c":["정보과학개론",27],"p":""},{"t":"수레바퀴 아래서","a":"헤르만 헤세","n":[2,3,3,1,2,0,2,1,1],"ar":"인문·사회·언어","c":["국어2",20],"p":""},{"t":"아몬드","a":"손원평","n":[3,2,9,0,1,0,0,0,0],"ar":"인문·사회·언어","c":["국어1",20],"p":"감소"},{"t":"우주의 구조","a":"브라이언 그린","n":[0,0,1,0,2,4,7,1,0],"ar":"물리","c":["일반물리학2",40],"p":""},{"t":"작별인사","a":"김영하","n":[7,1,1,2,0,1,2,0,1],"ar":"인문·사회·언어","c":["창의적글쓰기",7],"p":""},{"t":"찻잔 속 물리학","a":"헬렌 체르스키","n":[1,9,2,0,1,1,1,0,0],"ar":"물리","c":["물리학및실험2",33],"p":""},{"t":"카오스","a":"제임스 글릭","n":[1,0,1,1,0,4,3,0,5],"ar":"물리","c":["수학적의사소통과문제해결1",27],"p":""},{"t":"파인만 씨 농담도 잘하시네 1","a":"리처드 파인만","n":[2,3,1,0,4,1,2,1,1],"ar":"물리","c":["물리학및실험3",40],"p":""},{"t":"0의 발견","a":"요시다 요이치","n":[2,1,1,4,2,1,2,1,0],"ar":"수학","c":["수학3",29],"p":""},{"t":"AI는 양심이 없다","a":"김명주","n":[0,2,0,4,2,1,1,3,1],"ar":"정보·AI","c":["인공지능",43],"p":""},{"t":"공식의 아름다움","a":"양자학파","n":[1,1,0,6,2,1,2,1,0],"ar":"수학","c":["미적분학1",21],"p":""},{"t":"괴짜 물리학","a":"렛 얼레인","n":[1,0,3,2,3,1,3,0,1],"ar":"물리","c":["물리학및실험1",21],"p":""},{"t":"도시는 무엇으로 사는가","a":"유현준","n":[1,3,4,0,2,0,2,0,2],"ar":"공학·디자인","c":["도시환경과도시계획",57],"p":""},{"t":"돈으로 살 수 없는 것들","a":"마이클 샌델","n":[3,2,4,1,1,1,1,0,1],"ar":"인문·사회·언어","c":["시민사회와정치경제",14],"p":""},{"t":"무자비한 알고리즘","a":"카타리나 츠바이크","n":[2,1,2,5,1,0,0,3,0],"ar":"정보·AI","c":["알고리즘",36],"p":""},{"t":"물은 H2O인가?","a":"장하석","n":[7,0,2,1,1,1,0,1,1],"ar":"화학","c":["화학및실험3",43],"p":""},{"t":"물질의 물리학","a":"한정훈","n":[6,0,2,0,2,0,1,0,3],"ar":"물리","c":["일반물리학2",43],"p":""},{"t":"미술관에 간 물리학자","a":"서민아","n":[0,1,6,1,0,0,0,4,2],"ar":"물리","c":["일반물리학1",29],"p":""},{"t":"믹스처","a":"데이비드 라이크","n":[0,0,0,7,3,4,0,0,0],"ar":"생명과학","c":["생명과학및실험2",71],"p":""},{"t":"바이오테크 시대","a":"제러미 리프킨","n":[2,1,0,2,2,2,2,2,1],"ar":"생명과학","c":["생명과학및실험2",21],"p":""},{"t":"벌거벗은 통계학","a":"찰스 윌런","n":[4,1,1,0,8,0,0,0,0],"ar":"수학","c":["확률과통계",71],"p":""},{"t":"법정에 선 수학","a":"레일라 슈넵스, 코랄리 콜메즈","n":[2,3,5,0,1,0,2,0,1],"ar":"수학","c":["수학1",29],"p":""},{"t":"빅히스토리","a":"데이비드 크리스천","n":[0,2,0,1,8,3,0,0,0],"ar":"인문·사회·언어","c":["세계문화지리",64],"p":""},{"t":"생물과 무생물 사이","a":"후쿠오카 신이치","n":[1,3,0,0,1,1,2,2,4],"ar":"생명과학","c":["생명과학및실험2",36],"p":""},{"t":"수학이 불완전한 세상에 대처하는 방법","a":"박형주","n":[2,2,2,0,2,2,1,2,1],"ar":"수학","c":["확률과통계",14],"p":""},{"t":"아주 위험한 과학책","a":"랜들 먼로","n":[0,0,3,7,1,0,3,0,0],"ar":"물리","c":["일반화학1",14],"p":""},{"t":"일어날 일은 일어난다","a":"박권","n":[3,2,2,0,1,3,1,2,0],"ar":"물리","c":["일반물리학1",43],"p":""},{"t":"지리의 힘","a":"팀 마샬","n":[3,2,0,3,1,2,2,0,1],"ar":"인문·사회·언어","c":["세계문화지리",64],"p":""},{"t":"질병의 탄생","a":"홍윤철","n":[13,1,0,0,0,0,0,0,0],"ar":"생명과학","c":["생명과학및실험3",93],"p":"감소"},{"t":"찬란한 멸종","a":"이정모","n":[0,0,0,0,0,2,9,1,2],"ar":"생명과학","c":["생명과학및실험1",36],"p":""},{"t":"채식주의자","a":"한강","n":[0,0,0,1,2,6,2,1,2],"ar":"인문·사회·언어","c":["문학",14],"p":""},{"t":"10퍼센트 인간","a":"앨러나 콜렌","n":[0,0,0,0,7,0,1,4,1],"ar":"생명과학","c":["창발적사고와생명과학문제해결1",31],"p":""},{"t":"계산기는 어떻게 인공지능이 되었을까","a":"더멋 튜링","n":[2,3,2,1,0,2,1,1,1],"ar":"정보·AI","c":["인공지능",46],"p":""},{"t":"그가 미친 단 하나의 문제, 골드바흐의 추측","a":"아포스톨로스 독시아디스","n":[0,7,1,1,1,3,0,0,0],"ar":"수학","c":["정수론",62],"p":""},{"t":"그릿","a":"앤절라 더크워스","n":[4,3,1,1,2,0,0,0,2],"ar":"공통(과목 미지정)","c":["",0],"p":""},{"t":"기하학 세상을 설명하다","a":"조던 엘렌버그","n":[0,0,1,0,3,1,6,1,1],"ar":"수학","c":["미적분과해석기하",77],"p":""},{"t":"넛지","a":"리처드 탈러","n":[3,2,2,2,2,1,1,0,0],"ar":"인문·사회·언어","c":["시민사회와정치경제",15],"p":""},{"t":"노인과 바다","a":"어니스트 헤밍웨이","n":[0,2,3,2,2,0,2,0,2],"ar":"인문·사회·언어","c":["문학",15],"p":""},{"t":"뇌를 바꾼 공학 공학을 바꾼 뇌","a":"임창환","n":[4,3,3,0,1,0,0,2,0],"ar":"생명과학","c":["공학개론",31],"p":""},{"t":"누워서 읽는 알고리즘","a":"임백준","n":[1,2,0,1,4,1,1,2,1],"ar":"정보·AI","c":["정보과학개론",31],"p":""},{"t":"로봇 시대, 인간의 일","a":"구본권","n":[4,1,0,1,2,1,0,0,4],"ar":"공학·디자인","c":["공학개론",38],"p":""},{"t":"문명과 수학","a":"EBS 문명과 수학 제작팀","n":[1,1,5,1,2,1,2,0,0],"ar":"수학","c":["미적분과해석기하",38],"p":""},{"t":"물리학, 쿼크에서 우주까지","a":"이종필","n":[0,0,3,1,2,0,3,2,2],"ar":"물리","c":["물리학및실험3",46],"p":""},{"t":"방금 떠나온 세계","a":"김초엽","n":[9,0,1,0,1,0,1,0,1],"ar":"인문·사회·언어","c":["문학1",54],"p":"감소"},{"t":"분자 사용 설명서","a":"김지환","n":[6,1,1,0,1,0,1,0,3],"ar":"화학","c":["일반화학2",38],"p":""},{"t":"생명이란 무엇인가","a":"폴 너스","n":[6,1,1,2,1,1,0,1,0],"ar":"생명과학","c":["생명과학및실험1",54],"p":""},{"t":"생활 속의 화학과 고분자","a":"정진철","n":[0,1,7,0,0,2,3,0,0],"ar":"화학","c":["화학및실험3",38],"p":""},{"t":"소수 공상","a":"김민형","n":[1,2,0,10,0,0,0,0,0],"ar":"수학","c":["정수론",77],"p":""},{"t":"소수는 어떻게 사람을 매혹하는가?","a":"다케우치 가오루","n":[1,3,1,4,1,1,1,1,0],"ar":"수학","c":["정수론",62],"p":""},{"t":"엘러건트 유니버스","a":"브라이언 그린","n":[1,2,1,0,3,3,2,0,1],"ar":"물리","c":["일반물리학1",23],"p":""},{"t":"역사를 바꾼 17가지 화학 이야기","a":"페니 르 쿠터, 제이 버레슨","n":[2,0,0,2,2,2,2,0,3],"ar":"화학","c":["화학및실험1",31],"p":""},{"t":"온도계의 철학","a":"장하석","n":[1,0,1,0,4,4,0,3,0],"ar":"물리","c":["일반물리학1",31],"p":""},{"t":"원소의 이름","a":"피터 워더스","n":[1,5,1,1,1,0,0,3,1],"ar":"화학","c":["화학및실험2",23],"p":""},{"t":"이것이 인공지능이다","a":"김명락","n":[0,2,8,1,0,1,1,0,0],"ar":"정보·AI","c":["객체지향프로그래밍",54],"p":""},{"t":"종의 기원","a":"찰스 다윈","n":[1,1,3,0,0,2,1,4,1],"ar":"생명과학","c":["생명과학및실험2",54],"p":""},{"t":"퀀텀의 세계","a":"이순칠","n":[2,2,5,0,1,0,1,1,1],"ar":"물리","c":["일반물리학2",31],"p":""},{"t":"화려한 화학의 시대","a":"프랭크 A. 폰 히펠","n":[5,4,0,0,0,2,1,0,1],"ar":"화학","c":["일반화학1",23],"p":""},{"t":"AI는 세상을 어떻게 바꾸는가","a":"장동선","n":[1,0,1,2,4,0,3,0,1],"ar":"정보·AI","c":["객체지향프로그래밍",50],"p":""},{"t":"AI로 일하는 기술","a":"장동인","n":[0,1,3,7,0,1,0,0,0],"ar":"정보·AI","c":["인공지능",67],"p":""},{"t":"If I Had Your Face","a":"Frances Cha","n":[0,12,0,0,0,0,0,0,0],"ar":"인문·사회·언어","c":["영어독해와작문",100],"p":""},{"t":"게으른 자를 위한 수상한 화학책","a":"이광렬","n":[0,0,0,0,3,3,5,1,0],"ar":"화학","c":["화학및실험3",33],"p":""},{"t":"고양이와 물리학","a":"블라트코 베드럴","n":[0,0,6,1,1,1,1,2,0],"ar":"물리","c":["물리학및실험3",50],"p":""},{"t":"공대에 가고 싶어졌습니다","a":"서울대학교 공과대학 우수학생센터 '공우'","n":[5,3,0,1,1,0,0,1,1],"ar":"공학·디자인","c":["공학개론",25],"p":""},{"t":"구의 증명","a":"최진영","n":[2,1,1,0,2,1,2,1,2],"ar":"인문·사회·언어","c":["문학2",8],"p":""},{"t":"군주론","a":"니콜로 마키아벨리","n":[3,0,2,0,3,1,1,2,0],"ar":"인문·사회·언어","c":["한국사1",17],"p":""},{"t":"다시 미분 적분","a":"나가노 히로유키","n":[0,0,4,2,1,1,2,1,1],"ar":"수학","c":["창의적문제해결과의사소통1",25],"p":""},{"t":"로봇 다빈치, 꿈을 설계하다","a":"데니스 홍","n":[0,0,4,0,2,0,4,1,1],"ar":"공학·디자인","c":["공학개론",33],"p":""},{"t":"리만 가설","a":"존 더비셔","n":[1,3,1,0,4,1,2,0,0],"ar":"수학","c":["정수론",33],"p":""},{"t":"물리와 철학","a":"베르너 하이젠베르크","n":[2,2,0,0,5,1,1,0,1],"ar":"물리","c":["물리학및실험3",42],"p":""},{"t":"물리의 정석: 특수 상대성 이론과 고전 장론 편","a":"레너드 서스킨드","n":[1,4,0,0,1,0,6,0,0],"ar":"물리","c":["일반물리학2",42],"p":""},{"t":"물리학자는 두뇌를 믿지 않는다","a":"브라이언 키팅","n":[0,0,0,0,6,4,1,1,0],"ar":"물리","c":["물리학및실험3",58],"p":""},{"t":"비전공자도 이해할 수 있는 AI 지식","a":"박상길","n":[0,3,2,1,2,1,1,0,2],"ar":"정보·AI","c":["정보과학개론",17],"p":""},{"t":"생각의 탄생","a":"로버트 루트번스타인, 미셸 루트번스타인","n":[3,2,2,0,1,1,1,1,1],"ar":"생명과학","c":["뇌와행동",8],"p":""},{"t":"생각하지 않는 사람들","a":"니콜라스 카","n":[1,0,0,1,3,6,1,0,0],"ar":"정보·AI","c":["알고리즘",42],"p":""},{"t":"세계사를 바꾼 화학 이야기","a":"오미야 오사무","n":[0,0,1,1,5,0,3,0,2],"ar":"화학","c":["화학및실험3",42],"p":""},{"t":"소프트웨어 세상을 여는 컴퓨터 과학","a":"김종훈","n":[0,0,9,0,3,0,0,0,0],"ar":"정보·AI","c":["정보과학개론",100],"p":""},{"t":"스핀","a":"이강영","n":[0,1,1,0,1,0,8,1,0],"ar":"물리","c":["일반물리학2",58],"p":""},{"t":"시간의 역사","a":"스티븐 호킹","n":[0,1,2,1,4,1,2,1,0],"ar":"물리","c":["일반물리학2",33],"p":""},{"t":"안녕, 인간","a":"해나 프라이","n":[0,10,0,2,0,0,0,0,0],"ar":"정보·AI","c":["프로그래밍1",100],"p":""},{"t":"알고리즘이 욕망하는 것들","a":"에드 핀","n":[1,5,2,1,1,1,1,0,0],"ar":"정보·AI","c":["알고리즘",50],"p":""},{"t":"엔드 오브 타임","a":"브라이언 그린","n":[2,2,3,0,0,1,0,1,3],"ar":"물리","c":["물리학및실험3",25],"p":""},{"t":"인공지능과 뇌는 어떻게 생각하는가","a":"이상완","n":[0,3,4,2,0,1,1,1,0],"ar":"정보·AI","c":["프로그래밍1",25],"p":""},{"t":"인생도 미분이 될까요","a":"반은섭","n":[2,2,1,3,1,0,2,0,1],"ar":"수학","c":["수학2",33],"p":""},{"t":"제대로 배우는 수학적 최적화","a":"우메타니 슌지","n":[1,1,0,1,7,0,1,0,1],"ar":"수학","c":["선형대수학",42],"p":""},{"t":"통계의 함정","a":"게르트 기거렌처, 발터 크래머","n":[0,0,6,0,3,0,3,0,0],"ar":"수학","c":["확률과통계",92],"p":""},{"t":"화학의 시대","a":"필립 볼","n":[0,0,0,0,9,0,2,1,0],"ar":"화학","c":["화학및실험3",83],"p":""},{"t":"히트 리프레시","a":"사티아 나델라","n":[0,0,0,0,0,0,8,1,3],"ar":"정보·AI","c":["객체지향프로그래밍",50],"p":""},{"t":"6도의 멸종","a":"마크 라이너스","n":[0,3,1,1,1,1,2,2,0],"ar":"지구과학","c":["지구과학및실험2",27],"p":""},{"t":"n분의 1의 함정","a":"하임 샤피라","n":[3,1,3,0,0,0,3,0,1],"ar":"수학","c":["확률과통계",27],"p":""},{"t":"x의 즐거움","a":"스티븐 스트로가츠","n":[3,1,1,0,0,3,2,0,1],"ar":"수학","c":["미적분학1",27],"p":""},{"t":"교양인을 위한 수학사 강의","a":"이언 스튜어트","n":[3,1,4,0,2,0,0,0,1],"ar":"수학","c":["수학사및수학실험",55],"p":""},{"t":"기묘한 수학책","a":"데이비드 달링, 아그니조 배너지","n":[2,1,1,2,1,0,3,0,1],"ar":"수학","c":["수학1",36],"p":""},{"t":"나미야 잡화점의 기적","a":"히가시노 게이고","n":[2,0,5,3,0,1,0,0,0],"ar":"인문·사회·언어","c":["국어2",9],"p":""},{"t":"나의 행복한 물리학 특강","a":"월터 르윈","n":[0,2,0,1,3,2,2,0,1],"ar":"물리","c":["물리학및실험2",36],"p":""},{"t":"다시, 수학이 필요한 순간","a":"김민형","n":[3,2,3,0,1,0,1,1,0],"ar":"수학","c":["수학1",18],"p":""},{"t":"면역","a":"필리프 데트머","n":[0,0,1,1,0,1,5,1,2],"ar":"생명과학","c":["생명과학및실험1",36],"p":""},{"t":"미래의 수학자에게","a":"이언 스튜어트","n":[1,1,0,1,4,0,1,3,0],"ar":"수학","c":["수학4",27],"p":""},{"t":"부엌의 화학자","a":"라파엘 오몽","n":[2,3,4,0,0,0,2,0,0],"ar":"화학","c":["화학및실험3",64],"p":""},{"t":"불편한 편의점","a":"김호연","n":[5,0,1,2,1,1,1,0,0],"ar":"인문·사회·언어","c":["국어1",9],"p":""},{"t":"사회계약론","a":"장자크 루소","n":[2,4,2,1,0,2,0,0,0],"ar":"인문·사회·언어","c":["시민사회와정치경제",82],"p":""},{"t":"상품의 화학","a":"존 엠슬리","n":[0,0,3,4,2,1,0,1,0],"ar":"화학","c":["화학및실험3",45],"p":""},{"t":"생명과학, 신에게 도전하다","a":"김응빈","n":[2,1,2,2,0,0,1,2,1],"ar":"생명과학","c":["생명과학및실험1",27],"p":""},{"t":"세상을 움직이는 수학개념 100","a":"라파엘 로젠","n":[0,2,6,0,0,0,1,1,1],"ar":"수학","c":["창의적문제해결과의사소통1",27],"p":""},{"t":"수학은 어떻게 무기가 되는가","a":"다카하시 요이치","n":[0,2,3,2,1,0,2,0,1],"ar":"수학","c":["수학2",18],"p":""},{"t":"수학자가 알려주는 전염의 원리","a":"애덤 쿠차르스키","n":[1,1,3,2,1,1,2,0,0],"ar":"수학","c":["창의적문제해결과의사소통1",18],"p":""},{"t":"아인슈타인의 시계, 푸앵카레의 지도","a":"피터 갤리슨","n":[0,1,0,1,8,0,1,0,0],"ar":"물리","c":["물리학및실험1",45],"p":""},{"t":"양자컴퓨터의 미래","a":"미치오 카쿠","n":[0,0,0,1,2,4,3,0,1],"ar":"물리","c":["프로그래밍1",27],"p":""},{"t":"엄청나게 복잡하고 끔찍하게 재밌는 문제들","a":"토마스 포비","n":[2,2,1,0,6,0,0,0,0],"ar":"물리","c":["물리학및실험3",27],"p":""},{"t":"에미 뇌터, 그녀의 좌표","a":"에두아르도 사엔스 데 카베손","n":[7,0,1,0,2,1,0,0,0],"ar":"수학","c":["선형대수학",55],"p":""},{"t":"오일러가 사랑한 수 e","a":"엘리 마오","n":[4,0,4,1,0,1,1,0,0],"ar":"수학","c":["미적분과해석기하",27],"p":""},{"t":"우리는 미래에 살고 있다","a":"서울대학교 공과대학","n":[4,2,0,0,3,1,0,0,1],"ar":"공학·디자인","c":["공학개론",27],"p":""},{"t":"우리는 왜 잠을 자야 할까","a":"매슈 워커","n":[0,0,0,6,0,0,0,4,1],"ar":"생명과학","c":["뇌와행동",18],"p":""},{"t":"유클리드의 창 : 기하학 이야기","a":"레오나르드 믈로디노프","n":[0,0,0,0,10,0,0,0,1],"ar":"수학","c":["미적분과해석기하",91],"p":""},{"t":"응용이 보이는 선형대수학","a":"이건명","n":[2,0,1,0,0,0,8,0,0],"ar":"수학","c":["선형대수학",100],"p":""},{"t":"이토록 공부가 재미있어지는 순간","a":"박성혁","n":[3,1,3,2,0,0,1,1,0],"ar":"인문·사회·언어","c":["국어1",18],"p":""},{"t":"재밌어서 밤새 읽는 물리 이야기","a":"사마키 다케오","n":[1,0,2,2,1,3,2,0,0],"ar":"물리","c":["물리학및실험1",45],"p":""},{"t":"천재들의 수학 노트","a":"박부성","n":[1,1,2,0,1,0,2,3,1],"ar":"수학","c":["수학4",27],"p":""},{"t":"최무영 교수의 물리학 강의","a":"최무영","n":[1,1,3,0,3,1,2,0,0],"ar":"물리","c":["일반물리학2",36],"p":""},{"t":"확장된 표현형","a":"리처드 도킨스","n":[1,1,1,1,5,0,0,1,1],"ar":"생명과학","c":["생명과학및실험3",27],"p":""},{"t":"The Giver","a":"Lois Lowry","n":[0,1,1,1,1,0,4,2,0],"ar":"인문·사회·언어","c":["영어1",40],"p":""},{"t":"경험은 어떻게 유전자에 새겨지는가","a":"데이비드 무어","n":[0,0,0,3,0,3,3,1,0],"ar":"생명과학","c":["일반생명과학",30],"p":""},{"t":"공간의 미래","a":"유현준","n":[2,2,3,0,0,1,1,1,0],"ar":"공학·디자인","c":["도시환경과도시계획",20],"p":""},{"t":"공학을 생각한다","a":"헨리 페트로스키","n":[1,5,1,0,0,0,1,0,2],"ar":"공학·디자인","c":["창의적공학설계",40],"p":""},{"t":"교양인을 위한 화학사 강의","a":"옌스 죈트겐","n":[1,2,2,1,1,2,1,0,0],"ar":"화학","c":["화학및실험2",30],"p":""},{"t":"국가란 무엇인가","a":"유시민","n":[3,0,1,6,0,0,0,0,0],"ar":"인문·사회·언어","c":["시민사회와정치경제",70],"p":""},{"t":"기계는 왜 학습하는가","a":"아닐 아난타스와미","n":[0,0,0,0,0,0,3,2,5],"ar":"정보·AI","c":["인공지능프로젝트",30],"p":""},{"t":"나는 내가 죽었다고 생각했습니다","a":"질 볼트 테일러","n":[4,1,2,0,1,1,1,0,0],"ar":"생명과학","c":["생명과학및실험3",30],"p":""},{"t":"나는 어쩌다 명왕성을 죽였나","a":"마이크 브라운","n":[1,0,4,0,1,0,2,1,1],"ar":"지구과학","c":["지구과학및실험1",90],"p":""},{"t":"다윈의 식탁","a":"장대익","n":[2,3,1,0,3,0,1,0,0],"ar":"생명과학","c":["생명과학및실험1",50],"p":""},{"t":"더 위험한 과학책","a":"랜들 먼로","n":[2,0,3,1,0,0,2,1,1],"ar":"물리","c":["물리학및실험1",20],"p":""},{"t":"데일 카네기 인간관계론","a":"데일 카네기","n":[0,0,2,1,1,1,4,1,0],"ar":"공통(과목 미지정)","c":["",0],"p":""},{"t":"도파민네이션","a":"애나렘키","n":[1,0,5,1,2,0,0,0,1],"ar":"생명과학","c":["생명과학및실험3",50],"p":""},{"t":"물리학자처럼 영화 보기","a":"다카미즈 유이치","n":[0,1,4,0,0,3,1,1,0],"ar":"물리","c":["물리학및실험2",30],"p":""},{"t":"밑바닥부터 시작하는 딥러닝","a":"사이토 고키","n":[1,0,4,1,0,1,0,0,3],"ar":"정보·AI","c":["객체지향프로그래밍",40],"p":""},{"t":"반도체 제국의 미래","a":"정인성","n":[0,4,3,0,1,0,0,1,1],"ar":"물리","c":["물리학및실험2",10],"p":""},{"t":"부와 권력의 비밀 지도력","a":"김이재","n":[0,4,0,6,0,0,0,0,0],"ar":"인문·사회·언어","c":["세계문화지리",90],"p":""},{"t":"빌 게이츠, 기후재앙을 피하는 법","a":"빌 게이츠","n":[1,2,2,0,1,0,2,0,2],"ar":"지구과학","c":["지구과학및실험2",10],"p":""},{"t":"상대성의 특수이론과 일반이론","a":"알베르트 아인슈타인","n":[0,1,0,0,0,1,8,0,0],"ar":"물리","c":["일반물리학2",80],"p":""},{"t":"색다른 수학의 발견","a":"안정미","n":[0,2,1,1,3,0,2,0,1],"ar":"수학","c":["미적분과해석기하",30],"p":""},{"t":"세상에서 가장 재미있는 미적분","a":"래리 고닉","n":[2,3,1,0,3,1,0,0,0],"ar":"수학","c":["미적분과해석기하",50],"p":""},{"t":"수학으로 생각하는 힘","a":"키트 예이츠","n":[1,0,5,2,0,0,0,0,2],"ar":"수학","c":["수학1",50],"p":""},{"t":"수학의 언어로 세상을 본다면","a":"오구리 히로시","n":[3,0,0,0,0,3,3,0,1],"ar":"수학","c":["미적분학1",30],"p":""},{"t":"수학적 사고법","a":"요시자와 미쓰오","n":[1,1,1,2,2,1,1,1,0],"ar":"수학","c":["수학4",30],"p":""},{"t":"아인슈타인의 냉장고","a":"폴 센","n":[2,1,3,3,1,0,0,0,0],"ar":"물리","c":["물리학및실험2",30],"p":""},{"t":"알고리즘, 인생을 계산하다","a":"브라이언 크리스천 외","n":[0,0,1,1,0,0,0,4,4],"ar":"정보·AI","c":["알고리즘",20],"p":""},{"t":"연금술사","a":"파울로 코엘료","n":[1,3,4,1,0,0,1,0,0],"ar":"인문·사회·언어","c":["국어1",10],"p":""},{"t":"원소 이야기","a":"팀 제임스","n":[0,5,0,0,0,1,1,2,1],"ar":"화학","c":["일반화학1",30],"p":""},{"t":"위대한 개츠비","a":"F. 스콧 피츠제럴드","n":[0,0,3,1,2,0,2,0,2],"ar":"인문·사회·언어","c":["국어1",10],"p":""},{"t":"이렇게 흘러가는 세상","a":"송현수","n":[2,3,0,0,0,0,2,2,1],"ar":"물리","c":["물리학및실험2",30],"p":""},{"t":"인간관계론","a":"데일 카네기","n":[3,2,1,1,1,0,1,1,0],"ar":"인문·사회·언어","c":["국어1",10],"p":""},{"t":"인생에서 수학 머리가 필요한 순간","a":"임동규","n":[1,0,5,1,1,0,0,2,0],"ar":"수학","c":["창의적문제해결과의사소통1",40],"p":""},{"t":"인터스텔라의 과학","a":"킵손","n":[0,0,0,7,1,1,1,0,0],"ar":"물리","c":["일반물리학1",50],"p":""},{"t":"자연은 어떻게 발명하는가","a":"닐 슈빈","n":[0,0,2,5,0,3,0,0,0],"ar":"생명과학","c":["생명과학및실험2",80],"p":""},{"t":"재밌어서 밤새 읽는 원소 이야기","a":"사마키 다케오","n":[0,0,3,0,1,1,3,1,1],"ar":"화학","c":["화학및실험1",60],"p":""},{"t":"중력파, 아인슈타인의 마지막 선물","a":"오정근","n":[0,0,1,2,1,1,4,1,0],"ar":"물리","c":["물리학및실험2",30],"p":""},{"t":"지구를 위한다는 착각","a":"마이클 셸런버거","n":[2,1,3,2,0,1,1,0,0],"ar":"지구과학","c":["지구과학및실험2",20],"p":""},{"t":"파인만 씨, 농담도 잘하시네!","a":"리처드 파인만","n":[0,0,0,1,2,2,3,0,2],"ar":"물리","c":["물리학및실험1",40],"p":""},{"t":"프로그래머를 위한 확률과 통계","a":"히라오카 카즈유키, 호리 겐","n":[0,0,5,0,2,2,0,0,1],"ar":"수학","c":["확률과통계",60],"p":""},{"t":"피타고라스 생각 수업","a":"이광연","n":[0,0,4,3,0,0,1,2,0],"ar":"수학","c":["수학3",20],"p":""},{"t":"하리하라의 생물학 카페","a":"이은희","n":[0,0,2,1,2,1,3,0,1],"ar":"생명과학","c":["생명과학및실험1",40],"p":""},{"t":"흐르는 것들의 역사","a":"송현수","n":[0,0,1,1,4,1,1,2,0],"ar":"물리","c":["물리학및실험1",50],"p":""}],"top":{"2022-1":[19,13,39,1,57,105,66,46,2,18],"2023-1":[3,6,19,22,1,0,11,39,18,15],"2024-1":[13,0,16,91,14,28,56,83,71,37],"2025-1":[4,1,11,14,2,10,7,12,8,32],"2026-1":[1,3,9,0,10,5,30,12,25,22]},"topics":{"인공지능":[17.0,22.6,41.2,32.0,29.3,22.7,34.2,27.9,44.8],"알고리즘·코딩":[20.8,33.1,32.0,50.9,40.6,37.5,26.2,30.1,31.9],"미적분":[17.0,33.1,21.1,41.2,29.7,53.8,23.4,36.1,31.1],"선형대수":[16.7,0.5,12.2,4.6,22.7,2.8,16.1,1.5,11.4],"확률·통계":[26.5,14.5,29.9,8.0,49.1,20.5,31.8,9.8,27.3],"양자":[11.0,9.1,11.2,6.3,7.6,17.7,23.4,15.8,14.4],"우주·시간":[24.2,20.8,29.3,29.2,35.4,48.9,52.4,33.9,22.0],"기후·환경":[16.7,26.3,16.3,20.0,24.6,20.5,27.4,26.4,17.5],"뇌·마음":[15.5,15.4,16.7,14.3,19.8,25.5,11.7,34.6,13.7],"유전·진화·생명":[37.9,26.7,34.0,40.0,29.3,45.3,39.5,40.7,44.8],"신소재·배터리·반도체":[12.5,9.5,13.3,10.3,11.3,17.7,21.3,10.5,20.5],"정의·경제·사회":[25.7,33.1,34.4,36.6,19.4,23.4,23.0,15.8,25.1]},"areas":{"수학":[16.9,15.1,19.8,17.9,23.1,18.6,20.9,16.4,21.0],"물리":[12.4,12.0,11.8,12.9,16.4,19.1,18.2,17.2,15.0],"화학":[7.6,7.1,6.2,9.6,10.6,12.5,12.8,11.5,10.8],"생명과학":[8.1,10.6,8.7,12.1,9.4,11.4,10.3,15.1,10.9],"정보·AI":[4.8,7.2,8.2,8.8,7.4,8.8,7.1,8.1,7.2],"인문·사회·언어":[11.2,13.2,6.2,13.8,6.6,8.1,6.6,6.8,8.0],"공학·디자인":[6.0,3.3,3.4,1.0,2.9,0.2,4.0,0.7,3.6],"지구과학":[1.1,1.2,1.8,2.2,2.2,3.1,2.5,3.2,1.2],"공통(과목 미지정)":[28.5,28.0,30.9,19.6,19.3,17.8,16.8,19.0,21.9],"연구·기타":[3.3,2.2,2.9,2.1,2.1,0.5,0.8,2.1,0.4]},"keys":["수업과 연결","실험·탐구를 해 봄","만들거나 코딩해 봄","자료를 더 찾아봄","다른 책·영상과 연결","생각이 바뀜","물음표가 있는 글","앞으로의 계획"],"seg":{"전체":[{"n":2461,"k":[589,82,65,74,103,78,343,362]},{"n":1322,"k":[284,71,24,21,46,48,120,130]},{"n":1309,"k":[313,91,48,48,40,25,150,325]}],"1학년":[{"n":751,"k":[167,24,10,33,36,32,110,154]},{"n":797,"k":[194,53,10,13,20,39,57,71]},{"n":415,"k":[132,21,6,24,20,9,81,102]}],"2학년":[{"n":815,"k":[207,28,22,21,35,20,130,103]},{"n":492,"k":[81,18,12,8,23,9,62,53]},{"n":515,"k":[113,48,25,14,8,9,40,139]}],"3학년":[{"n":895,"k":[215,30,33,20,32,26,103,105]},null,{"n":379,"k":[68,22,17,10,12,7,29,84]}],"수학":[{"n":516,"k":[105,9,11,16,11,20,70,73]},{"n":216,"k":[52,5,0,0,1,13,24,19]},{"n":274,"k":[80,10,4,15,4,9,26,70]}],"물리":[{"n":453,"k":[146,27,3,12,32,18,53,63]},{"n":227,"k":[64,19,2,2,11,9,24,14]},{"n":196,"k":[57,19,5,4,10,4,29,56]}],"화학":[{"n":318,"k":[104,21,1,9,5,10,46,54]},{"n":153,"k":[29,15,1,8,3,3,14,14]},{"n":141,"k":[40,18,0,5,3,2,15,34]}],"생명과학":[{"n":256,"k":[89,14,3,11,7,14,21,40]},{"n":200,"k":[53,10,2,2,6,8,16,20]},{"n":142,"k":[50,18,0,7,1,2,17,32]}],"정보·AI":[{"n":175,"k":[25,0,33,10,11,1,16,22]},{"n":108,"k":[27,5,9,1,5,4,5,16]},{"n":95,"k":[22,1,20,1,1,1,6,21]}],"인문·사회·언어":[{"n":153,"k":[38,2,0,4,8,1,25,32]},{"n":90,"k":[21,3,0,1,5,2,5,8]},{"n":106,"k":[22,2,1,4,3,0,11,25]}]},"dash":[{"i":4,"s":[{"n":31,"k":[9,0,0,0,2,1,2,7]},{"n":4,"k":[1,1,0,0,1,0,0,0]},{"n":7,"k":[1,1,0,1,0,0,0,0]}],"q":"편리한 물질은 환경에 무엇을 남길까?","c":"2025년 1학기에는 생명과학 수업의 추천과 일상의 실천 다짐이 눈에 띕니다. 2026년에는 화학 실험 경험이나 주변 환경의 변화와 연결한 글이 나옵니다.","d":"우리 동네의 환경 자료를 한 가지 찾아 10년 전과 비교해 보기"},{"i":1,"s":[{"n":23,"k":[6,0,0,1,3,2,2,2]},{"n":4,"k":[1,0,0,0,0,0,0,0]},{"n":14,"k":[3,1,0,0,0,0,2,3]}],"q":"진화의 주인공은 개체일까, 유전자일까?","c":"2025년에는 수업에서 배운 개체 중심 설명과 비교하는 글이 여럿 보입니다. 2026년에는 배려와 협력, 인간 본성처럼 질문의 범위가 사람의 행동으로 넓어집니다.","d":"협력 게임을 간단한 규칙으로 만들어 여러 번 돌려 보고 어떤 전략이 남는지 보기"},{"i":2,"s":[{"n":19,"k":[6,5,0,2,2,1,1,4]},{"n":12,"k":[2,1,0,0,0,0,0,2]},{"n":6,"k":[1,3,0,0,0,1,0,2]}],"q":"과학자는 어떻게 그 생각에 이르렀을까?","c":"2025년 1학기에는 양자역학 수업의 배경을 알고 싶어 읽은 글이 여럿 보입니다. 이후에는 예상과 다른 결과를 만났던 자기 탐구 경험을 돌아보는 글이 눈에 띕니다.","d":"내 탐구에서 예상과 달랐던 결과 하나를 골라 가능한 이유를 세 가지 적어 보기"},{"i":3,"s":[{"n":12,"k":[3,0,0,0,0,1,0,0]},{"n":12,"k":[3,1,0,0,0,1,0,1]},{"n":13,"k":[3,0,0,0,1,0,2,4]}],"q":"물리학은 세상을 어떻게 설명할까?","c":"2025년에는 상대성이론과 양자역학을 더 이해하려는 글이 여럿 보입니다. 2026년에는 문제 풀이를 넘어 식이 무엇을 설명하는지 생각하겠다는 글이 나옵니다.","d":"수업에서 쓴 공식 하나를 골라 식 없이 말로 설명해 보기"},{"i":8,"s":[{"n":16,"k":[7,0,0,0,0,2,2,3]},{"n":10,"k":[5,1,0,1,0,0,0,2]},{"n":7,"k":[2,4,0,0,0,0,1,4]}],"q":"화학식은 내 주변의 물질과 어떻게 이어질까?","c":"2025년에는 수업에서 배운 개념을 생활 속 물질에서 다시 확인하는 글이 여럿 보입니다. 2026년에는 직접 하고 있는 탐구나 연구와 연결한 글이 나옵니다.","d":"집에 있는 제품 하나의 성분표를 보고 성분마다 하는 일을 조사하기"},{"i":10,"s":[{"n":17,"k":[1,0,0,1,1,1,3,2]},{"n":6,"k":[0,0,0,0,0,1,1,0]},{"n":10,"k":[1,1,0,0,0,1,2,2]}],"q":"수학은 답을 찾는 일일까, 질문을 만드는 일일까?","c":"수학을 왜 배우고 어디에 쓰는지 묻는 글이 이어집니다. 2026년에는 탐구하면서 좋은 질문을 만들기가 어려웠다는 경험과 연결한 글도 있습니다.","d":"책 속 문제를 하나 골라 조건을 바꾼 새 문제를 만들어 보기"},{"i":5,"s":[{"n":12,"k":[2,0,0,0,1,1,3,0]},{"n":11,"k":[2,0,0,0,1,1,2,0]},{"n":8,"k":[1,1,0,1,0,0,0,3]}],"q":"물리 개념은 내 삶에서 어떤 의미일까?","c":"2025년에는 저자의 강연과 방송을 보고 찾아 읽은 글이 보입니다. 2026년에는 진동과 파동 수업, 직접 조사한 주제와 이어 쓴 글이 나옵니다.","d":"주변에서 진동하는 물체를 찾아 소리나 움직임을 기록하고 진동수를 구해 보기"},{"i":14,"s":[{"n":20,"k":[2,0,0,0,0,0,4,3]},{"n":5,"k":[0,1,0,0,0,0,0,1]},{"n":6,"k":[1,1,0,0,0,0,0,0]}],"q":"같은 것과 다른 것은 어떻게 구별할까?","c":"2025년 1학기에는 화학이라는 학문과 환원주의를 둘러싼 질문이 나옵니다. 이후에는 실험과 그 결과의 해석을 떠올린 글이 보입니다.","d":"겉모습이 비슷한 두 물질을 찾아 무엇으로 구별할 수 있는지 정리하기"},{"i":12,"s":[{"n":16,"k":[8,0,0,1,2,1,3,2]},{"n":4,"k":[2,0,0,0,1,0,1,0]},{"n":8,"k":[5,0,1,0,0,0,0,2]}],"q":"왜 그런 법칙이 성립할까?","c":"2025년 1학기에는 환원주의나 에너지 보존처럼 수업에서 생긴 의문이 눈에 띕니다. 2026년에는 문제를 푸는 태도나 만들기 과정의 오류 찾기와 연결한 글이 나옵니다.","d":"당연하게 쓰던 법칙 하나에 ‘왜?’를 세 번 이어서 묻고 답해 보기"},{"i":0,"s":[{"n":7,"k":[3,0,0,0,0,1,2,2]},{"n":8,"k":[3,0,0,0,0,0,3,0]},{"n":11,"k":[4,1,0,0,0,2,2,6]}],"q":"이걸 배워서 어디에 쓰지?","c":"2025년에는 수업에서 생긴 ‘어디에 쓰나’라는 의문을 푸는 글이 눈에 띕니다. 2026년에는 공식보다 의미를 먼저 공부하겠다는 계획과 모델링 과제 이야기가 함께 나옵니다.","d":"책에 나온 사례 하나를 골라 실제 값을 넣어 직접 계산해 보기"},{"i":6,"s":[{"n":14,"k":[3,0,0,0,0,0,3,0]},{"n":5,"k":[2,0,0,0,0,0,1,1]},{"n":7,"k":[3,0,0,0,0,0,0,3]}],"q":"하루 속 어디에 미적분이 숨어 있을까?","c":"일상에서 미적분의 쓰임을 찾는 글이 눈에 띕니다. 2026년에는 공식보다 의미를 이해하며 공부하겠다는 계획이 함께 나옵니다.","d":"내 하루에서 변하는 양 하나를 재어 그래프로 그리고 변화율을 설명해 보기"},{"i":30,"s":[{"n":8,"k":[2,0,0,1,1,0,2,1]},{"n":6,"k":[2,0,0,0,0,1,0,0]},{"n":8,"k":[2,2,0,0,0,0,0,2]}],"q":"사람 사는 일도 물리학으로 설명될까?","c":"2025년 1학기에는 호기심과 영상에서 출발한 글이 보입니다. 2026년에는 정보 수업의 데이터, 확률 탐구, 아두이노 경험과 연결한 글이 나옵니다.","d":"우리 반에서 모을 수 있는 자료로 관계도나 분포를 그려 보기"},{"i":20,"s":[{"n":9,"k":[2,1,0,1,0,0,0,0]},{"n":7,"k":[1,0,0,0,0,0,0,0]},{"n":5,"k":[0,0,0,0,0,0,0,1]}],"q":"원소 하나에 어떤 이야기가 담겨 있을까?","c":"주기율표를 다룬 수업 활동에서 출발한 글이 보입니다. 원소 지식뿐 아니라 과학자가 연구를 이어 간 끈기에 주목한 글도 있습니다.","d":"원소 하나를 골라 발견 과정과 쓰임을 한 장으로 소개하기"},{"i":21,"s":[{"n":7,"k":[1,1,0,0,0,0,0,0]},{"n":9,"k":[4,0,0,0,0,0,1,2]},{"n":5,"k":[1,0,0,0,0,0,0,3]}],"q":"미적분은 세상을 어떻게 바꾸었을까?","c":"수업에서 배운 미적분의 쓰임과 의미를 다시 본 글이 눈에 띕니다. 2026년에는 계산보다 의미를 먼저 이해하겠다는 계획이 나타납니다.","d":"책에 나온 발견 하나를 골라 당시 사람들이 풀려던 문제를 설명해 보기"},{"i":87,"s":[{"n":11,"k":[3,0,0,0,0,0,0,2]},{"n":4,"k":[0,0,0,0,0,1,0,0]},{"n":5,"k":[3,0,0,0,0,0,0,0]}],"q":"생명 현상을 수학으로 나타낼 수 있을까?","c":"2025년에는 수학과 생명과학이 만난다는 놀라움이 눈에 띕니다. 2026년에는 정보나 면역 수업의 내용과 연결한 글이 나옵니다.","d":"감염이나 개체 수 변화를 간단한 규칙으로 만들어 표 계산으로 돌려 보기"},{"i":38,"s":[{"n":7,"k":[4,0,0,0,0,0,0,1]},{"n":8,"k":[1,0,0,0,0,1,0,0]},{"n":4,"k":[1,0,0,0,0,0,0,0]}],"q":"탄소는 어떻게 역사를 움직였을까?","c":"유기화학 수업에서 출발해 탄소 화합물이 사회에서 쓰이는 모습으로 관심을 넓힌 글이 보입니다.","d":"탄소 화합물 하나의 쓰임이 시대에 따라 어떻게 달라졌는지 연표로 만들기"},{"i":51,"s":[{"n":9,"k":[3,0,0,2,1,0,0,1]},{"n":4,"k":[0,0,0,0,0,0,0,0]},{"n":6,"k":[3,0,0,0,1,0,1,1]}],"q":"기록된 사건 속 사람들은 어떤 마음이었을까?","c":"2025년에는 교과서의 사건을 사람의 이야기로 다시 만난 글이 눈에 띕니다. 2026년에는 수업이나 수행평가로 읽으며 자료를 더 찾아본 글이 나옵니다.","d":"같은 사건을 다룬 기사나 증언 자료를 찾아 소설과 비교하기"},{"i":27,"s":[{"n":7,"k":[1,0,1,0,0,1,2,1]},{"n":4,"k":[2,0,0,0,0,1,0,0]},{"n":7,"k":[3,0,0,1,1,0,3,3]}],"q":"수학은 실제 판단에 어떻게 쓰일까?","c":"2025년에는 수학이 쓰이는 곳을 확인하는 글이 눈에 띕니다. 2026년에는 데이터 분석이나 모델링과 연결한 글이 나옵니다.","d":"공개된 데이터 하나로 예측을 해 보고 얼마나 빗나갔는지 확인하기"}],"tot":18195,"titles":6861,"once":4546,"merged":832,"essays":5092,"union":34},$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const F=[0,2,4,6,8],Y=['2022','2023','2024','2025','2026'],B=D.books,sum=a=>a.reduce((x,y)=>x+y,0),rate=(b,i)=>b.n[i]/D.N[i]*1000;
+$('#tot').textContent=D.tot.toLocaleString();
+/* 말풍선 */
+const tip=$('#tip');document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.style.display='none';return}tip.textContent=t.dataset.tip;tip.style.display='block';const r=tip.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(innerWidth-r.width-8,e.clientX+14))+'px';tip.style.top=(e.clientY+18+r.height>innerHeight?e.clientY-r.height-12:e.clientY+18)+'px'});
+/* 흐름도 */
+const tops=F.map(i=>D.top[D.sem[i]]),cnt={};tops.flat().forEach(i=>cnt[i]=(cnt[i]||0)+1);let cur=B.findIndex(b=>b.t==='이기적 유전자'),yr=4;
+$('#flow').innerHTML='<svg aria-hidden="true"></svg><div class="cols">'+tops.map((t,c)=>`<div class="col" data-c="${c}"><h3>${Y[c]} <small>1학기</small></h3>${t.map(i=>`<button class="bk ${cnt[i]>1?'re':''}" data-i="${i}"><span>${E(B[i].t)}</span><b>${B[i].n[F[c]]}</b></button>`).join('')}</div>`).join('')+'</div>';
+$('#yr').innerHTML=Y.map((y,i)=>`<button data-y="${i}">${y}</button>`).join('');
+function showYr(){$$('.col').forEach((c,i)=>c.classList.toggle('show',i===yr));$$('#yr button').forEach((b,i)=>b.setAttribute('aria-pressed',i===yr))}
+$('#yr').onclick=e=>{if(e.target.dataset.y){yr=+e.target.dataset.y;showYr()}};showYr();
+function lines(){const s=$('#flow svg'),o=$('#flow').getBoundingClientRect();let h='';
+ const pos=(c,i)=>{const e=$(`.col[data-c="${c}"] [data-i="${i}"]`);if(!e)return;const r=e.getBoundingClientRect();return{l:r.left-o.left,r:r.right-o.left,y:r.top-o.top+r.height/2}};
+ Object.keys(cnt).filter(i=>cnt[i]>1).sort((a,b)=>(a==cur)-(b==cur)).forEach(i=>{let p=null,pc=0;for(let c=0;c<5;c++){const q=pos(c,i);if(q){if(p){const gap=c-pc>1,on=i==cur;if(!gap||on)h+=`<path d="M${p.r} ${p.y}C${p.r+(gap?60:24)} ${p.y} ${q.l-(gap?60:24)} ${q.y} ${q.l} ${q.y}" fill="none" stroke="${on?'#e4002b':'#111'}" stroke-width="${on?5:3}" ${gap?'stroke-dasharray="3 7"':''}/>`}p=q;pc=c}}});
+ s.innerHTML=h}
+function bookHTML(i){const b=B[i],m=Math.max(...b.n,1),y=F.filter((s,k)=>tops[k].includes(i)).length;
+ return `<div class="detail"><div><h3>${E(b.t)}</h3><p>${E(b.a)}</p><p>5년 동안 <b>${sum(b.n)}건</b> 기록되었습니다. ${y?`1학기 10위 안에 ${y}번 들었습니다.`:''}</p><p class="cap">${b.c[0]?`가장 많이 읽힌 과목은 ${E(b.c[0])}(전체의 ${b.c[1]}%)입니다.`:''}</p></div><div><div class="bars">${b.n.map((n,k)=>`<div class="${k%2?'s2':''}" data-tip="${D.sem[k].replace('-','년 ')}학기\n${n}건 (1,000건당 ${rate(b,k).toFixed(1)}건)">${n}<i style="height:${n/m*120}px"></i><span>${D.sem[k].slice(2)}</span></div>`).join('')}</div><p class="cap">빨강은 1학기, 회색은 2학기 건수입니다.</p></div></div>`}
+function pick(i){cur=i;$$('#flow .bk').forEach(b=>{const on=b.dataset.i==i;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('#detail').innerHTML=bookHTML(i);lines()}
+$('#flow').onclick=e=>{const b=e.target.closest('.bk');if(b)pick(+b.dataset.i)};pick(cur);addEventListener('resize',lines);document.fonts&&document.fonts.ready.then(lines);
+/* 수업 */
+$('#c1').textContent=`${D.con[0][0]}권 가운데 ${D.con[0][1]}권`;$('#c2').textContent=`${D.con[1][0]}권 가운데 ${D.con[1][1]}권`;
+const row=(t,r)=>{const b=B.find(b=>b.t===t);return `<div class="row"><div>${E(b.t)}<small>${E(b.c[0])}, 5년 ${sum(b.n)}건</small></div><b>${b.c[1]}%</b><div class="track"><i class="${r?'r':''}" style="width:${b.c[1]}%"></i></div></div>`};
+$('#conc').innerHTML=D.conc.map(t=>row(t,1)).join('');$('#wide').innerHTML=D.wide.map(t=>row(t)).join('');
+/* 책 목록 */
+const PT={'꾸준':['꾸준한 책','다섯 번의 1학기에서 모두 50위 안에 든 책입니다.'],'증가':['떠오른 책','2022·23년보다 2025·26년의 비율이 두 배 이상인 책입니다.'],'감소':['최근 비중이 줄어든 책','2022·23년보다 2025·26년의 비율이 절반 이하인 책입니다.'],'집중':['한 해에 몰린 책','1학기 기록의 절반 이상이 한 해에 몰린 책입니다.'],'':['전체','']};
+let pt='꾸준',lim=12,open=-1;$('#bn').textContent=B.filter(b=>sum(b.n)>=10).length;
+$('#pat').innerHTML=Object.entries(PT).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');
+$('#ar').innerHTML='<option value="">모든 분야</option>'+[...new Set(B.map(b=>b.ar))].sort().map(a=>`<option>${E(a)}</option>`).join('');
+function list(){const q=$('#q').value.replace(/\s/g,'').toLowerCase(),ar=$('#ar').value;let L=B.map((b,i)=>[b,i]).filter(([b])=>(!pt||b.p===pt)&&(!ar||b.ar===ar)&&(!q||(b.t+b.a).replace(/\s/g,'').toLowerCase().includes(q)));
+ $$('#pat button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===pt));$('#patx').textContent=(PT[pt][1]?PT[pt][1]+' ':'')+`${L.length}권`;
+ $('#list').innerHTML=L.slice(0,lim).map(([b,i])=>{const r=F.map(k=>rate(b,k)),m=Math.max(...r,.01);return `<tr><td><button data-i="${i}" aria-expanded="${open===i}">${E(b.t)}</button><small>${E(b.a)}</small></td><td class="hide">${E(b.ar)}</td><td><div class="sp" data-tip="${Y.map((y,k)=>y+'년 '+b.n[F[k]]+'건, 1,000건당 '+r[k].toFixed(1)).join('\n')}">${r.map(v=>`<i style="height:${v/m*100}%"></i>`).join('')}</div></td><td class="n">${sum(b.n)}건</td></tr>${open===i?`<tr><td colspan="4">${bookHTML(i)}</td></tr>`:''}`}).join('')||'<tr><td colspan="4">찾는 책이 없습니다. ‘전체’를 누르거나 다른 낱말로 찾아보세요.</td></tr>';$('#more').style.display=L.length>lim?'':'none'}
+$('#pat').onclick=e=>{const k=e.target.dataset.k;if(k!==undefined){pt=k;lim=12;open=-1;list()}};$('#q').oninput=()=>{if($('#q').value)pt='';lim=12;list()};$('#ar').onchange=()=>{lim=12;list()};$('#more').onclick=()=>{lim+=20;list()};
+$('#list').onclick=e=>{const b=e.target.closest('button');if(b){open=open===+b.dataset.i?-1:+b.dataset.i;list()}};list();
+/* 주제 */
+function mini(v){const O=D[v],a=v==='areas',M=a?35:60,u=a?'%':'건';$$('#tsel button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+ $('#th').textContent=a?'수학·물리·화학으로 남긴 기록의 비율이 커졌다':'제목에 인공지능이 든 책은 1,000건당 17건에서 45건으로 늘었다';
+ $('#tl').textContent=a?'1학기 기록에서 교과가 차지한 비율입니다. 과목을 정하지 않은 ‘공통’ 기록이 2022년 29%에서 2025년 17%로 줄어, 여러 교과의 비율이 함께 올라간 점도 있습니다. 빨간 선은 2022년보다 3%p 이상 오른 교과입니다.':'1학기 활동 1,000건 가운데 제목에 그 주제의 낱말이 든 책의 건수입니다. 인공지능에는 딥러닝과 머신러닝도 포함했습니다. 양자와 우주 책은 2025년에 가장 많았다가 2026년에 줄었습니다. 빨간 선은 2022년보다 7건 이상 오른 주제입니다.';
+ $('#mini').innerHTML=Object.entries(O).filter(([k])=>k!=='연구·기타').map(([k,w])=>{const p=F.map(i=>w[i]),x=i=>14+i*53,y=q=>100-q/M*88,up=p[4]-p[0]>=(a?3:7),c=up?'#e4002b':'#111';return `<div><h3>${E(k)}</h3><svg viewBox="0 0 240 126" role="img" aria-label="${E(k)} ${p.map((q,i)=>Y[i]+'년 '+q+u).join(', ')}"><path d="M6 100H234" stroke="#999"/><path d="M${p.map((q,i)=>x(i)+' '+y(q)).join('L')}" fill="none" stroke="${c}" stroke-width="3"/>${p.map((q,i)=>`<circle cx="${x(i)}" cy="${y(q)}" r="4.5" fill="${c}"/><rect x="${x(i)-26}" y="0" width="52" height="126" fill="transparent" data-tip="${E(k)}, ${Y[i]}년 1학기\n${a?q+'%':'1,000건당 '+q+'건'}"/><text x="${x(i)}" y="119" text-anchor="middle" fill="#575757">${Y[i].slice(2)}</text>`).join('')}</svg><p>${Math.round(p[0])}${u} → ${Math.round(p[4])}${u}</p></div>`}).join('');
+ $('#ttab').innerHTML=`<thead><tr><th>${a?'교과 (%)':'주제 (1,000건당)'}</th>${D.sem.map(s=>`<th class="n">${s.slice(2)}</th>`).join('')}</tr></thead><tbody>${Object.entries(O).map(([k,w])=>`<tr><td>${E(k)}</td>${w.map(q=>`<td class="n">${q}</td>`).join('')}</tr>`).join('')}</tbody>`}
+$('#tsel').onclick=e=>{if(e.target.dataset.v)mini(e.target.dataset.v)};mini('topics');
+/* 독후 활동 전체 */
+const K=D.keys;$('#en').textContent=D.essays.toLocaleString();$('#seg').innerHTML=Object.keys(D.seg).map(k=>`<option>${k}</option>`).join('');const SN=['2025년 1학기','2025년 2학기','2026년 1학기'],OR=[7,0,1,2,3,4,5,6];
+function seg(){const g=D.seg[$('#seg').value],P=g.map(c=>c&&c.k.map(k=>k/c.n*100)),M=40,X=v=>v/M*100;
+ $('#acts').innerHTML=`<div class="axis"><div>${[0,10,20,30,40].map(x=>`<em style="left:${X(x)}%">${x}%</em>`).join('')}</div></div>`+OR.map(j=>{const a=P[0][j],b=P[2][j],up=b-a>3;return `<div class="act" data-tip="${K[j]}\n${P.map((p,i)=>p?SN[i]+' '+p[j].toFixed(1)+'% ('+g[i].k[j]+'편)':'').filter(Boolean).join('\n')}"><b>${K[j]}</b><div class="ax"><u class="${up?'up':''}" style="left:${X(Math.min(a,b))}%;width:${X(Math.abs(b-a))}%"></u>${P[1]?`<i class="m" style="left:${X(P[1][j])}%"></i>`:''}<i style="left:${X(a)}%"></i><i class="e ${up?'up':''}" style="left:${X(b)}%"></i></div><div class="v">${a.toFixed(0)}% → ${b.toFixed(0)}%</div></div>`}).join('');
+ $('#segn').textContent='분석한 글: '+g.map((c,i)=>c?SN[i]+' '+c.n.toLocaleString()+'편':SN[i]+' 기록이 적어 제외').join(', ')+'. 한 글에 여러 활동이 나올 수 있습니다.'+(g[0].n<600?' 글이 적은 집단은 작은 차이를 크게 해석하지 마세요.':'');
+ $('#atab').innerHTML=`<thead><tr><th>활동</th>${SN.map(s=>`<th class="n">${s}</th>`).join('')}</tr></thead><tbody>${OR.map(j=>`<tr><td>${K[j]}</td>${P.map((p,i)=>`<td class="n">${p?p[j].toFixed(1)+'% ('+g[i].k[j]+'편)':'없음'}</td>`).join('')}</tr>`).join('')}</tbody>`}
+$('#seg').onchange=seg;seg();
+/* 의미 해석 */
+const ME=D.mean;
+function kw(t){const k=ME.kw[t];return `<h3 style="margin-top:30px">글에 자주 나온 낱말</h3><p class="cap">낱말이 들어간 글의 수입니다. 2025년 ${k.n[0]}편, 2026년 1학기 ${k.n[1]}편 가운데 셌습니다.</p><div class="kws">${k.w.map(w=>`<div class="kw"><b>${E(w[0])}</b><span>2025년 ${w[1]}편<br>2026년 ${w[2]}편</span></div>`).join('')}</div>`}
+const bars=(n,N)=>n.map((v,i)=>`<div class="mb"><s class="${i?'r':''}" style="width:${v/N[i]*100/50*100*.62}%"></s><span>${N[i]}편 중 ${v}편</span></div>`).join('');
+const means=(o,lab)=>o.r.map(x=>`<article><div><h3>${E(x.t)}</h3>${bars(x.n,o.n)}</div><div><p>${E(x.d)}</p><p class="ex">새로 쓴 예시: ${E(x.e)}</p></div><div class="to"><b>${lab}</b><p>${E(x.x)}</p></div></article>`).join('');
+$('#plan').innerHTML=means(ME.plan,'행동으로 바꾸면');$('#link').innerHTML=means(ME.link,'수업에서 던질 질문');
+$('#vsel').innerHTML=ME.views.map((v,i)=>`<button data-i="${i}">${E(v.t)}</button>`).join('');
+function view(i){const b=ME.views[i];$$('#vsel button').forEach((x,j)=>x.setAttribute('aria-pressed',i===j));
+ $('#view').innerHTML=`<div class="vh"><p class="q">${E(b.q)}</p><p>${E(b.c)}</p></div><div class="key"><span><i style="background:#111;border-radius:50%"></i>2025년 글 한 편 (모두 ${b.n[0]}편)</span><span><i style="background:var(--red);border-radius:50%"></i>2026년 1학기 글 한 편 (모두 ${b.n[1]}편)</span></div><div class="vs">${b.v.map(v=>`<article><h3>${E(v.t)}</h3><div class="dots" role="img" aria-label="2025년 ${v.n[0]}편, 2026년 ${v.n[1]}편">${'<i class="k"></i>'.repeat(v.n[0])}${'<i class="k n"></i>'.repeat(v.n[1])}</div><p>${E(v.d)}</p>${v.e?`<p class="ex">새로 쓴 예시: ${E(v.e)}</p>`:''}<p class="ask"><b>함께 이야기하기</b> ${E(v.ask)}</p></article>`).join('')}</div>${kw(b.t)}`}
+$('#vsel').onclick=e=>{if(e.target.dataset.i)view(+e.target.dataset.i)};view(0);
+/* 책별 */
+$('#bsel').innerHTML=D.dash.map((d,i)=>`<option value="${i}">${E(B[d.i].t)}</option>`).join('');$('#bsel').value=D.dash.findIndex(d=>B[d.i].t==='침묵의 봄');
+function book(){const d=D.dash[+$('#bsel').value],b=B[d.i];
+ $('#book').innerHTML=`<div class="bookhead"><div><h3>${E(b.t)}</h3><p>${E(b.a)}</p><p class="q">${E(d.q)}</p><p>${E(d.c)}</p><p class="cap" style="margin-top:8px">활동이 드러난 문장을 AI가 읽고 쓴 초안입니다.</p></div><div><h3 style="font-size:1.1rem">이 책 다음에 해 볼 일</h3><p style="margin-top:8px">${E(d.d)}</p></div></div>${kw(b.t)}<details><summary>학기별 활동을 점으로 보기</summary><p class="cap">점 하나가 글 한 편이고, 진한 점은 그 활동이 드러난 글입니다.</p><div class="grid3"><div class="g h"><b></b>${d.s.map((c,i)=>`<div>${SN[i]}<small>${c.n}편</small></div>`).join('')}</div>${OR.map(j=>`<div class="g"><b>${K[j]}</b>${d.s.map((c,i)=>`<div data-tip="${SN[i]}\n${c.n}편 중 ${c.k[j]}편"><div class="dots ${i===2?'z':''}" aria-hidden="true">${Array.from({length:c.n},(_,x)=>`<i class="${x<c.k[j]?'k':''}"></i>`).join('')}</div><span>${c.n}편 중 ${c.k[j]}편</span></div>`).join('')}</div>`).join('')}</div></details>`}
+$('#bsel').onchange=book;const mv=n=>{const L=D.dash.length;$('#bsel').value=(+$('#bsel').value+n+L)%L;book()};$('#prev').onclick=()=>mv(-1);$('#next').onclick=()=>mv(1);book();
+$('#ksel').innerHTML=OR.map(j=>`<option value="${j}">${K[j]}</option>`).join('');
+function cmp(){const j=+$('#ksel').value,R=D.dash.map(d=>({t:B[d.i].t,n:d.s[0].n,k:d.s[0].k[j],n2:d.s[2].n,k2:d.s[2].k[j]})).sort((a,b)=>b.k2/b.n2-a.k2/a.n2||b.k/b.n-a.k/a.n);const h=(k,n,r)=>`<div class="hb"><s class="${r}" style="width:${k/n*65}%"></s>${n}편 중 ${k}편</div>`;$('#cmp').innerHTML=R.map(r=>`<tr><td><b>${E(r.t)}</b></td><td style="width:34%">${h(r.k,r.n,'')}</td><td style="width:34%">${h(r.k2,r.n2,'r')}</td></tr>`).join('')}
+$('#ksel').onchange=cmp;cmp();
+/* 안내 */
+$('#ways').innerHTML=[['다음 계획 세우기','언제 무엇을 할지 한 가지만 정합니다.','다음 물리 실험에서는 예상값을 먼저 적고 결과와 비교하겠다.'],['수업과 잇기','수업에서 배운 개념이 책의 어느 장면에 나오는지 찾습니다.','수업에서 배운 평형 개념이 비료의 역사에서 다시 나왔다.'],['실험하고 관찰하기','책의 주장 하나를 작게 확인해 봅니다.','같은 종이로 다리 모양을 바꾸어 버티는 무게를 재었다.'],['만들고 코딩하기','책에 나온 원리를 움직이는 것으로 옮깁니다.','소문이 퍼지는 규칙을 짧은 프로그램으로 만들어 돌려 보았다.'],['자료 더 찾기','책이 말한 근거를 다른 자료에서 확인합니다.','책에 나온 통계의 최근 값을 공공 자료에서 찾아 비교했다.'],['다른 책이나 영상과 견주기','같은 주제를 다르게 말하는 자료를 나란히 놓습니다.','같은 사건을 다룬 다큐멘터리와 소설의 시선을 비교했다.'],['생각의 변화 적기','읽기 전과 읽은 뒤의 생각을 한 줄씩 씁니다.','수학은 답을 찾는 과목이라고 여겼는데, 이제 문제를 정하는 일로 보인다.'],['새 질문 남기기','책이 답하지 않은 것을 질문으로 바꿉니다.','저자가 든 조건이 달라져도 같은 결론이 나올까?']].map(x=>`<article><h3>${x[0]}</h3><p>${x[1]}</p><p class="ex">새로 쓴 예시: ${x[2]}</p></article>`).join('');
+$('#copy').onclick=async()=>{const t=$$('.form label').map(l=>l.querySelector('b').textContent+'\n'+l.querySelector('textarea').value).join('\n\n');let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}$('#cmsg').textContent=ok?'복사했습니다.':'복사하지 못했습니다. 글을 직접 선택해 복사하세요.'};
+document.addEventListener('click', event => {
+  const selectedBook = event.target.closest('a[data-book]');
+  if (selectedBook) view(ME.views.findIndex(book => book.t === selectedBook.dataset.book));
+});
+$('#big').onclick=()=>{const o=document.documentElement.classList.toggle('big');$('#big').setAttribute('aria-pressed',o);lines()};
+</script>
+<div id="rl-print-root"></div>
+<script>
+const printRoot = document.getElementById('rl-print-root');
+document.querySelectorAll('[data-print]').forEach(button => {
+  button.addEventListener('click', () => {
+    const worksheet = document.getElementById(button.dataset.print);
+    printRoot.replaceChildren(...Array.from(worksheet.children, page => page.cloneNode(true)));
+    document.documentElement.classList.add('rl-printing');
+    window.print();
+  });
+});
+window.addEventListener('afterprint', () => {
+  document.documentElement.classList.remove('rl-printing');
+  printRoot.replaceChildren();
+});
+for (const id of ['rl-question', 'rl-reason', 'rl-career', 'rl-experience', 'rl-plan']) {
+  const field = document.getElementById(id);
+  const counter = document.getElementById(id + '-count');
+  const refreshCount = () => {
+    counter.textContent = field.value.length + ' / ' + field.maxLength + '자';
+  };
+  field.addEventListener('input', refreshCount);
+  window.addEventListener('pageshow', refreshCount);
+  refreshCount();
+}
+</script>
+
+<script>
+const sitePages = [...document.querySelectorAll('[data-rl-page]')];
+const mainReadingPage = sitePages.find(page => page.dataset.rlPage === 'reading');
+const siteTabLinks = [...document.querySelectorAll('[data-rl-tab-link]')];
+const readingShortcuts = [...document.querySelectorAll('.rl-shortcut-links a')];
+
+function showSitePage(moveFocus = false) {
+  const hash = location.hash;
+  const target = document.getElementById(hash.slice(1));
+  const nextPage = target?.closest('[data-rl-page]') || mainReadingPage;
+  const pageChanged = nextPage.hidden;
+  for (const page of sitePages) page.hidden = page !== nextPage;
+  for (const link of siteTabLinks) {
+    if (link.dataset.rlTabLink === nextPage.dataset.rlTab) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  for (const link of readingShortcuts) {
+    if (link.hash === hash) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  for (let details = target?.closest('details'); details; details = details.parentElement.closest('details')) {
+    details.open = true;
+  }
+  document.title = nextPage === mainReadingPage ? 'READ:LINK | 독서 흐름과 공학 수업 사례' : nextPage.dataset.rlTitle + ' | READ:LINK';
+
+  const anchor = target?.closest('[data-rl-page]') === nextPage ? target : nextPage;
+  requestAnimationFrame(() => {
+    if (location.hash !== hash) return;
+    if (nextPage === mainReadingPage) lines();
+    if (moveFocus && pageChanged) {
+      const heading = anchor.querySelector('summary, h1, h2, h3') || nextPage.querySelector('h1, h2, h3');
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({preventScroll:true});
+      }
+    }
+    if (anchor === nextPage || anchor.id === nextPage.dataset.rlPage) window.scrollTo(0, 0);
+    else anchor.scrollIntoView({block:'start'});
+  });
+}
+
+window.addEventListener('hashchange', () => showSitePage(true));
+showSitePage();
+
+</script>
+
+<script>
+(function(){
+  const bar=document.querySelector('.read-link-bar');
+  const sc=document.querySelector('.rl-shortcuts');
+  function setBar(){
+    const h=bar?bar.offsetHeight:0;
+    document.documentElement.style.setProperty('--rl-bar-h',h+'px');
+    const reading=document.getElementById('reading');
+    const extra=(sc&&reading&&!reading.hidden)?sc.offsetHeight:0;
+    document.documentElement.style.scrollPaddingTop=(h+extra+10)+'px';
+  }
+  window.addEventListener('resize',setBar);window.addEventListener('hashchange',()=>requestAnimationFrame(setBar));
+  setBar();
+  const F=[['rl-question','1. 과학기술 분야에서 품은 나만의 질문',150],['rl-reason','1-1. 질문을 하게 된 이유',800],['rl-career','2. 진로와 관련해 의미 있었던 학습 경험과 교내 활동',1500],['rl-experience','3. 경험',800],['rl-plan','4. 희망 진로와 KAIST 진학 후 계획',800]];
+  const v=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
+  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const expType=()=>{const e=document.getElementById('rl-experience-type');return e?e.value:'공동체를 위해 노력한 경험과 배운 점'};
+  function field(id,title,max,grow){
+    const t=v(id);const label=id==='rl-experience'?title+' ('+expType()+')':title;
+    return '<section class="kf" style="flex:'+grow+'"><h2>'+esc(label)+'<small>'+(t?t.length+' / ':'')+max.toLocaleString()+'자 이내</small></h2>'+(t?'<div class="kt">'+esc(t)+'</div>':'<div class="kl"></div>')+'</section>';
+  }
+  function head(sub){return '<div class="top"><h1>KAIST 자기소개서 작성 연습<br><small style="font-size:12pt;font-weight:500">질문의 힘 · '+sub+'</small></h1><span>학번 __________ 이름 __________</span></div>'}
+  function books(){
+    const t=v('rl-books');const rows=t?t.split(/\n+/).filter(Boolean).slice(0,3):[];
+    let r='';for(let i=0;i<3;i++){const c=rows[i]?esc(rows[i]):'';r+='<tr><td style="height:52mm">'+(i+1)+'</td><td>'+c+'</td><td></td></tr>'}
+    return '<section class="kf" style="flex:1"><h2>독서이력 <small>3권 이내 · 제목 / 저자 / 출판사 · 읽은 계기, 생각의 변화, 후속 행동</small></h2><table><thead><tr><th style="width:8%">번호</th><th style="width:52%">책 제목 / 저자 / 출판사</th><th>읽은 계기 · 생각의 변화 · 후속 행동</th></tr></thead><tbody>'+r+'</tbody></table></section>';
+  }
+  function pages(){
+    return ['<article class="rl-print-page rl-kaist-page">'+head('1/4')+field('rl-question',F[0][1],150,1)+field('rl-reason',F[1][1],800,4)+'</article>',
+      '<article class="rl-print-page rl-kaist-page">'+head('2/4')+field('rl-career',F[2][1],1500,1)+'</article>',
+      '<article class="rl-print-page rl-kaist-page">'+head('3/4')+field('rl-experience',F[3][1],800,1)+field('rl-plan',F[4][1],800,1)+'</article>',
+      '<article class="rl-print-page rl-kaist-page">'+head('4/4')+books()+'<p style="font-size:9.5pt">분량은 공백 포함 기준입니다. 제출용은 해당 모집연도·전형의 공고와 양식을 따르세요.</p></article>'].join('');
+  }
+  const pb=document.getElementById('kaist-print');
+  if(pb)pb.addEventListener('click',()=>{
+    const root=document.getElementById('rl-print-root');const box=document.getElementById('kaist-pages');
+    box.innerHTML=pages();root.replaceChildren(...Array.from(box.children,n=>n.cloneNode(true)));
+    document.documentElement.classList.add('rl-printing');window.print();
+  });
+  const db=document.getElementById('kaist-download');
+  if(db)db.addEventListener('click',()=>{
+    const sec=(t,max,val,extra)=>'<h2>'+esc(t)+(extra?' ('+esc(extra)+')':'')+' <span style="font-size:10pt;font-weight:normal">('+max.toLocaleString()+'자 이내)</span></h2><table width="100%" border="1" cellspacing="0" cellpadding="8"><tr><td style="height:'+(val?'auto':Math.round(max/10)+'pt')+';white-space:pre-wrap">'+(val?esc(val).replace(/\n/g,'<br>'):'&nbsp;')+'</td></tr></table>';
+    let body='<h1>KAIST 자기소개서 작성 연습 (질문의 힘)</h1><p>학번: ________ &nbsp; 이름: ________</p>';
+    F.forEach(([id,t,max])=>{body+=sec(t,max,v(id),id==='rl-experience'?expType():'')});
+    const b=v('rl-books').split(/\n+/).filter(Boolean);let rows='';for(let i=0;i<3;i++)rows+='<tr><td>'+(i+1)+'</td><td style="height:60pt">'+(b[i]?esc(b[i]):'&nbsp;')+'</td><td>&nbsp;</td></tr>';
+    body+='<h2>독서이력 (3권 이내)</h2><table width="100%" border="1" cellspacing="0" cellpadding="8"><tr><th>번호</th><th>책 제목 / 저자 / 출판사</th><th>읽은 계기 · 생각의 변화 · 후속 행동</th></tr>'+rows+'</table><p style="font-size:9pt">분량은 공백 포함 기준입니다. 제출용은 해당 모집연도·전형의 공고와 양식을 따르세요.</p>';
+    const html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>KAIST 자기소개서 작성 연습</title><style>body{font-family:"맑은 고딕","Malgun Gothic",sans-serif;font-size:11pt}h1{font-size:16pt}h2{font-size:12pt;margin-top:14pt}table{border-collapse:collapse}</style></head><body>'+body+'</body></html>';
+    const blob=new Blob(['\ufeff',html],{type:'application/msword'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='KAIST_자기소개서_작성연습.doc';document.body.appendChild(a);a.click();
+    setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+  });
+})();
+</script>
+<button type="button" class="rl-totop" id="rl-totop" aria-label="맨 위로"><span aria-hidden="true">▲</span>위로</button>
+<script>(function(){const b=document.getElementById("rl-totop");const f=()=>b.classList.toggle("on",scrollY>500);addEventListener("scroll",f,{passive:true});f();b.addEventListener("click",()=>{scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});const h=document.querySelector(".read-link-bar a,h1");});})();</script>
+</body></html>
