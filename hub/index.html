@@ -3,132 +3,258 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>에듀-엔지니어 리딩랩 | 전체 안내</title>
-<meta name="description" content="세종과학예술영재학교 공학 인문독서 교원학습공동체 「에듀-엔지니어 리딩랩」의 독서 안내, 수업 자료, 독서 데이터, 사람책을 한곳에서 안내합니다.">
+<title>에듀-엔지니어 리딩랩 | 전체 지도</title>
+<meta name="description" content="세종과학예술영재학교 공학 인문독서 교원학습공동체 「에듀-엔지니어 리딩랩」의 여섯 사이트와 학생·교사·관계자별 이용 흐름을 한 화면에 안내합니다.">
 <style>
-:root{--ink:#1b2e44;--sub:#4a5b6e;--line:#d5dbe1;--soft:#f3f5f7;--accent:#0b5cad}
+:root{
+  --ink:#1b2e44;--sub:#566779;--line:#dde3ea;--bg:#f5f7fa;
+  --s1:#2f8f4e;--s2:#d9711a;--s3:#24406b;--s4:#1a8494;--s5:#7a4fb3;--s6:#5b7f22;
+  --r-st:#2f8f4e;--r-te:#d9711a;--r-co:#7a4fb3;
+}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);background:#fff;font:16px/1.65 Pretendard,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
-.eyebrow{margin:0;color:var(--sub);font-size:14px}
-h1{margin:6px 0 12px;font-size:clamp(28px,4.2vw,40px);line-height:1.25}
-.lead{margin:0;max-width:60ch;color:var(--sub)}
-h2{font-size:22px;margin:0 0 6px}
-section{padding:36px 0}
-section+section{border-top:1px solid var(--line)}
-.note{margin:0 0 18px;color:var(--sub);font-size:15px}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.door{border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column}
-.door h3{margin:0 0 4px;font-size:19px}
-.door p{margin:0 0 12px;color:var(--sub);font-size:15px}
-.door ul{list-style:none;margin:0;padding:0}
-.door li{border-top:1px solid var(--line)}
-.door li a{display:block;padding:10px 0;font-weight:600;text-decoration:none;color:var(--ink)}
-.door li a:hover{color:var(--accent);text-decoration:underline}
-.door li small{display:block;font-weight:400;color:var(--sub);font-size:13.5px}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 Pretendard,"Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;word-break:keep-all}
+a{color:inherit}
+a:focus-visible{outline:3px solid #0a5cff;outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* 머리 */
+.head{padding:44px 0 8px;text-align:center}
+.head .k{margin:0;color:var(--sub);font-size:14.5px}
+.head h1{margin:6px 0 8px;font-size:clamp(28px,4.4vw,44px);line-height:1.2;letter-spacing:-.02em}
+.head .lead{margin:0 auto;max-width:62ch;color:var(--sub)}
+h2{font-size:22px;margin:0;letter-spacing:-.01em}
+.sec{padding:34px 0 8px}
+.sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sec-h p{margin:0;color:var(--sub);font-size:15px}
+
+/* 사이트 번호 배지 */
+.no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12.5px;font-weight:800;flex:none}
+.c1{--c:var(--s1)}.c2{--c:var(--s2)}.c3{--c:var(--s3)}.c4{--c:var(--s4)}.c5{--c:var(--s5)}.c6{--c:var(--s6)}
+.no{background:var(--c)}
+
+/* 사람별 흐름 */
+.roles{display:grid;gap:14px}
+.role{--rc:var(--r-st);display:grid;grid-template-columns:170px 1fr;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--rc);border-radius:14px;padding:16px 18px}
+.role.te{--rc:var(--r-te)}.role.co{--rc:var(--r-co)}
+.role .who{display:flex;align-items:center;gap:10px}
+.role .who svg{flex:none;width:38px;height:38px;padding:8px;border-radius:50%;background:var(--rc);color:#fff}
+.role .who b{display:block;font-size:18px}
+.role .who small{display:block;color:var(--sub);font-size:13px;line-height:1.35}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:0;padding:0;list-style:none;counter-reset:st}
+.flow li{display:flex;align-items:center;gap:6px}
+.flow li+li::before{content:"→";color:#9aa7b4;font-weight:700}
+.flow a{display:flex;align-items:center;gap:8px;text-decoration:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px 8px 8px;min-height:44px}
+.flow a:hover{border-color:var(--c);background:#fff;box-shadow:0 2px 8px rgba(27,46,68,.08)}
+.flow b{display:block;font-size:15px;line-height:1.25}
+.flow small{display:block;color:var(--sub);font-size:12px;line-height:1.25}
+
+/* 전체 지도 */
+.map{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 22px 28px}
+.root{position:relative;display:flex;justify-content:center;margin-bottom:34px}
+.root .box{display:flex;align-items:center;gap:12px;border:2px solid var(--ink);border-radius:14px;padding:12px 20px;background:#fff}
+.root .logo{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;font-weight:800;font-size:14px}
+.root b{display:block;font-size:17px}
+.root small{display:block;color:var(--sub);font-size:13px}
+.root::after{content:"";position:absolute;left:50%;bottom:-34px;height:17px;border-left:2px solid #b7c2cd}
+.cols{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cols::before{content:"";position:absolute;top:-17px;left:calc(100%/6);right:calc(100%/6);border-top:2px solid #b7c2cd}
+.col{position:relative;display:flex;flex-direction:column;gap:22px}
+.col::before{content:"";position:absolute;top:-17px;left:50%;height:17px;border-left:2px solid #b7c2cd}
+.col .card+.card.sub::before{content:"";position:absolute;top:-22px;left:50%;height:22px;border-left:2px dashed #b7c2cd}
+.rel{position:absolute;top:-19px;left:calc(50% + 8px);font-size:12px;color:var(--sub);background:#fff;padding:0 4px;white-space:nowrap}
+.card{position:relative;border:1px solid var(--line);border-radius:14px;background:#fff;display:flex;flex-direction:column}
+.card.sub{margin:0 18px}
+.ch{border-radius:13px 13px 0 0;display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--c);color:#fff;text-decoration:none}
+.ch:hover{filter:brightness(1.06)}
+.ch svg{flex:none;width:30px;height:30px}
+.ch .t{display:block;font-size:17px;font-weight:800;line-height:1.25}
+.ch .u{display:block;font-size:12.5px;opacity:.9;font-family:ui-monospace,Consolas,monospace}
+.ch .go{margin-left:auto;font-size:13px;font-weight:700;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.cb{padding:6px 14px 12px}
+.cb ul{list-style:none;margin:0;padding:0}
+.cb li a{display:block;text-decoration:none;padding:9px 6px;border-bottom:1px solid #eef1f4;border-radius:6px}
+.cb li:last-child a{border-bottom:0}
+.cb li a:hover{background:var(--bg)}
+.cb li b{display:block;font-size:15px}
+.cb li b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--c);margin-right:8px;vertical-align:2px}
+.cb li small{display:block;color:var(--sub);font-size:13px;padding-left:15px;line-height:1.4}
+.tags{display:flex;gap:6px;flex-wrap:wrap;padding:10px 6px 0}
+.tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;border:1px solid currentColor}
+.tag.st{color:var(--r-st)}.tag.te{color:var(--r-te)}.tag.co{color:var(--r-co)}
+
+/* 숫자 */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
-.stats li{background:var(--soft);border-radius:10px;padding:16px}
-.stats b{display:block;font-size:28px;line-height:1.2}
-.stats span{display:block;font-size:14px}
-.stats small{display:block;margin-top:6px;color:var(--sub);font-size:12.5px}
-.map{columns:2;column-gap:32px;margin:0;padding:0;list-style:none}
-.map>li{break-inside:avoid;margin:0 0 18px}
-.map>li>a{font-weight:700}
-.map ul{margin:4px 0 0;padding-left:18px;color:var(--sub);font-size:15px}
-.map .addr{color:var(--sub);font-size:13px;font-family:ui-monospace,Consolas,monospace}
-footer{padding:28px 0 48px;border-top:1px solid var(--line);color:var(--sub);font-size:14px}
-@media (max-width:820px){.doors{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.map{columns:1}}
+.stats li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stats b{display:block;font-size:26px;line-height:1.2;letter-spacing:-.01em}
+.stats span{display:block;font-size:14.5px}
+.stats small{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--sub);font-size:12.5px}
+.stats small .no{width:18px;height:18px;font-size:11px}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.how li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14.5px;color:var(--sub)}
+.how b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:2px}
+.mini{display:inline-flex;align-items:center;gap:4px;vertical-align:-3px}
+
+footer{padding:36px 0 48px;color:var(--sub);font-size:13.5px;text-align:center}
+
+@media (max-width:980px){
+  .role{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr}
+  .cols::before,.col::before,.root::after{display:none}
+  .root{margin-bottom:18px}
+  .card.sub{margin:0 0 0 22px}
+  .col .card+.card.sub::before{left:-12px;top:-22px;height:calc(22px + 28px);border-left-style:solid}
+  .rel{left:6px}
+  .stats,.how{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){.stats,.how{grid-template-columns:1fr}.flow li+li::before{content:"↓";}.flow{flex-direction:column;align-items:stretch}.flow li{flex-direction:column;align-items:stretch}.flow li+li::before{text-align:center}}
 </style>
 </head>
 <body>
 <script src="/bundle-nav.js" data-site="hub" defer></script>
-<header><div class="wrap">
-  <p class="eyebrow">세종과학예술영재학교 · 2026 독서인문교육 교원학습공동체</p>
+
+<!-- 아이콘 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8z"/><path d="M21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M9 19V5M14 19v-7M19 19V8"/><path d="M3 21h18"/></symbol>
+ <symbol id="i-exam" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10l1.5 1.5 3-3M8.5 16h7"/></symbol>
+ <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></symbol>
+ <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.6c2.6.2 4.4 1.8 5 4.6"/></symbol>
+ <symbol id="i-shelf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5h3v16M9 21V8h3v13M13.5 21l2.2-14 3 .5-2.2 14"/></symbol>
+ <symbol id="i-student" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5"/></symbol>
+ <symbol id="i-teacher" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 9h6M7 12h9"/></symbol>
+ <symbol id="i-org" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l8-5 8 5v12"/><path d="M9 21v-6h6v6M4 21h16"/></symbol>
+</svg>
+
+<header class="head wrap">
+  <p class="k">세종과학예술영재학교 · 2026 독서인문교육 교원학습공동체</p>
   <h1>에듀-엔지니어 리딩랩</h1>
-  <p class="lead">공학 교과와 독서를 잇는 수업 자료, 학생 독서 데이터, 교사 공동체의 활동을 한곳에 모았습니다. 읽고(READ), 생각하고(THINK), 만들고(MAKE), 가르치고(TEACH), 나누는(SHARE) 흐름으로 공학 인문독서를 이어 갑니다.</p>
-</div></header>
+  <p class="lead">공학 교과와 독서를 잇는 여섯 개의 사이트를 한 장의 지도로 모았습니다. 위쪽 띠의 <b>번호와 색</b>은 어느 사이트에서나 같습니다. 길을 잃으면 띠 왼쪽 <b>RL</b>을 눌러 이 지도로 돌아오세요.</p>
+</header>
 
 <main class="wrap">
-<section aria-labelledby="h-doors">
-  <h2 id="h-doors">누구신가요?</h2>
-  <p class="note">하려는 일에 맞는 입구로 들어가세요.</p>
-  <div class="doors">
-    <div class="door">
-      <h3>학생</h3>
-      <p>책을 고르고, 읽고, 쓰고, 복습합니다.</p>
-      <ul>
-        <li><a href="/#match">나에게 맞는 책 고르기<small>8문항 성향 진단 → 추천 4권</small></a></li>
-        <li><a href="/shelf/">선배 서가 둘러보기<small>선배들이 읽은 공학 책 73권, 키워드로 찾기</small></a></li>
-        <li><a href="/#write">읽고 쓰기<small>다섯 걸음, 활동지, 나의 독서 포트폴리오</small></a></li>
-        <li><a href="/#lab">탐구 실험실<small>책에서 생긴 질문을 시뮬레이터로 확인하기</small></a></li>
-        <li><a href="/read-link/exam">공학개론 문제로 복습하기<small>1회고사 문항과 아두이노 시뮬레이터</small></a></li>
-      </ul>
+
+<section class="sec" aria-labelledby="h-roles">
+  <div class="sec-h"><h2 id="h-roles">어떤 일로 오셨나요?</h2><p>순서대로 눌러 가면 됩니다. 단계마다 그 자료가 있는 사이트 번호를 붙였습니다.</p></div>
+  <div class="roles">
+    <div class="role st">
+      <div class="who"><svg aria-hidden="true"><use href="#i-student"/></svg><span><b>학생</b></span></div>
+      <ol class="flow">
+        <li><a class="c1" href="/#match"><span class="no">1</span><span><b>책 고르기</b><small>8문항 성향 진단</small></span></a></li>
+        <li><a class="c6" href="/shelf/"><span class="no">6</span><span><b>선배 서가 둘러보기</b><small>73권 · 키워드 · 선배 질문</small></span></a></li>
+        <li><a class="c1" href="/#write"><span class="no">1</span><span><b>읽고 쓰기</b><small>다섯 걸음 · 활동지</small></span></a></li>
+        <li><a class="c1" href="/#lab"><span class="no">1</span><span><b>탐구 실험실</b><small>시뮬레이터로 확인</small></span></a></li>
+        <li><a class="c3" href="/read-link/exam"><span class="no">3</span><span><b>공학개론 복습</b><small>1회고사 문항</small></span></a></li>
+      </ol>
     </div>
-    <div class="door">
-      <h3>선생님</h3>
-      <p>수업 사례를 보고 활동지를 바로 인쇄합니다.</p>
-      <ul>
-        <li><a href="/#teach">수업 사례 7가지<small>차시 흐름, 평가, 운영 팁</small></a></li>
-        <li><a href="/read-link/#classroom">활동지 모아 보기<small>『침묵의 봄』 100분, 『테슬라 쇼크』 활동지</small></a></li>
-        <li><a href="/read-link/worksheet">『침묵의 봄』 활동지 인쇄<small>A4 양면 인쇄용 페이지</small></a></li>
-        <li><a href="/#teach/bank">서술형 문항 뱅크 68문항<small>선배 질문을 평가 문항으로 다듬은 것</small></a></li>
-        <li><a href="/read-link/#lib">수업·탐구 자료실<small>평가 사례, 교과·방과후 운영, 독서 데이터</small></a></li>
-      </ul>
+    <div class="role te">
+      <div class="who"><svg aria-hidden="true"><use href="#i-teacher"/></svg><span><b>선생님</b></span></div>
+      <ol class="flow">
+        <li><a class="c1" href="/#teach"><span class="no">1</span><span><b>수업 사례 7가지</b><small>차시 흐름 · 운영 팁</small></span></a></li>
+        <li><a class="c2" href="/read-link/#lib"><span class="no">2</span><span><b>수업·탐구 자료실</b><small>평가 사례 · 교과 운영</small></span></a></li>
+        <li><a class="c4" href="/read-link/worksheet"><span class="no">4</span><span><b>활동지 인쇄</b><small>『침묵의 봄』 A4 양면</small></span></a></li>
+        <li><a class="c1" href="/#teach/bank"><span class="no">1</span><span><b>서술형 문항 뱅크</b><small>68문항</small></span></a></li>
+      </ol>
     </div>
-    <div class="door">
-      <h3>공동체·관계자</h3>
-      <p>공동체가 한 일과 그 근거를 봅니다.</p>
-      <ul>
-        <li><a href="/read-link/">5년 독서 흐름 분석<small>2022~2026 독서활동 기록 분석과 수업 연결</small></a></li>
-        <li><a href="/people-library/">사람책 도서관<small>공동체 교사 일곱 명의 이야기</small></a></li>
-        <li><a href="/read-link/#s8">자료 출처와 해석의 한계<small>숫자를 읽을 때 알아 둘 점</small></a></li>
-        <li><a href="/#teach">대표 수업 사례<small>독서와 공학 수업을 이은 일곱 가지 방법</small></a></li>
-      </ul>
+    <div class="role co">
+      <div class="who"><svg aria-hidden="true"><use href="#i-org"/></svg><span><b>교육청·관계자</b></span></div>
+      <ol class="flow">
+        <li><a class="c5" href="/people-library/"><span class="no">5</span><span><b>공동체 교사 만나기</b><small>사람책 7권</small></span></a></li>
+        <li><a class="c2" href="/read-link/"><span class="no">2</span><span><b>5년 독서 데이터</b><small>18,195건 분석</small></span></a></li>
+        <li><a class="c2" href="/read-link/#classroom"><span class="no">2</span><span><b>수업으로 이어진 사례</b><small>활동지 · 평가</small></span></a></li>
+        <li><a class="c2" href="/read-link/#s8"><span class="no">2</span><span><b>자료 해석의 한계</b><small>출처와 주의점</small></span></a></li>
+      </ol>
     </div>
   </div>
 </section>
 
-<section aria-labelledby="h-stats">
-  <h2 id="h-stats">공동체 활동 한눈에</h2>
-  <p class="note">숫자마다 기준 자리를 적었습니다. 숫자를 고칠 때는 기준 자리부터 고칩니다.</p>
-  <ul class="stats">
-    <li><b>18,195건</b><span>분석한 독서활동 기록</span><small>출처: READ:LINK · 2022~2026</small></li>
-    <li><b>73권 · 278편</b><span>선배들이 읽은 공학 책과 독후감</span><small>출처: 기술공학 독서 안내 · 2022·2025·2026학년도</small></li>
-    <li><b>452개</b><span>학생이 남긴 질문</span><small>출처: 기술공학 독서 안내 · 2022·2025·2026학년도</small></li>
-    <li><b>7가지 · 68문항</b><span>수업 사례와 서술형 문항</span><small>출처: 기술공학 독서 안내 › 수업 자료</small></li>
-  </ul>
+<section class="sec" aria-labelledby="h-map">
+  <div class="sec-h"><h2 id="h-map">전체 사이트 지도</h2><p>색 머리를 누르면 그 사이트의 첫 화면, 아래 항목을 누르면 해당 메뉴로 바로 갑니다.</p></div>
+  <div class="map">
+    <div class="root"><div class="box"><span class="logo" aria-hidden="true">RL</span><span><b>리딩랩 전체 지도</b><small>지금 보고 있는 페이지 · /hub/</small></span></div></div>
+    <div class="cols">
+
+      <div class="col">
+        <div class="card c1">
+          <a class="ch" href="/"><svg aria-hidden="true"><use href="#i-book"/></svg><span><span class="t">1. 기술공학 독서 안내</span><span class="u">/</span></span><span class="go">열기 →</span></a>
+          <div class="cb"><ul>
+            <li><a href="/#match"><b>책 고르기 #match</b><small>성향 진단 8문항 → 추천 4권</small></a></li>
+            <li><a href="/#books"><b>책 찾기 #books</b><small>73권 · 독후감 278편 · 학생 질문 452개 검색</small></a></li>
+            <li><a href="/#write"><b>읽고 쓰기 #write</b><small>다섯 걸음 · KAIST 자소서 대응 · 포트폴리오</small></a></li>
+            <li><a href="/#lab"><b>탐구 실험실 #lab</b><small>시뮬레이터 · 탐구 기록지</small></a></li>
+            <li><a href="/#teach"><b>수업 자료 #teach</b><small>수업 사례 7개 · 서술형 68문항 · 제출물 모아보기</small></a></li>
+          </ul><div class="tags"><span class="tag st">학생</span><span class="tag te">교사</span></div></div>
+        </div>
+        <div class="card sub c6">
+          <span class="rel">같은 73권을 책장으로</span>
+          <a class="ch" href="/shelf/"><svg aria-hidden="true"><use href="#i-shelf"/></svg><span><span class="t">6. 공학 서가</span><span class="u">/shelf/</span></span><span class="go">열기 →</span></a>
+          <div class="cb"><ul>
+            <li><a href="/shelf/#shelf"><b>책장</b><small>선배들이 읽은 73권 · 키워드로 모아 보기</small></a></li>
+            <li><a href="/shelf/#reference"><b>참고 서가</b><small>대학 전공 추천도서에서 고른 책</small></a></li>
+          </ul><div class="tags"><span class="tag st">학생</span></div></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card c2">
+          <a class="ch" href="/read-link/"><svg aria-hidden="true"><use href="#i-link"/></svg><span><span class="t">2. READ:LINK</span><span class="u">/read-link/</span></span><span class="go">열기 →</span></a>
+          <div class="cb"><ul>
+            <li><a href="/read-link/"><b>독서 흐름 본편</b><small>2022~2026 독서활동 18,195건 분석</small></a></li>
+            <li><a href="/read-link/#su"><b>수업에서 쓰기</b><small>15분 · 50분 · 3차시 수업안</small></a></li>
+            <li><a href="/read-link/#lib"><b>수업·탐구 자료실</b><small>침묵의 봄 · 테슬라 쇼크 · 전쟁보도에서 과학전람회까지</small></a></li>
+            <li><a href="/read-link/#form"><b>네 칸 독서 기록</b><small>책을 덮은 뒤 남기는 기록 양식</small></a></li>
+          </ul><div class="tags"><span class="tag te">교사</span><span class="tag co">관계자</span></div></div>
+        </div>
+        <div class="card sub c3">
+          <span class="rel">READ:LINK 안의 페이지</span>
+          <a class="ch" href="/read-link/exam"><svg aria-hidden="true"><use href="#i-exam"/></svg><span><span class="t">3. 공학개론 문제 복습</span><span class="u">/read-link/exam</span></span><span class="go">열기 →</span></a>
+          <div class="cb"><ul>
+            <li><a href="/read-link/exam"><b>학생 탭</b><small>1회고사 문항 · 아두이노 시뮬레이터 · 용어 카드</small></a></li>
+            <li><a href="/read-link/exam"><b>교사 탭</b><small>문항정보표로 본 평가 설계</small></a></li>
+          </ul><div class="tags"><span class="tag st">학생</span><span class="tag te">교사</span></div></div>
+        </div>
+        <div class="card sub c4">
+          <span class="rel">READ:LINK 안의 페이지</span>
+          <a class="ch" href="/read-link/worksheet"><svg aria-hidden="true"><use href="#i-print"/></svg><span><span class="t">4. 『침묵의 봄』 활동지</span><span class="u">/read-link/worksheet</span></span><span class="go">열기 →</span></a>
+          <div class="cb"><ul>
+            <li><a href="/read-link/worksheet"><b>100분 수업용 인쇄 활동지</b><small>A4 양면 · 질문 → 근거 → 검증 계획</small></a></li>
+          </ul><div class="tags"><span class="tag te">교사</span></div></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="card c5">
+          <a class="ch" href="/people-library/"><svg aria-hidden="true"><use href="#i-people"/></svg><span><span class="t">5. 사람책 도서관</span><span class="u">/people-library/</span></span><span class="go">열기 →</span></a>
+          <div class="cb"><ul>
+            <li><a href="/people-library/#shelf"><b>서가</b><small>공동체 교사 7명을 AI가 쓴 사람책</small></a></li>
+            <li><a href="/people-library/#reader"><b>열람실</b><small>대출해 읽고 서평 한 줄 남기기</small></a></li>
+          </ul><div class="tags"><span class="tag co">관계자</span><span class="tag te">교사</span></div></div>
+        </div>
+        <div class="card stat" style="--c:#1b2e44;margin-top:4px">
+          <div class="ch" style="background:#eef2f6;color:var(--ink)"><svg aria-hidden="true"><use href="#i-org"/></svg><span><span class="t">공동체 활동 한눈에</span><span class="u" style="font-family:inherit">숫자마다 기준 사이트를 적었습니다</span></span></div>
+          <div class="cb"><ul class="statlist">
+            <li><a href="/read-link/"><b>18,195건 독서활동 기록</b><small>2 READ:LINK · 2022~2026</small></a></li>
+            <li><a href="/#books"><b>73권 · 독후감 278편</b><small>1 기술공학 독서 안내 · 2022·2025·2026학년도</small></a></li>
+            <li><a href="/#books"><b>학생 질문 452개</b><small>1 기술공학 독서 안내 · 같은 기간</small></a></li>
+            <li><a href="/#teach"><b>수업 사례 7가지 · 서술형 68문항</b><small>1 기술공학 독서 안내 › 수업 자료</small></a></li>
+          </ul></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
 </section>
 
-<section aria-labelledby="h-map">
-  <h2 id="h-map">전체 지도</h2>
-  <p class="note">리딩랩의 모든 페이지입니다.</p>
-  <ul class="map">
-    <li><a href="/">기술공학 독서 안내</a> <span class="addr">/</span>
-      <ul>
-        <li><a href="/#match">책 고르기</a> · <a href="/#books">책 찾기</a> · <a href="/#write">읽고 쓰기</a></li>
-        <li><a href="/#lab">탐구 실험실</a> · <a href="/#teach">수업 자료</a> · <a href="/#teach/collect">제출물 모아보기</a></li>
-      </ul></li>
-    <li><a href="/shelf/">공학 서가</a> <span class="addr">/shelf/</span>
-      <ul><li><a href="/shelf/#shelf">책장</a> · <a href="/shelf/#reference">참고 서가</a></li></ul></li>
-    <li><a href="/read-link/">READ:LINK 독서 흐름과 공학 수업 사례</a> <span class="addr">/read-link/</span>
-      <ul>
-        <li><a href="/read-link/#s1">책의 흐름</a> · <a href="/read-link/#sv">책별 생각</a> · <a href="/read-link/#sp">독서 후 계획</a></li>
-        <li><a href="/read-link/#sl">수업 연결</a> · <a href="/read-link/#su">수업에서 쓰기</a> · <a href="/read-link/#s7">활동과 기록</a></li>
-        <li><a href="/read-link/#lib">수업·탐구 자료실</a>: <a href="/read-link/#classroom">수업 활동지</a>, <a href="/read-link/#tesla">테슬라 쇼크</a>, <a href="/read-link/#wirephoto">전쟁보도에서 과학전람회까지</a>, <a href="/read-link/#kaist">KAIST 자기소개서</a>, <a href="/read-link/#interview">독서·협업 면접 질문</a></li>
-        <li><a href="/read-link/#s8">자료 설명</a></li>
-      </ul></li>
-    <li><a href="/read-link/exam">공학개론 1회고사 문제 소개</a> <span class="addr">/read-link/exam</span></li>
-    <li><a href="/read-link/worksheet">『침묵의 봄』 100분 활동지(인쇄용)</a> <span class="addr">/read-link/worksheet</span></li>
-    <li><a href="/people-library/">사람책 도서관</a> <span class="addr">/people-library/</span></li>
+<section class="sec" aria-labelledby="h-how">
+  <div class="sec-h"><h2 id="h-how">어느 사이트에서나 같은 사용법</h2></div>
+  <ul class="how">
+    <li><b>맨 위 띠 = 지금 위치</b>띠 위쪽 색 선과 <span class="mini"><span class="no c2">2</span></span> 같은 번호가 지금 어느 사이트에 있는지 알려 줍니다.</li>
+    <li><b>번호를 누르면 다른 사이트로</b>띠 오른쪽 1~6 번호는 이 지도의 사이트 번호와 같습니다. 휴대폰에서는 '전체 지도 ▾'를 누르세요.</li>
+    <li><b>RL을 누르면 이 지도로</b>어디서든 띠 왼쪽 <strong>RL</strong>을 누르면 이 페이지로 돌아옵니다. 인쇄할 때 띠는 찍히지 않습니다.</li>
   </ul>
 </section>
 </main>
 
-<footer><div class="wrap">
-  에듀-엔지니어 리딩랩 · 세종과학예술영재학교 기술·공학 · 학생 이름과 학번은 싣지 않습니다.
-</div></footer>
+<footer class="wrap">에듀-엔지니어 리딩랩 · 세종과학예술영재학교 기술·공학 · 학생 이름과 학번은 싣지 않습니다.</footer>
 </body>
 </html>
